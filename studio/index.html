@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-0gNMLUj/CZcqC+CFnujykZjR9yiGccO24NBSINifaNY='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-hpVZi7KHBW9W85xmczT4ehG7pB+/K9DxCdkPyR5vSb0='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio 0.5.0 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
+<!-- TT Studio 0.5.1 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   :root { --bg:#0d0c0b; --panel:#171512; --line:#3a3226; --gold:#d9b45a; --gold2:#f1d48a; --text:#efe8dc; --muted:#a89f90; --err:#f0a39a; }
@@ -73,6 +73,9 @@
     </div>
   </section>
 
+  <section id="v-load" hidden aria-live="polite"><p class="muted">Opening your studio…</p></section>
+  <section id="v-frame" hidden><h1>Your studio</h1><p>For your safety, the studio opens only in its own window.</p><p><a id="frame-link" href="#" target="_blank" rel="noopener">Open your studio</a></p></section>
+
   <section id="v-studio" hidden aria-labelledby="h-studio">
     <p class="muted" id="viewing" hidden>Tempered Tees view of this artist's studio. <button class="link" id="b-admin-back" type="button">Back to all artists</button></p>
     <h1 id="h-studio">Your studio</h1>
@@ -115,6 +118,14 @@
     <p><button class="link" id="b-out2" type="button">Sign out</button></p>
   </section>
 
+  <dialog id="dlg-out" aria-labelledby="o-h">
+    <h2 id="o-h">Sign out?</h2>
+    <p>To come back, you'll need a new code from your email.</p>
+    <label class="keep" for="o-all"><input type="checkbox" id="o-all"> Also sign out my other devices</label>
+    <button class="gold" id="o-go" type="button">Sign out</button>
+    <button class="link" id="o-no" type="button">Stay signed in</button>
+  </dialog>
+
   <dialog id="dlg" aria-labelledby="d-h">
     <h2 id="d-h">Withdraw</h2>
     <p id="d-text"></p>
@@ -153,12 +164,17 @@
     var late = new Promise(function (ok, bad) { timer = setTimeout(function () { if (ctl) ctl.abort(); bad(new Error('TIMEOUT')); }, 30000); });
     return Promise.race([job, late]).then(function (r) { clearTimeout(timer); if (!r || typeof r !== 'object') throw new Error('BAD_REPLY'); return r; }, function (e) { clearTimeout(timer); throw e; });
   }
-  function show(v) { ['v-in', 'v-studio', 'v-admin'].forEach(function (x) { $(x).hidden = x !== v; }); }
+  function show(v) { ['v-in', 'v-load', 'v-frame', 'v-studio', 'v-admin'].forEach(function (x) { $(x).hidden = x !== v; }); }
   function busy(b, on) { b.disabled = on; }
 
-  /* 0.4.1 (Forge S1, part 2): signing out also ends the session on the server, so a copied token stops working. Fire and forget: the page signs out either way. */
-  function signOut() { if (token) call('signOut', { token: token }).then(function () {}, function () {}); signOutHere(); }
-  function signOutHere() { token = ''; admin = false; store('tt_st', null); $('f-code').hidden = true; $('f-email').hidden = false; $('i-code').value = ''; show('v-in'); $('i-email').focus(); }
+  /* 0.5.1 (Paul, 7:00 to 7:01 PM): Sign out asks first, in one line, because coming back needs a new code.
+     By default it signs out this device only. "Also sign out my other devices" ends the sign-in on the server too (0.4.1), for a lost phone.
+     The email box comes back filled in (only when "Keep me signed in" was ticked), so returning is: Send my code, then the 6 digits. */
+  function askSignOut() { $('o-all').checked = false; $('dlg-out').showModal(); $('o-no').focus(); }
+  function signOut(all) { if (all && token) call('signOut', { token: token }).then(function () {}, function () {}); signOutHere(); }
+  function signOutHere() { token = ''; admin = false; store('tt_st', null); $('f-code').hidden = true; $('f-email').hidden = false; $('i-code').value = ''; $('i-email').value = load('tt_em'); show('v-in'); $('i-email').focus(); }
+  $('o-no').addEventListener('click', function () { $('dlg-out').close(); });
+  $('o-go').addEventListener('click', function () { var all = $('o-all').checked; $('dlg-out').close(); signOut(all); });
 
   $('f-email').addEventListener('submit', function (e) {
     e.preventDefault(); var b = $('b-send'); $('e-email').textContent = ''; email = $('i-email').value.trim();
@@ -175,7 +191,7 @@
     busy(b, true);
     call('verifyCode', { email: email, code: c, remember: $('i-keep').checked }).then(function (r) {
       busy(b, false); if (!r.ok) { $('e-code').textContent = r.error; return; }
-      token = r.token; admin = !!r.admin; store('tt_st', token, !!r.remember); openStudio();
+      token = r.token; admin = !!r.admin; store('tt_st', token, !!r.remember); store('tt_em', r.remember ? email : null, true); openStudio();
     }, function () { busy(b, false); $('e-code').textContent = 'That did not go through. Try again.'; });
   });
   $('b-back').addEventListener('click', function () { $('f-code').hidden = true; $('f-email').hidden = false; $('i-email').focus(); });
@@ -186,7 +202,7 @@
     $('sent-line').textContent = 'Type the code we sent to that email. A code works once, for 10 minutes.';
     $('f-email').hidden = true; $('f-code').hidden = false; $('i-code').focus();
   });
-  $('b-out').addEventListener('click', signOut); $('b-out2').addEventListener('click', signOut);
+  $('b-out').addEventListener('click', askSignOut); $('b-out2').addEventListener('click', askSignOut);
 
   function openStudio() {
     call('me', { token: token }).then(function (r) {
@@ -258,9 +274,13 @@
   $('a-list').addEventListener('click', openArtist); $('a-prof').addEventListener('click', openArtist);
   $('b-admin-back').addEventListener('click', openAdmin); $('b-to-admin').addEventListener('click', openAdmin);
 
+  /* 0.5.1 (Forge N1): on submit.temperedtees.com, another site could put this page in a frame. Then it does nothing but offer a link to open it in its own window.
+     (Only there: the Apps Script fallback and the old store frame are framed by design.) */
+  var framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
+  if (framed && /(^|\.)temperedtees\.com$/.test(location.hostname)) { $('frame-link').href = location.href; show('v-frame'); return; }
   token = load('tt_st');
   call('hello').then(function (r) { $('testmode').hidden = !!r.mailLive; }, function () {});
-  if (token) openStudio(); else show('v-in');
+  if (token) { show('v-load'); openStudio(); } else { $('i-email').value = load('tt_em'); show('v-in'); }   // 0.5.1: "Opening your studio…" while a saved sign-in is checked, not the email form
 })();
 </script>
 </body>
