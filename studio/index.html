@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-0gNMLUj/CZcqC+CFnujykZjR9yiGccO24NBSINifaNY='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex, nofollow">
+<title>Your studio · Tempered Tees</title>
+<!-- TT Studio 0.5.0 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
+<script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
+<style>
+  :root { --bg:#0d0c0b; --panel:#171512; --line:#3a3226; --gold:#d9b45a; --gold2:#f1d48a; --text:#efe8dc; --muted:#a89f90; --err:#f0a39a; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.55 "Hanken Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 24px 18px 64px; }
+  .brand { letter-spacing: .32em; font-size: 13px; color: var(--gold); text-transform: uppercase; margin: 0 0 28px; }
+  h1, h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; margin: 0 0 8px; }
+  h1 { font-size: 34px; } h2 { font-size: 24px; margin-top: 28px; }
+  p { margin: 0 0 12px; } .muted { color: var(--muted); font-size: 14px; }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin: 16px 0; }
+  label { display: block; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); margin: 0 0 6px; }
+  input[type=email], input[type=text], textarea { width: 100%; padding: 12px; border-radius: 8px; border: 1px solid var(--line); background: #0f0e0c; color: var(--text); font-size: 17px; }
+  input:focus-visible, button:focus-visible, a:focus-visible { outline: 2px solid var(--gold2); outline-offset: 2px; }
+  button { cursor: pointer; font: inherit; }
+  .gold { background: linear-gradient(180deg, var(--gold2), var(--gold)); color: #1a1408; border: 0; border-radius: 8px; padding: 12px 22px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 14px; margin-top: 12px; }
+  textarea { min-height: 120px; resize: vertical; font: inherit; line-height: 1.5; }
+  .field { margin: 0 0 14px; } .count { font-size: 12px; color: var(--muted); text-align: right; margin-top: 4px; }
+  .ok { color: var(--gold2); font-size: 14px; min-height: 1.2em; margin-top: 8px; }
+  .ro p { white-space: pre-wrap; }
+  .gold:disabled { opacity: .5; cursor: default; }
+  .link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; font-size: 14px; }
+  .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
+  .num { border: 1px solid var(--line); border-radius: 10px; padding: 14px; } .num b { display: block; font-size: 28px; font-family: Georgia, serif; font-weight: 500; color: var(--gold2); } .num span { font-size: 13px; color: var(--muted); }
+  .work { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 12px 0; } .work:first-child { border-top: 0; }
+  .work .t { font-weight: 600; } .work .s { font-size: 14px; color: var(--muted); }
+  .tag { display: inline-block; font-size: 12px; border: 1px solid var(--line); border-radius: 99px; padding: 2px 10px; color: var(--gold2); }
+  .err { color: var(--err); font-size: 14px; min-height: 1.2em; margin-top: 8px; }
+  .note { border: 1px dashed var(--gold); border-radius: 8px; padding: 10px 12px; font-size: 14px; color: var(--gold2); margin: 12px 0; }
+  dialog { background: var(--panel); color: var(--text); border: 1px solid var(--line); border-radius: 12px; max-width: 420px; } dialog::backdrop { background: #000b; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; } td, th { text-align: left; border-top: 1px solid var(--line); padding: 8px 6px; } th { color: var(--gold); font-weight: 500; }
+  .keep { text-transform: none; letter-spacing: 0; color: var(--text); font-size: 15px; margin: 12px 0 2px; display: flex; gap: 8px; align-items: center; }
+  .keep input { width: 18px; height: 18px; accent-color: var(--gold); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <p class="brand">Tempered Tees</p>
+
+  <section id="v-in" aria-labelledby="h-in">
+    <h1 id="h-in">Artist sign in</h1>
+    <p class="muted">Use the email you sent your work from. We send you a 6-digit code. No password.</p>
+    <p class="note" id="testmode" hidden>Test mode: no email is sent yet. Tempered Tees can read the code from the script log.</p>
+    <div class="panel">
+      <form id="f-email" novalidate>
+        <label for="i-email">Email</label>
+        <input type="email" id="i-email" autocomplete="email" required>
+        <button class="gold" id="b-send" type="submit">Send my code</button>
+        <p class="err" id="e-email" role="alert"></p>
+        <button class="link" id="b-have" type="button">I already have a code</button>
+      </form>
+      <form id="f-code" novalidate hidden>
+        <p id="sent-line">If that email has works with us, a code is on its way. It works for 10 minutes.</p>
+        <label for="i-code">Code</label>
+        <input type="text" id="i-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+        <label class="keep" for="i-keep"><input type="checkbox" id="i-keep" checked> Keep me signed in on this device</label>
+        <p class="muted" id="keep-note">Up to 30 days. Leave this unticked on a shared computer.</p>
+        <button class="gold" id="b-code" type="submit">Sign in</button>
+        <p class="err" id="e-code" role="alert"></p>
+        <button class="link" id="b-back" type="button">Use another email</button>
+      </form>
+    </div>
+  </section>
+
+  <section id="v-studio" hidden aria-labelledby="h-studio">
+    <p class="muted" id="viewing" hidden>Tempered Tees view of this artist's studio. <button class="link" id="b-admin-back" type="button">Back to all artists</button></p>
+    <h1 id="h-studio">Your studio</h1>
+    <p id="who"></p>
+    <div class="nums" aria-label="Your numbers">
+      <div class="num"><b id="n-shown">0</b><span>Works shown</span></div>
+      <div class="num"><b id="n-sent">0</b><span>Works sent</span></div>
+      <div class="num"><b id="n-req">–</b><span>Requests (coming soon)</span></div>
+      <div class="num"><b id="n-sold">–</b><span>Shirts sold (coming soon)</span></div>
+    </div>
+    <h2>Your works</h2>
+    <div class="panel" id="works"></div>
+    <p><a id="visitor" href="#" hidden>View as visitor</a></p>
+    <h2>Your page</h2>
+    <form class="panel" id="f-prof" novalidate>
+      <p class="muted">Your statement and links for your artist page. Tempered Tees checks changes before they show on your page.</p>
+      <div class="field"><label for="p-st">Statement</label><textarea id="p-st" maxlength="600" aria-describedby="p-st-n"></textarea><p class="count" id="p-st-n">0 / 600</p></div>
+      <div class="field"><label for="p-ig">Instagram (optional)</label><input type="text" id="p-ig" autocomplete="off" placeholder="@yourname" maxlength="200"></div>
+      <div class="field"><label for="p-web">Website (optional)</label><input type="text" id="p-web" autocomplete="url" placeholder="yoursite.com" maxlength="200"></div>
+      <button class="gold" id="b-prof" type="submit">Save</button>
+      <p class="err" id="e-prof" role="alert"></p>
+      <p class="ok" id="ok-prof" role="status"></p>
+    </form>
+    <div class="panel ro" id="prof-ro" hidden></div>
+    <p class="muted" id="all-wrap"><button class="link" id="b-all" type="button">Withdraw all my works</button><span class="tag" id="all-tag" hidden>Withdrawal of all works requested</span></p>
+    <p><button class="link" id="b-out" type="button">Sign out</button> <button class="link" id="b-to-admin" type="button" hidden>All artists</button></p>
+  </section>
+
+  <section id="v-admin" hidden aria-labelledby="h-admin">
+    <h1 id="h-admin">All artists</h1>
+    <p class="muted">Read only. Decisions stay in the review console.</p>
+    <p class="note" id="admin-mail"></p>
+    <h2>Withdrawal requests</h2>
+    <div class="panel" id="a-wd"></div>
+    <h2>Page changes to check</h2>
+    <div class="panel" id="a-prof"></div>
+    <h2>Artists</h2>
+    <div class="panel" id="a-list"></div>
+    <p class="err" id="e-admin" role="alert"></p>
+    <p><button class="link" id="b-out2" type="button">Sign out</button></p>
+  </section>
+
+  <dialog id="dlg" aria-labelledby="d-h">
+    <h2 id="d-h">Withdraw</h2>
+    <p id="d-text"></p>
+    <p class="muted">This sends a request. Nothing is removed on this click. This page shows "Withdrawal requested" until it's done.</p>
+    <label style="text-transform:none;letter-spacing:0;color:var(--text);font-size:15px"><input type="checkbox" id="d-ok"> I understand</label>
+    <p class="err" id="d-err" role="alert"></p>
+    <button class="gold" id="d-go" type="button" disabled>Send request</button>
+    <button class="link" id="d-no" type="button">Cancel</button>
+  </dialog>
+</main>
+<script>
+(function () {
+  'use strict';
+  var $ = function (i) { return document.getElementById(i); };
+  var token = '', email = '', admin = false, pend = null;
+  /* 0.5.0: "Keep me signed in" keeps the sign-in in this site's local storage (it survives closing the browser); without the tick it lives only for this tab.
+     On submit.temperedtees.com/studio only our own code runs, so no other script can read it. Sign out clears both and ends the sign-in on the server. */
+  function store(k, v, keep) {
+    try { localStorage.removeItem(k); } catch (e) {} try { sessionStorage.removeItem(k); } catch (e) {}
+    if (v == null) return; try { (keep ? localStorage : sessionStorage).setItem(k, v); } catch (e) {}
+  }
+  function load(k) { var v = ''; try { v = localStorage.getItem(k) || ''; } catch (e) {} if (!v) { try { v = sessionStorage.getItem(k) || ''; } catch (e) {} } return v; }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* 0.4 (L-58): two ways to reach the server.
+     On our own store page (sections/tt-studio.liquid) the page sets window.TT_STUDIO_API to the Apps Script /exec link and talks to it with fetch:
+     a cross-site fetch carries no Google sign-in, so a browser signed in to several Google accounts works.
+     Served by Apps Script itself (the team's fallback), it uses google.script.run as before.
+     Either way a call that hangs gives up after 30 seconds with the usual "did not go through" line (Forge N3). */
+  var API = typeof window.TT_STUDIO_API === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(window.TT_STUDIO_API) ? window.TT_STUDIO_API : '';
+  function call(a, p) {
+    var ctl = API && typeof AbortController === 'function' ? new AbortController() : null, timer;   // 0.4.1 (Forge N2): a timed-out fetch is really stopped
+    var job = API
+      ? fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: a, payload: p || {} }), credentials: 'omit', redirect: 'follow', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
+          .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+      : new Promise(function (ok, bad) { google.script.run.withSuccessHandler(ok).withFailureHandler(bad).studioApi(a, p || {}); });
+    var late = new Promise(function (ok, bad) { timer = setTimeout(function () { if (ctl) ctl.abort(); bad(new Error('TIMEOUT')); }, 30000); });
+    return Promise.race([job, late]).then(function (r) { clearTimeout(timer); if (!r || typeof r !== 'object') throw new Error('BAD_REPLY'); return r; }, function (e) { clearTimeout(timer); throw e; });
+  }
+  function show(v) { ['v-in', 'v-studio', 'v-admin'].forEach(function (x) { $(x).hidden = x !== v; }); }
+  function busy(b, on) { b.disabled = on; }
+
+  /* 0.4.1 (Forge S1, part 2): signing out also ends the session on the server, so a copied token stops working. Fire and forget: the page signs out either way. */
+  function signOut() { if (token) call('signOut', { token: token }).then(function () {}, function () {}); signOutHere(); }
+  function signOutHere() { token = ''; admin = false; store('tt_st', null); $('f-code').hidden = true; $('f-email').hidden = false; $('i-code').value = ''; show('v-in'); $('i-email').focus(); }
+
+  $('f-email').addEventListener('submit', function (e) {
+    e.preventDefault(); var b = $('b-send'); $('e-email').textContent = ''; email = $('i-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('e-email').textContent = 'Enter the email you used to send your work.'; return; }
+    busy(b, true);
+    call('requestCode', { email: email }).then(function (r) {
+      busy(b, false); if (!r.ok) { $('e-email').textContent = r.error; return; }
+      $('testmode').hidden = !!r.mailLive; $('f-email').hidden = true; $('f-code').hidden = false; $('i-code').focus();
+    }, function () { busy(b, false); $('e-email').textContent = 'That did not go through. Try again.'; });
+  });
+  $('f-code').addEventListener('submit', function (e) {
+    e.preventDefault(); var b = $('b-code'); $('e-code').textContent = ''; var c = $('i-code').value.replace(/\D/g, '');
+    if (c.length !== 6) { $('e-code').textContent = 'The code has 6 digits.'; return; }
+    busy(b, true);
+    call('verifyCode', { email: email, code: c, remember: $('i-keep').checked }).then(function (r) {
+      busy(b, false); if (!r.ok) { $('e-code').textContent = r.error; return; }
+      token = r.token; admin = !!r.admin; store('tt_st', token, !!r.remember); openStudio();
+    }, function () { busy(b, false); $('e-code').textContent = 'That did not go through. Try again.'; });
+  });
+  $('b-back').addEventListener('click', function () { $('f-code').hidden = true; $('f-email').hidden = false; $('i-email').focus(); });
+  /* 0.5.0: a code that arrived but wasn't used yet (the page was closed or reloaded) still works for its 10 minutes. */
+  $('b-have').addEventListener('click', function () {
+    $('e-email').textContent = ''; email = $('i-email').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('e-email').textContent = 'Enter your email first, then the code.'; $('i-email').focus(); return; }
+    $('sent-line').textContent = 'Type the code we sent to that email. A code works once, for 10 minutes.';
+    $('f-email').hidden = true; $('f-code').hidden = false; $('i-code').focus();
+  });
+  $('b-out').addEventListener('click', signOut); $('b-out2').addEventListener('click', signOut);
+
+  function openStudio() {
+    call('me', { token: token }).then(function (r) {
+      if (!r.ok) { signOutHere(); return; }
+      admin = !!r.admin; if (admin && !r.works.length) { openAdmin(); return; }
+      drawStudio(r);
+    }, function () { show('v-in'); $('f-code').hidden = true; $('f-email').hidden = false; $('e-email').textContent = 'We could not reach your studio just now. Reload the page to try again.'; });   // 0.4.1 (Forge N3): a slow network keeps the saved sign-in. 0.5.0 (Forge N1): the message shows on the visible form
+  }
+  function drawStudio(r) {
+    show('v-studio'); $('viewing').hidden = !r.viewing; $('b-to-admin').hidden = !admin || r.viewing;
+    $('h-studio').textContent = r.viewing ? (r.name || 'Artist') : 'Your studio';
+    $('who').textContent = r.viewing ? '' : 'Signed in as ' + r.name + '.';
+    $('n-shown').textContent = r.numbers.works_shown; $('n-sent').textContent = r.numbers.works_sent;
+    $('works').innerHTML = r.works.length ? r.works.map(function (w) {
+      var act = r.viewing ? '' : w.withdraw === 'requested' ? '<span class="tag">Withdrawal requested</span>' : w.withdraw === 'can' && !r.all_requested ? '<button class="link" type="button" data-wd="' + esc(w.ref) + '" data-t="' + esc(w.title) + '">Withdraw</button>' : '';
+      return '<div class="work"><div><div class="t">' + esc(w.title) + '</div><div class="s">' + esc(w.status) + (w.shown_on ? ' · ' + esc(w.shown_on) : '') + (w.sent ? ' · sent ' + esc(w.sent) : '') + '</div></div><div>' + act + '</div></div>';
+    }).join('') : '<p class="muted">No works yet.</p>';
+    $('all-wrap').hidden = r.viewing || !r.works.length; $('b-all').hidden = !!r.all_requested; $('all-tag').hidden = !r.all_requested;
+    $('visitor').hidden = !r.visitor_url || r.viewing; if (r.visitor_url) $('visitor').href = r.visitor_url;
+    drawProfile(r);
+  }
+  function drawProfile(r) {
+    var pr = r.profile || {};
+    $('f-prof').hidden = !!r.viewing; $('prof-ro').hidden = !r.viewing;
+    if (r.viewing) {
+      $('prof-ro').innerHTML = pr.saved_at ? '<p class="muted">Saved ' + esc(pr.saved_at) + (pr.status ? ' · ' + esc(pr.status) : '') + '</p><p>' + (esc(pr.statement) || '<span class="muted">No statement.</span>') + '</p><p class="muted">Instagram: ' + (esc(pr.instagram) || 'none') + '<br>Website: ' + (esc(pr.website) || 'none') + '</p>' : '<p class="muted">No statement or links saved yet.</p>';
+      return;
+    }
+    $('p-st').value = pr.statement || ''; $('p-ig').value = pr.instagram || ''; $('p-web').value = pr.website || ''; stCount();
+  }
+  function stCount() { $('p-st-n').textContent = $('p-st').value.length + ' / 600'; }
+  $('p-st').addEventListener('input', function () { stCount(); $('ok-prof').textContent = ''; });
+  $('p-ig').addEventListener('input', function () { $('ok-prof').textContent = ''; }); $('p-web').addEventListener('input', function () { $('ok-prof').textContent = ''; });
+  $('f-prof').addEventListener('submit', function (e) {
+    e.preventDefault(); var b = $('b-prof'); $('e-prof').textContent = ''; $('ok-prof').textContent = '';
+    if ($('p-st').value.length > 600) { $('e-prof').textContent = 'Your statement can be up to 600 characters.'; return; }
+    busy(b, true);
+    call('saveProfile', { token: token, statement: $('p-st').value, instagram: $('p-ig').value, website: $('p-web').value }).then(function (r) {
+      busy(b, false); if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } $('e-prof').textContent = r.error; return; }
+      drawProfile(r); $('ok-prof').textContent = r.unchanged ? 'No changes to save.' : 'Saved. Tempered Tees checks changes before they show on your page.';
+    }, function () { busy(b, false); $('e-prof').textContent = 'That did not go through. Try again.'; });
+  });
+  $('works').addEventListener('click', function (e) { var b = e.target.closest('[data-wd]'); if (b) ask({ scope: 'one', ref: b.dataset.wd }, 'Ask Tempered Tees to withdraw "' + b.dataset.t + '"?'); });
+  $('b-all').addEventListener('click', function () { ask({ scope: 'all' }, 'Ask Tempered Tees to withdraw all your works?'); });
+  function ask(p, text) { pend = p; $('d-text').textContent = text; $('d-ok').checked = false; $('d-go').disabled = true; $('d-err').textContent = ''; $('dlg').showModal(); $('d-ok').focus(); }
+  $('d-ok').addEventListener('change', function () { $('d-go').disabled = !this.checked; });
+  $('d-no').addEventListener('click', function () { $('dlg').close(); });
+  $('d-go').addEventListener('click', function () {
+    if (!$('d-ok').checked || !pend) return; var b = $('d-go'); busy(b, true);
+    call('withdraw', { token: token, scope: pend.scope, ref: pend.ref, understand: true }).then(function (r) {
+      busy(b, false); if (!r.ok) { $('d-err').textContent = r.error; return; } $('dlg').close(); drawStudio(r);
+    }, function () { busy(b, false); $('d-err').textContent = 'That did not go through. Try again.'; });
+  });
+
+  function openAdmin() {
+    call('adminOverview', { token: token }).then(function (r) {
+      if (!r.ok) { openStudio(); return; } show('v-admin');
+      $('admin-mail').textContent = r.mailLive ? 'Sign-in codes are being emailed.' : 'Test mode: sign-in codes are NOT emailed. They are in the script log.';
+      $('a-wd').innerHTML = r.withdrawals.length ? '<table><tr><th>When</th><th>Artist</th><th>Work</th></tr>' + r.withdrawals.map(function (w) { return '<tr><td>' + esc(w.at) + '</td><td>' + esc(w.email) + '</td><td>' + (w.scope === 'all' ? 'All works' : esc(w.ref)) + '</td></tr>'; }).join('') + '</table>' : '<p class="muted">None.</p>';
+      var pf = r.profiles || [];
+      $('a-prof').innerHTML = pf.length ? '<table><tr><th>When</th><th>Artist</th><th></th></tr>' + pf.map(function (x) { return '<tr><td>' + esc(x.at) + '</td><td>' + esc(x.email) + '</td><td><button class="link" type="button" data-ar="' + esc(x.email) + '">Open</button></td></tr>'; }).join('') + '</table>' : '<p class="muted">None.</p>';
+      $('a-list').innerHTML = r.artists.length ? '<table><tr><th>Artist</th><th>Sent</th><th>In review</th><th>Shown</th><th></th></tr>' + r.artists.map(function (a) { return '<tr><td>' + esc(a.name || a.email) + '</td><td>' + a.sent + '</td><td>' + a.in_review + '</td><td>' + a.shown + '</td><td><button class="link" type="button" data-ar="' + esc(a.email) + '">Open</button></td></tr>'; }).join('') + '</table>' : '<p class="muted">No artists yet.</p>';
+    }, function () { show('v-admin'); $('e-admin').textContent = 'That did not go through. Reload the page to try again.'; });   // 0.5.0 (Forge N3): a failed load no longer signs every admin device out
+  }
+  function openArtist(e) {   // 0.4.1 (Forge N4): an error now shows a line instead of nothing
+    var b = e.target.closest('[data-ar]'); if (!b) return; $('e-admin').textContent = '';
+    call('adminArtist', { token: token, email: b.dataset.ar }).then(function (r) { if (r.ok) drawStudio(r); else $('e-admin').textContent = r.error || 'That did not go through. Try again.'; }, function () { $('e-admin').textContent = 'That did not go through. Try again.'; });
+  }
+  $('a-list').addEventListener('click', openArtist); $('a-prof').addEventListener('click', openArtist);
+  $('b-admin-back').addEventListener('click', openAdmin); $('b-to-admin').addEventListener('click', openAdmin);
+
+  token = load('tt_st');
+  call('hello').then(function (r) { $('testmode').hidden = !!r.mailLive; }, function () {});
+  if (token) openStudio(); else show('v-in');
+})();
+</script>
+</body>
+</html>
