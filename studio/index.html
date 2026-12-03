@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-6T9mvg4HILPX6jfSl65q7YNfZPS1gAVbdHQgMWWANGQ='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-ftCpqOEuFFN66p4tYLT3HZ5i4zzvm4lcPUMRTO7nFEg='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio 0.5.1 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
+<!-- TT Studio 0.5.3 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   :root { --bg:#0d0c0b; --panel:#171512; --line:#3a3226; --gold:#d9b45a; --gold2:#f1d48a; --text:#efe8dc; --muted:#a89f90; --err:#f0a39a; }
@@ -194,7 +194,7 @@
      By default it signs out this device only. "Also sign out my other devices" ends the sign-in on the server too (0.4.1), for a lost phone.
      The email box comes back filled in (only when "Keep me signed in" was ticked), so returning is: Send my code, then the 6 digits. */
   function askSignOut() { $('o-all').checked = admin;   /* 0.5.2 (Forge 0.5.1 N1): for an admin, the box starts ticked */ $('dlg-out').showModal(); $('o-no').focus(); }
-  function signOut(all) { if (all && token) call('signOut', { token: token }).then(function () {}, function () {}); signOutHere(); }
+  function signOut(all) { if (token) call('signOut', { token: token, all: !!all }).then(function () {}, function () {}); signOutHere(); }   // 0.5.3 (Forge 0.5.2 N4): this device only now ends this sign-in on the server too
   function signOutHere() { token = ''; admin = false; store('tt_st', null); $('f-code').hidden = true; $('f-email').hidden = false; $('i-code').value = ''; $('i-email').value = load('tt_em'); show('v-in'); $('i-email').focus(); }
   $('o-no').addEventListener('click', function () { $('dlg-out').close(); });
   $('o-go').addEventListener('click', function () { var all = $('o-all').checked; $('dlg-out').close(); signOut(all); });
@@ -227,11 +227,12 @@
   });
   $('b-out').addEventListener('click', askSignOut); $('b-out2').addEventListener('click', askSignOut);
 
-  function openStudio() {
+  // 0.5.3 (Forge 0.5.2 N1): for an admin with no works the loading card (and its 6 s "Still working" line) stays up until the admin page is ready.
+  function openStudio(noAdmin) {
     call('me', { token: token }).then(function (r) {
-      loaded(); if (!r.ok) { signOutHere(); return; }
-      admin = !!r.admin; if (admin && !r.works.length) { openAdmin(); return; }
-      drawStudio(r);
+      if (!r.ok) { loaded(); signOutHere(); return; }
+      admin = !!r.admin; if (admin && !r.works.length && !noAdmin) { openAdmin(true); return; }
+      loaded(); drawStudio(r);
     }, function () { loaded(); show('v-in'); $('f-code').hidden = true; $('f-email').hidden = false; $('e-email').textContent = 'We could not reach your studio just now. Reload the page to try again.'; });   // 0.4.1 (Forge N3): a slow network keeps the saved sign-in. 0.5.0 (Forge N1): the message shows on the visible form
   }
   function drawStudio(r) {
@@ -280,15 +281,15 @@
     }, function () { busy(b, false); $('d-err').textContent = 'That did not go through. Try again.'; });
   });
 
-  function openAdmin() {
+  function openAdmin(fromLoad) {
     call('adminOverview', { token: token }).then(function (r) {
-      if (!r.ok) { openStudio(); return; } show('v-admin');
+      if (!r.ok) { if (fromLoad) openStudio(true); else openStudio(); return; } if (fromLoad) loaded(); show('v-admin');   // 0.5.3: openStudio(true) can't loop back here
       $('admin-mail').textContent = r.mailLive ? 'Sign-in codes are being emailed.' : 'Test mode: sign-in codes are NOT emailed. They are in the script log.';
       $('a-wd').innerHTML = r.withdrawals.length ? '<table><tr><th>When</th><th>Artist</th><th>Work</th></tr>' + r.withdrawals.map(function (w) { return '<tr><td>' + esc(w.at) + '</td><td>' + esc(w.email) + '</td><td>' + (w.scope === 'all' ? 'All works' : esc(w.ref)) + '</td></tr>'; }).join('') + '</table>' : '<p class="muted">None.</p>';
       var pf = r.profiles || [];
       $('a-prof').innerHTML = pf.length ? '<table><tr><th>When</th><th>Artist</th><th></th></tr>' + pf.map(function (x) { return '<tr><td>' + esc(x.at) + '</td><td>' + esc(x.email) + '</td><td><button class="link" type="button" data-ar="' + esc(x.email) + '">Open</button></td></tr>'; }).join('') + '</table>' : '<p class="muted">None.</p>';
       $('a-list').innerHTML = r.artists.length ? '<table><tr><th>Artist</th><th>Sent</th><th>In review</th><th>Shown</th><th></th></tr>' + r.artists.map(function (a) { return '<tr><td>' + esc(a.name || a.email) + '</td><td>' + a.sent + '</td><td>' + a.in_review + '</td><td>' + a.shown + '</td><td><button class="link" type="button" data-ar="' + esc(a.email) + '">Open</button></td></tr>'; }).join('') + '</table>' : '<p class="muted">No artists yet.</p>';
-    }, function () { show('v-admin'); $('e-admin').textContent = 'That did not go through. Reload the page to try again.'; });   // 0.5.0 (Forge N3): a failed load no longer signs every admin device out
+    }, function () { if (fromLoad) loaded(); show('v-admin'); $('e-admin').textContent = 'That did not go through. Reload the page to try again.'; });   // 0.5.0 (Forge N3): a failed load no longer signs every admin device out
   }
   function openArtist(e) {   // 0.4.1 (Forge N4): an error now shows a line instead of nothing
     var b = e.target.closest('[data-ar]'); if (!b) return; $('e-admin').textContent = '';
