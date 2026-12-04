@@ -87,13 +87,70 @@
 @media (prefers-reduced-motion:reduce){.sub-spin{animation:none}}
 </style>
 <style>html{scrollbar-gutter:stable}</style>
+<style>
+/* r2.3 r2 (L-115): the artist story. Don'ts: don't hide the form behind the story (the Skip link, the hero button and the last step's button jump straight to it); don't play an effect by itself or when the visitor asks for less motion; don't change the art (effects are layers on top); don't show a sample work without its "Sample" mark. */
+.st-skip{display:inline-block;margin:10px 0 0;font-size:15px;color:var(--tt-straw);min-height:44px;line-height:44px}
+.st{position:relative;margin:0;padding:0 0 0 22px;list-style:none}
+.st::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,#b58c4300,#b58c43 8%,#b58c43 92%,#b58c4300)}
+.st-step{position:relative;display:grid;gap:14px;margin:0 0 36px;scroll-margin-top:16px}
+.st-step::before{content:"";position:absolute;left:-22px;top:4px;width:12px;height:12px;border-radius:50%;background:#0d0c0b;border:2px solid var(--tt-straw)}
+.st-fig{margin:0;display:flex;justify-content:center}
+.st-art{position:relative;display:block;width:fit-content;max-width:100%;border-radius:var(--tt-r-lg);overflow:hidden;background:#15130f;outline:none}
+.st-art:focus-visible{box-shadow:var(--tt-focus)}
+.st-art img{display:block;max-width:100%;width:auto;height:auto;max-height:min(62vh,480px)}
+.st-art.is-missing img{visibility:hidden;min-width:260px;min-height:200px}
+.st-art.is-missing::after{content:"Image coming";position:absolute;inset:0;display:grid;place-items:center;color:var(--tt-text-muted);font-size:14px}
+.st-sample{position:absolute;top:10px;left:10px;z-index:4;padding:3px 9px;border-radius:999px;background:#0d0c0bd9;border:1px solid #b58c43;color:#E9DCC0;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.st-step p.st-credit{font-size:12px;color:var(--tt-text-muted);margin:10px 0 0}
+.st-step h3{font-family:var(--tt-font-display);font-size:clamp(22px,5.5vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tt-text)}
+.st-step p{margin:0;font-size:16px;line-height:1.55;color:var(--tt-text)}
+.st-step p.st-nav{margin:14px 0 0}
+.st-next{min-height:44px;border-radius:12px;padding:10px 18px}
+.st-end{margin:0 0 8px}
+@media (hover:hover) and (pointer:fine){.st-step p.st-nav{display:none}}
+@media(min-width:720px){.st-step{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px}.st-step:nth-child(even) .st-fig{order:2}}
+/* effect layers: hidden until played */
+.fx{position:absolute;pointer-events:none;opacity:0;z-index:3}
+.fx-pencil{inset:0;width:100%;height:100%}
+.fx-line{fill:none;stroke:#E9DCC0;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.fx-pencil-tool{width:30px;height:30px;left:62%;top:84%}
+.fx-card{inset:0;background-size:cover;background-position:center;border-radius:inherit;box-shadow:0 8px 24px #000a}
+.fx-box{left:50%;bottom:8%;width:58%;max-width:240px;transform:translateX(-50%);padding:10px 8px;border:2px dashed #b58c43;border-radius:12px;background:#0d0c0be6;text-align:center;font-size:12px;color:#E9DCC0}
+.fx-lens{width:34%;aspect-ratio:1;border-radius:50%;border:3px solid #E9DCC0;box-shadow:0 6px 18px #000b,inset 0 0 0 2px #b58c43;background-repeat:no-repeat;left:0;top:0}
+.fx-dim{inset:0;background:#000}
+.fx-beam{top:-10%;width:56%;height:118%;background:linear-gradient(180deg,#fff6d8cc,#fff6d800 85%);clip-path:polygon(45% 0,55% 0,100% 100%,0 100%);mix-blend-mode:screen;filter:blur(6px)}
+.fx-pool{left:15%;right:15%;bottom:6%;height:34%;border-radius:50%;background:radial-gradient(closest-side,#fff6d8b3,#fff6d800);mix-blend-mode:screen}
+.fx-beam-l{left:-6%;transform-origin:50% 0}
+.fx-beam-r{right:-6%;transform-origin:50% 0}
+.fx-sold{width:34%;max-width:150px;right:6%;bottom:6%}
+.fx-check{stroke-dasharray:1;stroke-dashoffset:1}
+@media (prefers-reduced-motion:no-preference){
+  .st-step.st-in{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}.st-step.st-in.st-on{opacity:1;transform:none}
+  .st-art.fx-play .fx-pencil{animation:fxFade 1.9s ease both}.st-art.fx-play .fx-line{animation:fxDraw 1.3s .1s ease-in-out forwards}
+  .st-art.fx-play .fx-pencil-tool{animation:fxPencil 1.9s ease both}
+  .st-art.fx-play .fx-card{animation:fxCard 1.9s ease-in-out both}.st-art.fx-play .fx-box{animation:fxBox 1.9s ease both}
+  .st-art.fx-play .fx-lens{animation:fxFade 2s ease both}
+  .st-art.fx-play .fx-dim{animation:fxDim 2s ease both}.st-art.fx-play .fx-beam-l{animation:fxBeamL 2s ease-out both}.st-art.fx-play .fx-beam-r{animation:fxBeamR 2s ease-out both}.st-art.fx-play .fx-pool{animation:fxPool 2s ease both}
+  .st-art.fx-play .fx-sold{animation:fxSold 2s ease both}.st-art.fx-play .fx-check{animation:fxDraw .5s .9s ease-out forwards}
+}
+@keyframes fxFade{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
+@keyframes fxDraw{to{stroke-dashoffset:0}}
+@keyframes fxPencil{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}75%{opacity:1;transform:translate(260%,-200%)}100%{opacity:0;transform:translate(300%,-320%)}}
+@keyframes fxCard{0%{opacity:0;transform:none}10%{opacity:1;transform:none}70%{opacity:1;transform:translateY(30%) scale(.16)}85%{opacity:0;transform:translateY(34%) scale(.1)}100%{opacity:0}}
+@keyframes fxBox{0%{opacity:0}15%{opacity:1;box-shadow:none}70%{opacity:1;box-shadow:none}80%{opacity:1;box-shadow:0 0 18px #dcb96f;border-style:solid}92%{opacity:1}100%{opacity:0}}
+@keyframes fxDim{0%{opacity:0}20%{opacity:.6}60%{opacity:.35}88%{opacity:.35}100%{opacity:0}}
+@keyframes fxBeamL{0%{opacity:0;transform:rotate(28deg)}25%{opacity:.9}60%{opacity:.9;transform:rotate(-7deg)}88%{opacity:.8;transform:rotate(-7deg)}100%{opacity:0;transform:rotate(-7deg)}}
+@keyframes fxBeamR{0%{opacity:0;transform:rotate(-28deg)}25%{opacity:.9}60%{opacity:.9;transform:rotate(7deg)}88%{opacity:.8;transform:rotate(7deg)}100%{opacity:0;transform:rotate(7deg)}}
+@keyframes fxPool{0%,40%{opacity:0;transform:scale(.6)}65%{opacity:.9;transform:scale(1)}88%{opacity:.8}100%{opacity:0}}
+@keyframes fxSold{0%{opacity:0;transform:scale(.6)}15%{opacity:1;transform:scale(1.06)}25%{transform:scale(1)}85%{opacity:1}100%{opacity:0}}
+</style>
 <!-- Daybook look (Claude, 2026-11-19). Look only: ids, fields, limits, config.js and review.js are unchanged. Must stay the LAST stylesheet. -->
 <link rel="stylesheet" href="assets/tt-daybook-skin.css">
 
 </head>
 <body class="tt-body tt-lava">
 <div class="tt-room" aria-hidden="true"><i class="tt-glow"></i><i class="tt-glow"></i><i class="tt-smoke"></i></div>
-<!-- TT-SUB v1.7.10-r2.2c (Claude 2026-12-03): release 2.2c = release 2.2b with the D-46 lines in the hero. Before that: TT-SUB v1.7.10-r2.2b (Claude 2026-12-03): release 2.2b = release 2.2 with the LIVE US-resident box line kept ("I confirm I am a US resident."), held for the lawyer gate (L-20). Before that: TT-SUB v1.7.10-r2.2 (Claude 2026-12-03): release 2.2 = release 2.1 + share tags in the head (L-103). No visible word changed. Before that: TT-SUB v1.7.10-r2 (Claude 2026-11-30): release 2 = token page (rebased v1.7.9-sec) + word pass v0.1 + "I live in the US (US resident)". Review Terms, the AI line and the Privacy Notice are unchanged (lawyer). Before that: TT-SUB v1.7.7-sendanother (staging; from live v1.7.6 page): Send another design + spam-line. Original header follows. TT-SUB v1.7.2-review (Arthur 19:28 CT; from v1.7.1): REVIEW-ONLY intake (Arthur 2026-10-22 19:05 CT). Not deployed. -->
+<!-- TT-SUB v1.7.10-r2.3-r5 (Claude 2026-12-03): r5 = r4 with the r2 spotlight beam box and resting angle (7 deg) back; the beams now swing in from outside (start 28 deg outward), so they never cross (GQC-55 r4 MUST) and r3's light pool kept. r4 = the hero link "Submit your work", the old step-2 line about signing removed, fade-in only without reduced motion, no test hook. r2 adds the story effects (Paul 10:53 to 10:59 PM, Arthur 10:58 PM), alternating sides on desktop, a Next step button on phones, and the 5 museum images. Release 2.3 = release 2.2c + L-114 (optional "Where did you hear about us?" and the ?src= tag, sent as source_answer and source_tag; needs intake 1.7.10-a3, live since Dec 3 10:10 PM) + L-115 (the artist story above the form, with sample works marked "Sample") + the GQC-48 Privacy sentence and "four checkboxes". Before that: TT-SUB v1.7.10-r2.2c (Claude 2026-12-03): release 2.2c = release 2.2b with the D-46 lines in the hero. Before that: TT-SUB v1.7.10-r2.2b (Claude 2026-12-03): release 2.2b = release 2.2 with the LIVE US-resident box line kept ("I confirm I am a US resident."), held for the lawyer gate (L-20). Before that: TT-SUB v1.7.10-r2.2 (Claude 2026-12-03): release 2.2 = release 2.1 + share tags in the head (L-103). No visible word changed. Before that: TT-SUB v1.7.10-r2 (Claude 2026-11-30): release 2 = token page (rebased v1.7.9-sec) + word pass v0.1 + "I live in the US (US resident)". Review Terms, the AI line and the Privacy Notice are unchanged (lawyer). Before that: TT-SUB v1.7.7-sendanother (staging; from live v1.7.6 page): Send another design + spam-line. Original header follows. TT-SUB v1.7.2-review (Arthur 19:28 CT; from v1.7.1): REVIEW-ONLY intake (Arthur 2026-10-22 19:05 CT). Not deployed. -->
 <header class="sub-head"><a class="tt-lock" href="https://temperedtees.com" aria-label="Tempered Tees home"><img src="assets/tt-daybook-mark.jpg" alt="" width="160" height="160"><span>TEMPERED TEES</span></a></header>
 
 <main class="tt-wrap pt-main sub-main" id="main">
@@ -101,6 +158,35 @@
   <h1 id="h-hero">Send us your work.</h1>
   <p id="hero-line">Wearable art by real artists. Every work gets its own spotlight. Then it joins The Archive. First works coming soon. If you make art you'd want on a shirt, send it in for review. A person looks at every submission.</p>
   <p class="sub-cta"><a class="tt-btn tt-btn--primary" id="cta-top" href="#sub">Send your work</a><span class="tt-muted" id="limits-line"></span></p>
+  <a class="st-skip" id="st-skip" href="#sub">Submit your work</a>
+</section>
+
+<section class="pt-sec" aria-labelledby="h-story" id="story">
+  <h2 class="tt-h2" id="h-story">How it works</h2>
+  <!-- r2.3 r2 (L-115): one step per sample work; one small effect per step on top of the art (never on the art itself). Effects play on hover or keyboard focus (desktop) or when the "Next step" button brings you to a step (phones); never by themselves; never with reduce motion. r2.3: one step per sample work. Each "Sample" mark is the text of its own .st-sample span: change it there. Sample works are public domain and are never shown as an artist's work. -->
+  <ol class="st">
+    <li class="st-step" id="st-1" data-fx="pencil">
+      <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="The Great Wave by Hokusai, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st1-great-wave-700.webp 700w, assets/story/st1-great-wave.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st1-great-wave.jpg" srcset="assets/story/st1-great-wave-700.jpg 700w, assets/story/st1-great-wave.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="821" loading="lazy" decoding="async"></picture><svg class="fx fx-pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="fx-line" d="M64 88 C70 80 74 86 79 78 S86 72 90 66" pathLength="1"/></svg><svg class="fx fx-pencil-tool" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l3.5-1 12-12-2.5-2.5-12 12L3 21z" fill="#E9DCC0" stroke="#14110c" stroke-width="1"/><path d="M16 5.5l2.5 2.5 1.8-1.8a1 1 0 000-1.4l-1.1-1.1a1 1 0 00-1.4 0L16 5.5z" fill="#b58c43"/></svg><span class="st-sample">Sample</span></span></figure>
+      <div><h3>Make it.</h3><p>Make something you'd want on a shirt. It has to be your own original work.</p><p class="st-credit">Sample: Katsushika Hokusai, <i>The Great Wave</i>, about 1830 to 1832. The Metropolitan Museum of Art. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-2" data-next="st-2">Next step</a></p></div>
+    </li>
+    <li class="st-step" id="st-2" data-fx="send">
+      <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="A Van Gogh self-portrait, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st2-self-portrait-700.webp 549w, assets/story/st2-self-portrait.webp 941w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st2-self-portrait.jpg" srcset="assets/story/st2-self-portrait-700.jpg 549w, assets/story/st2-self-portrait.jpg 941w" sizes="(min-width:720px) 360px, 92vw" alt="" width="941" height="1200" loading="lazy" decoding="async"></picture><span class="fx fx-card" aria-hidden="true"></span><span class="fx fx-box" aria-hidden="true"><b>Send for review</b></span><span class="st-sample">Sample</span></span></figure>
+      <div><h3>Send it in.</h3><p>Send one to three images for review. It takes a few minutes.</p><p class="st-credit">Sample: Vincent van Gogh, <i>Self-Portrait</i>, 1887. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-3" data-next="st-3">Next step</a></p></div>
+    </li>
+    <li class="st-step" id="st-3" data-fx="lens">
+      <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="Sudden Shower by Hiroshige, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st3-sudden-shower-700.webp 481w, assets/story/st3-sudden-shower.webp 824w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st3-sudden-shower.jpg" srcset="assets/story/st3-sudden-shower-700.jpg 481w, assets/story/st3-sudden-shower.jpg 824w" sizes="(min-width:720px) 360px, 92vw" alt="" width="824" height="1200" loading="lazy" decoding="async"></picture><span class="fx fx-lens" aria-hidden="true"></span><span class="st-sample">Sample</span></span></figure>
+      <div><h3>A person looks.</h3><p>A real person looks at every work. You hear back within 14 days.</p><p class="st-credit">Sample: Utagawa Hiroshige, <i>Sudden Shower over Shin-&#332;hashi Bridge and Atake</i>, 1857. The Metropolitan Museum of Art. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-4" data-next="st-4">Next step</a></p></div>
+    </li>
+    <li class="st-step" id="st-4" data-fx="spot">
+      <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="Water Lily Pond by Monet, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st4-water-lily-pond-700.webp 700w, assets/story/st4-water-lily-pond.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st4-water-lily-pond.jpg" srcset="assets/story/st4-water-lily-pond-700.jpg 700w, assets/story/st4-water-lily-pond.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="1067" loading="lazy" decoding="async"></picture><span class="fx fx-dim" aria-hidden="true"></span><span class="fx fx-beam fx-beam-l" aria-hidden="true"></span><span class="fx fx-beam fx-beam-r" aria-hidden="true"></span><span class="fx fx-pool" aria-hidden="true"></span><span class="st-sample">Sample</span></span></figure>
+      <div><h3>Your spotlight.</h3><p>If your work is selected, you get the agreement to read first. Then your work gets its own spotlight, where visitors can get it on a shirt. After that, it joins The Archive.</p><p class="st-credit">Sample: Claude Monet, <i>Water Lily Pond</i>, 1900. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-5" data-next="st-5">Next step</a></p></div>
+    </li>
+    <li class="st-step" id="st-5" data-fx="sold">
+      <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="A Sunday on La Grande Jatte by Seurat, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st5-grande-jatte-700.webp 700w, assets/story/st5-grande-jatte.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st5-grande-jatte.jpg" srcset="assets/story/st5-grande-jatte-700.jpg 700w, assets/story/st5-grande-jatte.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="803" loading="lazy" decoding="async"></picture><svg class="fx fx-sold" viewBox="0 0 120 120" aria-hidden="true"><path class="fx-shirt" d="M40 22l-22 12 8 18 10-5v51h48V47l10 5 8-18-22-12c-3 8-10 12-19 12s-16-4-19-12z" fill="#0d0c0be6" stroke="#b58c43" stroke-width="3" stroke-linejoin="round"/><g class="fx-tag"><rect x="34" y="56" width="52" height="22" rx="6" fill="#b58c43"/><text x="60" y="72" text-anchor="middle" font-family="Hanken Grotesk, system-ui, sans-serif" font-size="13" font-weight="700" fill="#14110c">SOLD</text></g><path class="fx-check" d="M44 92l10 9 22-22" fill="none" stroke="#E9DCC0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span class="st-sample">Sample</span></span></figure>
+      <div><h3>You earn.</h3><p>You earn from every shirt sold with your work. The terms come in writing with the agreement.</p><p class="st-credit">Sample: Georges Seurat, <i>A Sunday on La Grande Jatte</i>, 1884 to 1886. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--primary st-next" href="#sub" data-next="sub">Send us your work</a></p></div>
+    </li>
+  </ol>
+  <p class="st-end"><a class="tt-btn tt-btn--primary" id="st-go" href="#sub">Ready? Send us your work.</a></p>
 </section>
 
 <section class="pt-sec" aria-labelledby="h-need">
@@ -124,6 +210,20 @@
     <label class="tt-label" for="f-link">Portfolio link (optional)</label>
     <input class="tt-input" id="f-link" name="portfolio" type="url" inputmode="url" autocomplete="url" placeholder="https://" maxlength="500" aria-describedby="f-link-err">
     <p class="sub-err" id="f-link-err"></p>
+  </div>
+  <div class="sub-field">
+    <label class="tt-label" for="f-source">Where did you hear about us? (optional)</label>
+    <select class="tt-input" id="f-source" name="source_answer">
+      <option value="">Choose one</option>
+      <option>Discord</option>
+      <option>An email from us</option>
+      <option>An art show or event</option>
+      <option>Pinterest</option>
+      <option>TikTok</option>
+      <option>Instagram</option>
+      <option>A friend or another artist</option>
+      <option>Other</option>
+    </select>
   </div>
   <div class="sub-field">
     <p class="tt-label" id="f-files-lbl">Your work <span aria-hidden="true">*</span></p>
@@ -182,13 +282,13 @@
 <dialog class="sub-dlg" id="privacy" aria-labelledby="privacy-h">
   <div class="sub-dlg__bar"><h2 id="privacy-h">Privacy Notice</h2><button type="button" class="sub-dlg__close" data-close>Close</button></div>
   <div class="sub-dlg__body">
-    <p><strong>What we collect.</strong> Your name, email, portfolio link, the images you upload, your answers to the three checkboxes, and the date and time you sent them.</p>
+    <p><strong>What we collect.</strong> Your name, email, portfolio link, the images you upload, your answers to the four checkboxes, and the date and time you sent them. If you answer the optional question about how you heard of us, or open this page from a tagged link, we store that answer and the source tag with your submission so we can see how people found this page.</p>
     <p><strong>Why.</strong> Only to review your design and to contact you about it.</p>
     <p id="privacy-where"><strong>Where it goes.</strong> Submissions are sent to artists@temperedtees.com and forwarded to a private Gmail account (hosted by Google) run by the team that operates Tempered Tees. Only that team reads them. We use your name, email and files only to review your work and reply to you, and we never sell or share them.</p>
     <p id="privacy-retention"><strong>How long.</strong> If we don't select your work, we delete it within 12 months. If you ask us to delete it sooner, we delete it from all of our inboxes and storage, including trash, within 30 days of your request.</p>
     <p id="privacy-ai"><strong>No AI training.</strong> We never use your submissions to train AI.</p>
     <p><strong>18+ only.</strong> This page is for people 18 and older. If we learn someone under 18 sent a design, we delete it.</p>
-    <p class="sub-hint" id="privacy-updated">Last updated October 22, 2026. Tempered Tees LLC, PO Box 114, Sugar Grove, IL 60554.</p>
+    <p class="sub-hint" id="privacy-updated">Last updated December 3, 2026. Tempered Tees LLC, PO Box 114, Sugar Grove, IL 60554.</p>
   </div>
 </dialog>
 
@@ -217,6 +317,50 @@
   }
   cta.addEventListener('click', function (e) { if (cardShowing()) { e.preventDefault(); resetForm(); } });
   again.addEventListener('click', resetForm);
+})();
+</script>
+<script>
+/* r2.3 r4 (L-115): the story. A missing picture shows "Image coming". Steps fade in once as they scroll into view, only when reduce motion is off (the IntersectionObserver never starts with reduce motion on). No test hooks ship on this page.
+   Effects: play(step) adds .fx-play to the art for about 2 s, then removes it. Triggers: hover or keyboard focus on the art (desktop), or the "Next step" button arriving at a step.
+   Don'ts: don't play an effect by itself (no timer, no scroll trigger); don't play any effect with reduce motion (the button still moves you); don't touch the form, the payload or review.js. */
+(function () {
+  'use strict';
+  var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+  Array.prototype.forEach.call(document.querySelectorAll('.st-art img'), function (im) {
+    var art = im.closest('.st-art'); function miss() { art.classList.add('is-missing'); }
+    if (im.complete && im.naturalWidth === 0 && im.getAttribute('src')) miss(); else im.addEventListener('error', miss);
+  });
+  function lens(art) {   // the 2x lens drifts across the picture; its view is the same picture at twice the size
+    var el = art.querySelector('.fx-lens'), img = art.querySelector('img'); if (!el || !img) return;
+    var src = img.currentSrc || img.src, W = art.clientWidth, H = art.clientHeight, L = el.offsetWidth || W * 0.34, t0 = null;
+    el.style.backgroundImage = 'url("' + src + '")'; el.style.backgroundSize = (W * 2) + 'px ' + (H * 2) + 'px';
+    function at(p) { var x = W * (0.18 + 0.64 * p) , y = H * (0.3 + 0.35 * Math.sin(p * Math.PI)); el.style.transform = 'translate(' + (x - L / 2) + 'px,' + (y - L / 2) + 'px)'; el.style.backgroundPosition = (-(x * 2 - L / 2)) + 'px ' + (-(y * 2 - L / 2)) + 'px'; }
+    function step(ts) { if (t0 === null) t0 = ts; var p = Math.min(1, (ts - t0) / 1900); at(p); if (p < 1 && art.classList.contains('fx-play')) requestAnimationFrame(step); }
+    at(0); requestAnimationFrame(step);
+  }
+  function play(step) {
+    if (calm || !step) return; var art = step.querySelector('.st-art'); if (!art || art.classList.contains('fx-play') || art.classList.contains('is-missing')) return;
+    if (step.getAttribute('data-fx') === 'send') { var c = art.querySelector('.fx-card'), im = art.querySelector('img'); if (c && im) c.style.backgroundImage = 'url("' + (im.currentSrc || im.src) + '")'; }
+    art.classList.add('fx-play'); if (step.getAttribute('data-fx') === 'lens') lens(art);
+    setTimeout(function () { art.classList.remove('fx-play'); }, 2200);
+  }
+  var canHover = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
+  Array.prototype.forEach.call(document.querySelectorAll('.st-step'), function (stp) {
+    var art = stp.querySelector('.st-art');
+    if (canHover) art.addEventListener('mouseenter', function () { play(stp); });
+    art.addEventListener('focus', function () { play(stp); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('.st-next'), function (a) {
+    a.addEventListener('click', function (e) {
+      var id = a.getAttribute('data-next'), to = document.getElementById(id); if (!to) return; e.preventDefault();
+      to.scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+      if (id === 'sub') { var f = document.getElementById('f-name'); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, calm ? 0 : 500); return; }
+      to.classList.add('st-on'); setTimeout(function () { play(to); }, calm ? 0 : 550);
+    });
+  });
+  if (calm || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('st-on'); io.unobserve(e.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+  Array.prototype.forEach.call(document.querySelectorAll('.st-step'), function (el) { el.classList.add('st-in'); io.observe(el); });
 })();
 </script>
 </body>
