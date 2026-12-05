@@ -105,15 +105,19 @@
 .st-step h3{font-family:var(--tt-font-display);font-size:clamp(22px,5.5vw,28px);line-height:1.15;margin:0 0 6px;color:var(--tt-text)}
 .st-step p{margin:0;font-size:16px;line-height:1.55;color:var(--tt-text)}
 .st-step p.st-nav{margin:14px 0 0}
+.st-step p+p:not(.st-credit):not(.st-nav){margin-top:10px}
 .st-next{min-height:44px;border-radius:12px;padding:10px 18px}
 .st-end{margin:0 0 8px}
+/* r2.4 (L-119): optional title per work. Shown only when the intake says it accepts titles. */
+.sub-title{display:block;margin:6px 0 2px;font-size:14px}
+.sub-title input{margin-top:4px;width:100%;max-width:420px}
 @media (hover:hover) and (pointer:fine){.st-step p.st-nav{display:none}}
 @media(min-width:720px){.st-step{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:28px}.st-step:nth-child(even) .st-fig{order:2}}
 /* effect layers: hidden until played */
 .fx{position:absolute;pointer-events:none;opacity:0;z-index:3}
 .fx-pencil{inset:0;width:100%;height:100%}
-.fx-line{fill:none;stroke:#E9DCC0;stroke-width:1.2;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
-.fx-pencil-tool{width:30px;height:30px;left:62%;top:84%}
+.fx-line{fill:none;stroke:#2a2620;stroke-width:2;filter:drop-shadow(0 0 1.5px #f3ead6);stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.fx-pencil-tool{width:30px;height:30px;left:60%;top:90%;margin:-26px 0 0 -4px}
 .fx-card{inset:0;background-size:cover;background-position:center;border-radius:inherit;box-shadow:0 8px 24px #000a}
 .fx-box{left:50%;bottom:8%;width:58%;max-width:240px;transform:translateX(-50%);padding:10px 8px;border:2px dashed #b58c43;border-radius:12px;background:#0d0c0be6;text-align:center;font-size:12px;color:#E9DCC0}
 .fx-lens{width:34%;aspect-ratio:1;border-radius:50%;border:3px solid #E9DCC0;box-shadow:0 6px 18px #000b,inset 0 0 0 2px #b58c43;background-repeat:no-repeat;left:0;top:0}
@@ -126,8 +130,8 @@
 .fx-check{stroke-dasharray:1;stroke-dashoffset:1}
 @media (prefers-reduced-motion:no-preference){
   .st-step.st-in{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease}.st-step.st-in.st-on{opacity:1;transform:none}
-  .st-art.fx-play .fx-pencil{animation:fxFade 1.9s ease both}.st-art.fx-play .fx-line{animation:fxDraw 1.3s .1s ease-in-out forwards}
-  .st-art.fx-play .fx-pencil-tool{animation:fxPencil 1.9s ease both}
+  .st-art.fx-play .fx-pencil{animation:fxFade 3.6s ease both}.st-art.fx-play .fx-line{animation:fxDraw 2.88s 0.22s linear forwards}
+  .st-art.fx-play .fx-pencil-tool{animation:fxPencil 3.6s linear both}
   .st-art.fx-play .fx-card{animation:fxCard 1.9s ease-in-out both}.st-art.fx-play .fx-box{animation:fxBox 1.9s ease both}
   .st-art.fx-play .fx-lens{animation:fxFade 2s ease both}
   .st-art.fx-play .fx-dim{animation:fxDim 2s ease both}.st-art.fx-play .fx-beam-l{animation:fxBeamL 2s ease-out both}.st-art.fx-play .fx-beam-r{animation:fxBeamR 2s ease-out both}.st-art.fx-play .fx-pool{animation:fxPool 2s ease both}
@@ -135,7 +139,7 @@
 }
 @keyframes fxFade{0%{opacity:0}12%{opacity:1}85%{opacity:1}100%{opacity:0}}
 @keyframes fxDraw{to{stroke-dashoffset:0}}
-@keyframes fxPencil{0%{opacity:0;transform:translate(0,0)}10%{opacity:1}75%{opacity:1;transform:translate(260%,-200%)}100%{opacity:0;transform:translate(300%,-320%)}}
+@keyframes fxPencil{0%{opacity:0;left:60%;top:90%}6.0%{opacity:1;left:60%;top:90%}11.1%{opacity:1;left:64%;top:86%}17.1%{opacity:1;left:67%;top:92%}23.6%{opacity:1;left:71%;top:86%}29.7%{opacity:1;left:74%;top:92%}36.2%{opacity:1;left:78%;top:86%}42.2%{opacity:1;left:81%;top:92%}48.7%{opacity:1;left:85%;top:86%}54.0%{opacity:1;left:88%;top:91%}58.5%{opacity:1;left:92%;top:88%}66.2%{opacity:1;left:86%;top:94%}86.0%{opacity:1;left:64%;top:94%}100%{opacity:0;left:64%;top:94%}}
 @keyframes fxCard{0%{opacity:0;transform:none}10%{opacity:1;transform:none}70%{opacity:1;transform:translateY(30%) scale(.16)}85%{opacity:0;transform:translateY(34%) scale(.1)}100%{opacity:0}}
 @keyframes fxBox{0%{opacity:0}15%{opacity:1;box-shadow:none}70%{opacity:1;box-shadow:none}80%{opacity:1;box-shadow:0 0 18px #dcb96f;border-style:solid}92%{opacity:1}100%{opacity:0}}
 @keyframes fxDim{0%{opacity:0}20%{opacity:.6}60%{opacity:.35}88%{opacity:.35}100%{opacity:0}}
@@ -150,7 +154,7 @@
 </head>
 <body class="tt-body tt-lava">
 <div class="tt-room" aria-hidden="true"><i class="tt-glow"></i><i class="tt-glow"></i><i class="tt-smoke"></i></div>
-<!-- TT-SUB v1.7.10-r2.3-r5 (Claude 2026-12-03): r5 = r4 with the r2 spotlight beam box and resting angle (7 deg) back; the beams now swing in from outside (start 28 deg outward), so they never cross (GQC-55 r4 MUST) and r3's light pool kept. r4 = the hero link "Submit your work", the old step-2 line about signing removed, fade-in only without reduced motion, no test hook. r2 adds the story effects (Paul 10:53 to 10:59 PM, Arthur 10:58 PM), alternating sides on desktop, a Next step button on phones, and the 5 museum images. Release 2.3 = release 2.2c + L-114 (optional "Where did you hear about us?" and the ?src= tag, sent as source_answer and source_tag; needs intake 1.7.10-a3, live since Dec 3 10:10 PM) + L-115 (the artist story above the form, with sample works marked "Sample") + the GQC-48 Privacy sentence and "four checkboxes". Before that: TT-SUB v1.7.10-r2.2c (Claude 2026-12-03): release 2.2c = release 2.2b with the D-46 lines in the hero. Before that: TT-SUB v1.7.10-r2.2b (Claude 2026-12-03): release 2.2b = release 2.2 with the LIVE US-resident box line kept ("I confirm I am a US resident."), held for the lawyer gate (L-20). Before that: TT-SUB v1.7.10-r2.2 (Claude 2026-12-03): release 2.2 = release 2.1 + share tags in the head (L-103). No visible word changed. Before that: TT-SUB v1.7.10-r2 (Claude 2026-11-30): release 2 = token page (rebased v1.7.9-sec) + word pass v0.1 + "I live in the US (US resident)". Review Terms, the AI line and the Privacy Notice are unchanged (lawyer). Before that: TT-SUB v1.7.7-sendanother (staging; from live v1.7.6 page): Send another design + spam-line. Original header follows. TT-SUB v1.7.2-review (Arthur 19:28 CT; from v1.7.1): REVIEW-ONLY intake (Arthur 2026-10-22 19:05 CT). Not deployed. -->
+<!-- TT-SUB v1.7.10-r2.4 (Claude 2026-12-04): release 2.4 = 2.3 r5 + L-116 (the step-1 pencil scribbles along the bottom-right edge for about 3 s; corner layer only; plays only on hover, focus or Next step; never with reduce motion) + Paul's signature line in story step 1 + L-119 (an optional Title box per work, shown only when the intake's token answer lists the feature "work_titles"; sent as work_titles). Before that: TT-SUB v1.7.10-r2.3-r5 (Claude 2026-12-03): r5 = r4 with the r2 spotlight beam box and resting angle (7 deg) back; the beams now swing in from outside (start 28 deg outward), so they never cross (GQC-55 r4 MUST) and r3's light pool kept. r4 = the hero link "Submit your work", the old step-2 line about signing removed, fade-in only without reduced motion, no test hook. r2 adds the story effects (Paul 10:53 to 10:59 PM, Arthur 10:58 PM), alternating sides on desktop, a Next step button on phones, and the 5 museum images. Release 2.3 = release 2.2c + L-114 (optional "Where did you hear about us?" and the ?src= tag, sent as source_answer and source_tag; needs intake 1.7.10-a3, live since Dec 3 10:10 PM) + L-115 (the artist story above the form, with sample works marked "Sample") + the GQC-48 Privacy sentence and "four checkboxes". Before that: TT-SUB v1.7.10-r2.2c (Claude 2026-12-03): release 2.2c = release 2.2b with the D-46 lines in the hero. Before that: TT-SUB v1.7.10-r2.2b (Claude 2026-12-03): release 2.2b = release 2.2 with the LIVE US-resident box line kept ("I confirm I am a US resident."), held for the lawyer gate (L-20). Before that: TT-SUB v1.7.10-r2.2 (Claude 2026-12-03): release 2.2 = release 2.1 + share tags in the head (L-103). No visible word changed. Before that: TT-SUB v1.7.10-r2 (Claude 2026-11-30): release 2 = token page (rebased v1.7.9-sec) + word pass v0.1 + "I live in the US (US resident)". Review Terms, the AI line and the Privacy Notice are unchanged (lawyer). Before that: TT-SUB v1.7.7-sendanother (staging; from live v1.7.6 page): Send another design + spam-line. Original header follows. TT-SUB v1.7.2-review (Arthur 19:28 CT; from v1.7.1): REVIEW-ONLY intake (Arthur 2026-10-22 19:05 CT). Not deployed. -->
 <header class="sub-head"><a class="tt-lock" href="https://temperedtees.com" aria-label="Tempered Tees home"><img src="assets/tt-daybook-mark.jpg" alt="" width="160" height="160"><span>TEMPERED TEES</span></a></header>
 
 <main class="tt-wrap pt-main sub-main" id="main">
@@ -166,8 +170,8 @@
   <!-- r2.3 r2 (L-115): one step per sample work; one small effect per step on top of the art (never on the art itself). Effects play on hover or keyboard focus (desktop) or when the "Next step" button brings you to a step (phones); never by themselves; never with reduce motion. r2.3: one step per sample work. Each "Sample" mark is the text of its own .st-sample span: change it there. Sample works are public domain and are never shown as an artist's work. -->
   <ol class="st">
     <li class="st-step" id="st-1" data-fx="pencil">
-      <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="The Great Wave by Hokusai, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st1-great-wave-700.webp 700w, assets/story/st1-great-wave.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st1-great-wave.jpg" srcset="assets/story/st1-great-wave-700.jpg 700w, assets/story/st1-great-wave.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="821" loading="lazy" decoding="async"></picture><svg class="fx fx-pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="fx-line" d="M64 88 C70 80 74 86 79 78 S86 72 90 66" pathLength="1"/></svg><svg class="fx fx-pencil-tool" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l3.5-1 12-12-2.5-2.5-12 12L3 21z" fill="#E9DCC0" stroke="#14110c" stroke-width="1"/><path d="M16 5.5l2.5 2.5 1.8-1.8a1 1 0 000-1.4l-1.1-1.1a1 1 0 00-1.4 0L16 5.5z" fill="#b58c43"/></svg><span class="st-sample">Sample</span></span></figure>
-      <div><h3>Make it.</h3><p>Make something you'd want on a shirt. It has to be your own original work.</p><p class="st-credit">Sample: Katsushika Hokusai, <i>The Great Wave</i>, about 1830 to 1832. The Metropolitan Museum of Art. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-2" data-next="st-2">Next step</a></p></div>
+      <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="The Great Wave by Hokusai, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st1-great-wave-700.webp 700w, assets/story/st1-great-wave.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st1-great-wave.jpg" srcset="assets/story/st1-great-wave-700.jpg 700w, assets/story/st1-great-wave.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="821" loading="lazy" decoding="async"></picture><svg class="fx fx-pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="fx-line" d="M60 90 L64 86 L67 92 L71 86 L74 92 L78 86 L81 92 L85 86 L88 91 L92 88 L86 94 L64 94" pathLength="1"/></svg><svg class="fx fx-pencil-tool" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l3.5-1 12-12-2.5-2.5-12 12L3 21z" fill="#E9DCC0" stroke="#14110c" stroke-width="1"/><path d="M16 5.5l2.5 2.5 1.8-1.8a1 1 0 000-1.4l-1.1-1.1a1 1 0 00-1.4 0L16 5.5z" fill="#b58c43"/></svg><span class="st-sample">Sample</span></span></figure>
+      <div><h3>Make it.</h3><p>Make something you'd want on a shirt. It has to be your own original work.</p><p>We encourage you to sign your work. Your signature tells everyone a real artist made this, and we love to see it on the shirt.</p><p class="st-credit">Sample: Katsushika Hokusai, <i>The Great Wave</i>, about 1830 to 1832. The Metropolitan Museum of Art. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-2" data-next="st-2">Next step</a></p></div>
     </li>
     <li class="st-step" id="st-2" data-fx="send">
       <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="A Van Gogh self-portrait, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st2-self-portrait-700.webp 549w, assets/story/st2-self-portrait.webp 941w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st2-self-portrait.jpg" srcset="assets/story/st2-self-portrait-700.jpg 549w, assets/story/st2-self-portrait.jpg 941w" sizes="(min-width:720px) 360px, 92vw" alt="" width="941" height="1200" loading="lazy" decoding="async"></picture><span class="fx fx-card" aria-hidden="true"></span><span class="fx fx-box" aria-hidden="true"><b>Send for review</b></span><span class="st-sample">Sample</span></span></figure>
@@ -321,7 +325,7 @@
 </script>
 <script>
 /* r2.3 r4 (L-115): the story. A missing picture shows "Image coming". Steps fade in once as they scroll into view, only when reduce motion is off (the IntersectionObserver never starts with reduce motion on). No test hooks ship on this page.
-   Effects: play(step) adds .fx-play to the art for about 2 s, then removes it. Triggers: hover or keyboard focus on the art (desktop), or the "Next step" button arriving at a step.
+   Effects: play(step) adds .fx-play to the art for about 2 s (the step-1 pencil: about 3.8 s), then removes it. Triggers: hover or keyboard focus on the art (desktop), or the "Next step" button arriving at a step.
    Don'ts: don't play an effect by itself (no timer, no scroll trigger); don't play any effect with reduce motion (the button still moves you); don't touch the form, the payload or review.js. */
 (function () {
   'use strict';
@@ -342,7 +346,7 @@
     if (calm || !step) return; var art = step.querySelector('.st-art'); if (!art || art.classList.contains('fx-play') || art.classList.contains('is-missing')) return;
     if (step.getAttribute('data-fx') === 'send') { var c = art.querySelector('.fx-card'), im = art.querySelector('img'); if (c && im) c.style.backgroundImage = 'url("' + (im.currentSrc || im.src) + '")'; }
     art.classList.add('fx-play'); if (step.getAttribute('data-fx') === 'lens') lens(art);
-    setTimeout(function () { art.classList.remove('fx-play'); }, 2200);
+    setTimeout(function () { art.classList.remove('fx-play'); }, step.getAttribute('data-fx') === 'pencil' ? 3800 : 2200);   // r2.4 (L-116): the pencil plays about 3.6 s
   }
   var canHover = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
   Array.prototype.forEach.call(document.querySelectorAll('.st-step'), function (stp) {
