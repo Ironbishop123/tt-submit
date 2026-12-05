@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-ftCpqOEuFFN66p4tYLT3HZ5i4zzvm4lcPUMRTO7nFEg='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-RHBibt2+PCKdOe7UeUWBCe7jHBdnXvVDPmkbwjugWPA='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio 0.5.3 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
+<!-- TT Studio 0.6.0 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   :root { --bg:#0d0c0b; --panel:#171512; --line:#3a3226; --gold:#d9b45a; --gold2:#f1d48a; --text:#efe8dc; --muted:#a89f90; --err:#f0a39a; }
@@ -53,6 +53,10 @@
   .load-card .muted { margin: 0; min-height: 1.4em; }
   @media (prefers-reduced-motion: reduce) { .load-bar i { animation: none; left: 0; width: 100%; opacity: .55; } }
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  /* 0.6.0 (L-155): the agreement panel. Shown only while signing is open (SIGNING_ON) and there is something to sign. */
+  .sign .doc { white-space: pre-wrap; max-height: 320px; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 14px; line-height: 1.5; }
+  .sign .doc mark { background: var(--gold2); color: #1a1408; padding: 0 2px; border-radius: 2px; }
+  .sign ul { margin: 8px 0 12px; padding-left: 18px; }
 </style>
 </head>
 <body>
@@ -99,6 +103,24 @@
     <p class="muted" id="viewing" hidden>Tempered Tees view of this artist's studio. <button class="link" id="b-admin-back" type="button">Back to all artists</button></p>
     <h1 id="h-studio">Your studio</h1>
     <p id="who"></p>
+    <!-- 0.6.0 (L-155): the agreement panel. Hidden unless the server says there is something to sign. -->
+    <section class="panel sign" id="sign" hidden aria-labelledby="sg-h">
+      <h2 id="sg-h">Your agreement</h2>
+      <div id="sg-body">
+        <p id="sg-intro"></p>
+        <ul id="sg-works"></ul>
+        <div class="doc" id="sg-doc" tabindex="0" role="document" aria-label="Agreement text"></div>
+        <div class="field" id="sg-name-wrap"><label for="sg-name">Your full legal name</label><input type="text" id="sg-name" autocomplete="name" maxlength="100"></div>
+        <button class="gold" id="sg-getcode" type="button">Get signing code</button>
+        <p class="muted" id="sg-sent" hidden></p>
+        <div class="field" id="sg-code-wrap" hidden><label for="sg-code">Signing code</label><input type="text" id="sg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
+        <label class="keep" for="sg-agree"><input type="checkbox" id="sg-agree"> I agree</label>
+        <p class="muted" id="sg-privacy" hidden></p>
+        <button class="gold" id="sg-go" type="button" disabled>Sign</button>
+        <p class="err" id="sg-err" role="alert"></p>
+      </div>
+      <p class="ok" id="sg-done" role="status" hidden></p>
+    </section>
     <div class="nums" aria-label="Your numbers">
       <div class="num"><b id="n-shown">0</b><span>Works shown</span></div>
       <div class="num"><b id="n-sent">0</b><span>Works sent</span></div>
@@ -247,7 +269,49 @@
     $('all-wrap').hidden = r.viewing || !r.works.length; $('b-all').hidden = !!r.all_requested; $('all-tag').hidden = !r.all_requested;
     $('visitor').hidden = !r.visitor_url || r.viewing; if (r.visitor_url) $('visitor').href = r.visitor_url;
     drawProfile(r);
+    if (r.viewing) $('sign').hidden = true; else loadSign();
   }
+  /* 0.6.0 (L-155): signing. The server decides everything (what to sign, the text, the works); the page only shows it.
+     After Sign the page says "Signed. Thank you." The date comes later, by email, from the console (never from this page). */
+  var sg = null, sgWait = 0;
+  function loadSign() {
+    $('sign').hidden = true;
+    call('signInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) drawSign(r); }, function () {});
+  }
+  function sgText() {
+    var nm = sg.needsName ? $('sg-name').value.replace(/\s+/g, ' ').trim() : '';
+    var parts = String(sg.text).split(/(\{legal_name\}|\{email\})/);
+    return parts.map(function (p) { return p === '{email}' ? esc(sg.email) : p === '{legal_name}' ? '<mark>' + (nm ? esc(nm) : 'your full legal name') + '</mark>' : esc(p); }).join('');
+  }
+  function drawSign(r) {
+    sg = r; $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = '';
+    $('sg-intro').textContent = r.kind === 'master' ? 'Please read the agreement. It covers these works:' : 'A short addendum adds this work to the agreement you signed:';
+    $('sg-works').innerHTML = r.works.map(function (w) { return '<li>' + esc(w.title) + '</li>'; }).join('');
+    $('sg-name-wrap').hidden = !r.needsName; $('sg-name').value = ''; $('sg-code').value = ''; $('sg-agree').checked = false;
+    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-doc').innerHTML = sgText(); sgReady();
+  }
+  function sgReady() { $('sg-go').disabled = !(sg && $('sg-agree').checked && /^\d{6}$/.test($('sg-code').value.replace(/\D/g, '')) && (!sg.needsName || $('sg-name').value.trim().length >= 2)); }
+  $('sg-name').addEventListener('input', function () { if (sg) $('sg-doc').innerHTML = sgText(); sgReady(); });
+  $('sg-code').addEventListener('input', sgReady); $('sg-agree').addEventListener('change', sgReady);
+  $('sg-getcode').addEventListener('click', function () {
+    var b = $('sg-getcode'); $('sg-err').textContent = ''; busy(b, true, 'Sending…');
+    call('signCode', { token: token }).then(function (r) {
+      busy(b, false); if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } $('sg-err').textContent = r.error; return; }
+      $('sg-sent').hidden = false; $('sg-sent').textContent = r.mailOn ? 'A signing code is on its way to your email. It works once, for 10 minutes.' : 'Test mode: no email is sent. Tempered Tees can read the code from the script log.';
+      $('sg-code-wrap').hidden = false; $('sg-code').focus();
+      b.textContent = 'Resend code'; b.disabled = true; clearTimeout(sgWait); sgWait = setTimeout(function () { b.disabled = false; }, (r.resendAfter || 60) * 1000);
+    }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; });
+  });
+  $('sg-go').addEventListener('click', function () {
+    var b = $('sg-go'); $('sg-err').textContent = ''; busy(b, true, 'Signing…');
+    call('sign', { token: token, code: $('sg-code').value.replace(/\D/g, ''), legalName: sg.needsName ? $('sg-name').value : '', agree: $('sg-agree').checked, doc: sg.doc }).then(function (r) {
+      busy(b, false);
+      if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } if (r.code === 'CHANGED') { $('sg-err').textContent = r.error; loadSign(); return; } $('sg-err').textContent = r.error; sgReady(); return; }
+      $('sg-body').hidden = true; $('sg-done').hidden = false;
+      $('sg-done').textContent = 'Signed. Thank you.' + (r.dateMailOn ? ' Your date will come by email from artists@temperedtees.com.' : '');
+      $('sg-done').focus && $('sg-done').setAttribute('tabindex', '-1'); $('sg-done').focus();
+    }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; sgReady(); });
+  });
   function drawProfile(r) {
     var pr = r.profile || {};
     $('f-prof').hidden = !!r.viewing; $('prof-ro').hidden = !r.viewing;
