@@ -1,4 +1,5 @@
-/* TT-SUB v1.7.10-r2.4.1 r2 (Claude 2026-12-04, L-138): adds a help line under the Title box ("Optional. Up to 60 characters. If you leave this blank, the work stays untitled."), tied to the input by aria-describedby. The box still shows only when the intake lists work_titles. */
+/* TT-SUB v1.7.10-r2.5 (Claude 2026-12-05, L-165): the "Name shown on your work" box (display_name). It shows, is required and is sent ONLY when the intake's token answer lists 'display_name' in features. Until then the page sends exactly what 2.4.1 r2 sent.
+   TT-SUB v1.7.10-r2.4.1 r2 (Claude 2026-12-04, L-138): adds a help line under the Title box ("Optional. Up to 60 characters. If you leave this blank, the work stays untitled."), tied to the input by aria-describedby. The box still shows only when the intake lists work_titles. */
 /* TT-SUB v1.7.10-r2.4 (Claude 2026-12-04): release 2.4 (L-119). An optional Title box per work (60 characters). It shows only when the intake's token answer lists 'work_titles' in features. Until then the page sends nothing new, so the live intake (exact field list) still takes every post. Sent as work_titles: one string per image, same order, end spaces trimmed, '' = untitled. Before that: TT-SUB v1.7.10-r2.3 (Claude 2026-12-03): release 2.3. Adds two optional fields for L-114 (intake 1.7.10-a3 accepts them): source_tag = the raw ?src= value of this page's address ('' if none), and source_answer = the picked label of "Where did you hear about us?" ('' if none). The server checks both against its own lists; neither can block a send. Before that: TT-SUB v1.7.10-r2.2b (Claude 2026-12-03): release 2.2b. The US-resident message is the LIVE one again ('Confirm you are a US resident.'); three messages differ from live (image, terms, not sent). Before that: TT-SUB v1.7.10-r2.1 (Claude 2026-11-30): release 2.1. Base: Arthur's token file v2 (sha256 9c6c902a, with Gatekeeper's 5 s token timeout). Token code unchanged; four messages changed (image, US resident, terms, not sent). Before that: REBASED onto live bf27ad19 (keeps us_resident) 2026-11-28, CANDIDATE v2 (adds Gatekeeper M1 5 s token timeout). TT-SUB v1.7.9-sec (2026-10-30): adds a short-lived page token. On load (and again after each send, and when it is 20 minutes old) the page asks the backend for a token (GET <exec>?action=token) and sends it, with location.origin, in every submission. If the token cannot be fetched the page still submits; the backend decides (log mode accepts, enforce mode refuses). The token is NOT a secret (anyone can read it from this page); see TT-SUB_Security.gs.
    TT-SUB v1.7.1-review: REVIEW-ONLY intake client. No account, review only.
    Limits are mirrored in ../../TT-SUB_Review_Intake.gs (a test checks they match). */
@@ -7,7 +8,7 @@
   var L = window.TT_REVIEW_LIMITS = { minFiles: 1, maxFiles: 3, maxFileBytes: 7 * 1024 * 1024, maxTotalBytes: 15 * 1024 * 1024,
     types: { 'image/png': ['png'], 'image/jpeg': ['jpg', 'jpeg'], 'image/webp': ['webp'] }, minSubmitMs: 3000 };
   var URL_ = typeof window.WEB_APP_URL === 'string' ? window.WEB_APP_URL : '';
-  var $ = function (id) { return document.getElementById(id); }, files = [], titles = [], TITLES_ON = false, TITLE_MAX = 60, t0 = Date.now(), busy = false;
+  var $ = function (id) { return document.getElementById(id); }, files = [], titles = [], TITLES_ON = false, TITLE_MAX = 60, DISPLAY_ON = false, DISPLAY_MAX = 60, t0 = Date.now(), busy = false;
   function size(b) { return b < 1048576 ? Math.max(1, Math.round(b / 1024)) + ' KB' : (b / 1048576).toFixed(1).replace(/\.0$/, '') + ' MB'; }
   var hint = 'PNG, JPG or WEBP · ' + L.minFiles + ' to ' + L.maxFiles + ' images · ' + size(L.maxFileBytes) + ' max each, ' + size(L.maxTotalBytes) + ' total';
   $('f-files-hint').textContent = hint; $('limits-line').textContent = L.minFiles + ' to ' + L.maxFiles + ' images · no account needed';
@@ -49,6 +50,7 @@
   function validate() {
     var ok = true, v = function (id) { return $(id).value.trim(); };
     ok = err('f-name-err', v('f-name') ? '' : 'Enter your name.') && ok;
+    if (DISPLAY_ON) ok = err('f-display-err', !v('f-display') ? 'Enter the name to show with your work.' : (/[{}<>]/.test(v('f-display')) ? 'Use letters, numbers and simple punctuation only.' : '')) && ok;   // r2.5 (L-165)
     ok = err('f-email-err', !v('f-email') ? 'Enter your email.' : (/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(v('f-email')) ? '' : 'Enter a valid email, like name@example.com.')) && ok;
     ok = err('f-link-err', !v('f-link') ? '' : (/^https?:\/\/[^\s/$.?#][^\s]*\.[^\s]{2,}/i.test(v('f-link')) ? '' : 'Enter a full link starting with https://')) && ok;
     if (files.length < L.minFiles) ok = err('f-files-err', 'Add at least one image of your work.') && ok;
@@ -66,6 +68,7 @@
     var f = fetch(URL_ + '?action=token', { method: 'GET', redirect: 'follow' }).then(function (r) { return r.json(); })
       .then(function (j) { if (j && j.ok === true && typeof j.token === 'string') { tok.v = j.token; tok.t = Date.now(); }
         if (!TITLES_ON && j && Array.isArray(j.features) && j.features.indexOf('work_titles') >= 0) { TITLES_ON = true; render(); }   // r2.4 (L-119)
+        if (!DISPLAY_ON && j && Array.isArray(j.features) && j.features.indexOf('display_name') >= 0) { DISPLAY_ON = true; $('f-display-field').hidden = false; $('f-display').required = true; }   // r2.5 (L-165)
         return tok.v; })
       .catch(function () { return tok.v; });
     // GK M1 suggestion: never wait more than 5 s for the token. A late answer still updates tok for the next send.
@@ -86,6 +89,7 @@
     Promise.all([Promise.all(files.map(function (f) { return b64(f).then(function (d) { return { name: f.name, type: f.type, size: f.size, b64: d }; }); })), getToken(false)]).then(function (pair) {
       var fl = pair[0], body = { kind: 'tt-review-intake/1', name: $('f-name').value.trim(), email: $('f-email').value.trim(), portfolio: $('f-link').value.trim(),
         age_18: $('f-age').checked, us_resident: $('f-resident').checked, original_no_ai: $('f-orig').checked, review_terms: $('f-terms').checked, review_terms_text: $('review-terms').textContent, website: $('f-website').value, files: fl, token: pair[1], page: location.origin, source_tag: SRC_TAG, source_answer: $('f-source') ? $('f-source').value : '' };
+      if (DISPLAY_ON) body.display_name = $('f-display').value.replace(/\s+/g, ' ').trim().slice(0, DISPLAY_MAX);   // r2.5 (L-165): only when the intake accepts it
       if (TITLES_ON) body.work_titles = files.map(function (f, i) { return String(titles[i] || '').replace(/\s+$/, '').slice(0, TITLE_MAX); });   // r2.4 (L-119): only when the intake accepts it
       return fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' }).then(function (r) { return r.json(); });
     }).then(function (j) {
