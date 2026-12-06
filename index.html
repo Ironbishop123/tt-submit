@@ -43,6 +43,7 @@
 .sub-badge img{width:72px;height:72px}
 .sub-form{display:grid;gap:20px}
 .sub-field{display:grid;gap:6px;min-width:0}
+.sub-field[hidden]{display:none}
 .sub-field .tt-input{width:100%;box-sizing:border-box}
 .sub-hint{font-size:14px;color:var(--tt-text-muted);margin:0}
 .sub-err{color:var(--tt-err);font-size:14px;margin:0;font-weight:600}
@@ -154,7 +155,9 @@
 </head>
 <body class="tt-body tt-lava">
 <div class="tt-room" aria-hidden="true"><i class="tt-glow"></i><i class="tt-glow"></i><i class="tt-smoke"></i></div>
-<!-- TT-SUB v1.7.10-r2.4.1 r2 (Claude 2026-12-04, L-138): 2.4 + the Google image-check line in the Privacy Notice (D-94) and a new Last updated date; the Title box (flag-gated) gets a help line tied to the input.
+<!-- TT-SUB v1.7.10-r2.5 r2 (Claude 2026-12-05, Gatekeeper 9ac92fe2): help line word for word; the Name box is labeled "Your full name" (label only; the field key stays name).
+     TT-SUB v1.7.10-r2.5 (Claude 2026-12-05, L-165): a "Name shown on your work" box under Name. Hidden until the intake lists 'display_name' in features (same switch as work_titles), so this page is safe to upload before the intake change. Autofill off, so a browser can't fill in a legal name.
+     TT-SUB v1.7.10-r2.4.1 r2 (Claude 2026-12-04, L-138): 2.4 + the Google image-check line in the Privacy Notice (D-94) and a new Last updated date; the Title box (flag-gated) gets a help line tied to the input.
      TT-SUB v1.7.10-r2.4 (Claude 2026-12-04): release 2.4 = 2.3 r5 + L-116 (the step-1 pencil scribbles along the bottom-right edge for about 3 s; corner layer only; plays only on hover, focus or Next step; never with reduce motion) + Paul's signature line in story step 1 + L-119 (an optional Title box per work, shown only when the intake's token answer lists the feature "work_titles"; sent as work_titles). Before that: TT-SUB v1.7.10-r2.3-r5 (Claude 2026-12-03): r5 = r4 with the r2 spotlight beam box and resting angle (7 deg) back; the beams now swing in from outside (start 28 deg outward), so they never cross (GQC-55 r4 MUST) and r3's light pool kept. r4 = the hero link "Submit your work", the old step-2 line about signing removed, fade-in only without reduced motion, no test hook. r2 adds the story effects (Paul 10:53 to 10:59 PM, Arthur 10:58 PM), alternating sides on desktop, a Next step button on phones, and the 5 museum images. Release 2.3 = release 2.2c + L-114 (optional "Where did you hear about us?" and the ?src= tag, sent as source_answer and source_tag; needs intake 1.7.10-a3, live since Dec 3 10:10 PM) + L-115 (the artist story above the form, with sample works marked "Sample") + the GQC-48 Privacy sentence and "four checkboxes". Before that: TT-SUB v1.7.10-r2.2c (Claude 2026-12-03): release 2.2c = release 2.2b with the D-46 lines in the hero. Before that: TT-SUB v1.7.10-r2.2b (Claude 2026-12-03): release 2.2b = release 2.2 with the LIVE US-resident box line kept ("I confirm I am a US resident."), held for the lawyer gate (L-20). Before that: TT-SUB v1.7.10-r2.2 (Claude 2026-12-03): release 2.2 = release 2.1 + share tags in the head (L-103). No visible word changed. Before that: TT-SUB v1.7.10-r2 (Claude 2026-11-30): release 2 = token page (rebased v1.7.9-sec) + word pass v0.1 + "I live in the US (US resident)". Review Terms, the AI line and the Privacy Notice are unchanged (lawyer). Before that: TT-SUB v1.7.7-sendanother (staging; from live v1.7.6 page): Send another design + spam-line. Original header follows. TT-SUB v1.7.2-review (Arthur 19:28 CT; from v1.7.1): REVIEW-ONLY intake (Arthur 2026-10-22 19:05 CT). Not deployed. -->
 <header class="sub-head"><a class="tt-lock" href="https://temperedtees.com" aria-label="Tempered Tees home"><img src="assets/tt-daybook-mark.jpg" alt="" width="160" height="160"><span>TEMPERED TEES</span></a></header>
 
@@ -202,9 +205,15 @@
 <section class="pt-sec" aria-label="Submission form">
 <form id="sub" class="tt-card tt-card--pad sub-form" novalidate>
   <div class="sub-field">
-    <label class="tt-label" for="f-name">Name <span aria-hidden="true">*</span></label>
+    <label class="tt-label" for="f-name">Your full name <span aria-hidden="true">*</span></label>
     <input class="tt-input" id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="f-name-err">
     <p class="sub-err" id="f-name-err"></p>
+  </div>
+  <div class="sub-field" id="f-display-field" hidden>
+    <label class="tt-label" for="f-display">Name shown on your work <span aria-hidden="true">*</span></label>
+    <input class="tt-input" id="f-display" name="display_name" autocomplete="off" maxlength="60" aria-describedby="f-display-hint f-display-err">
+    <p class="sub-hint" id="f-display-hint">If we select your work, this is the name shown with it on our site and on a card you can share. It can be your artist name.</p>
+    <p class="sub-err" id="f-display-err"></p>
   </div>
   <div class="sub-field">
     <label class="tt-label" for="f-email">Email <span aria-hidden="true">*</span></label>
