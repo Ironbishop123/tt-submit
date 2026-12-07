@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-RHBibt2+PCKdOe7UeUWBCe7jHBdnXvVDPmkbwjugWPA='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-0nz5MfqWEA3K3lq87bgz4uTzlYHK0R2yq4Fj1jLmex0='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio 0.6.0 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
+<!-- TT Studio 0.6.3 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   :root { --bg:#0d0c0b; --panel:#171512; --line:#3a3226; --gold:#d9b45a; --gold2:#f1d48a; --text:#efe8dc; --muted:#a89f90; --err:#f0a39a; }
@@ -133,6 +133,8 @@
     <h2>Your page</h2>
     <form class="panel" id="f-prof" novalidate>
       <p class="muted">Your statement and links for your artist page. Tempered Tees checks changes before they show on your page.</p>
+      <div class="field" id="p-dn-field" hidden><label for="p-dn">Name shown on your work</label><input type="text" id="p-dn" autocomplete="off" maxlength="60" aria-describedby="p-dn-h"><p class="count" id="p-dn-h" style="text-align:left">If we select your work, this is the name shown with it on our site and on a card you can share. It can be your artist name.</p></div>
+      <p class="muted" id="p-dn-ro" hidden></p>
       <div class="field"><label for="p-st">Statement</label><textarea id="p-st" maxlength="600" aria-describedby="p-st-n"></textarea><p class="count" id="p-st-n">0 / 600</p></div>
       <div class="field"><label for="p-ig">Instagram (optional)</label><input type="text" id="p-ig" autocomplete="off" placeholder="@yourname" maxlength="200"></div>
       <div class="field"><label for="p-web">Website (optional)</label><input type="text" id="p-web" autocomplete="url" placeholder="yoursite.com" maxlength="200"></div>
@@ -320,15 +322,23 @@
       return;
     }
     $('p-st').value = pr.statement || ''; $('p-ig').value = pr.instagram || ''; $('p-web').value = pr.website || ''; stCount();
+    /* 0.6.3 (L-166): the name box shows only while one of the artist's works has no name yet. Once every work has one, the name shows as text. */
+    var ns = r.name_shown || {}, need = Number(ns.missing) > 0;
+    $('p-dn-field').hidden = !need; $('p-dn-ro').hidden = need || !ns.on_file;
+    if (need) $('p-dn').value = pr.display_name || ns.on_file || '';
+    $('p-dn-ro').textContent = need || !ns.on_file ? '' : 'Name shown on your work: ' + ns.on_file;
   }
   function stCount() { $('p-st-n').textContent = $('p-st').value.length + ' / 600'; }
   $('p-st').addEventListener('input', function () { stCount(); $('ok-prof').textContent = ''; });
+  $('p-dn').addEventListener('input', function () { $('ok-prof').textContent = ''; });
   $('p-ig').addEventListener('input', function () { $('ok-prof').textContent = ''; }); $('p-web').addEventListener('input', function () { $('ok-prof').textContent = ''; });
   $('f-prof').addEventListener('submit', function (e) {
     e.preventDefault(); var b = $('b-prof'); $('e-prof').textContent = ''; $('ok-prof').textContent = '';
     if ($('p-st').value.length > 600) { $('e-prof').textContent = 'Your statement can be up to 600 characters.'; return; }
     busy(b, true);
-    call('saveProfile', { token: token, statement: $('p-st').value, instagram: $('p-ig').value, website: $('p-web').value }).then(function (r) {
+    var body = { token: token, statement: $('p-st').value, instagram: $('p-ig').value, website: $('p-web').value };
+    if (!$('p-dn-field').hidden) body.display_name = $('p-dn').value;   /* 0.6.3 (L-166): sent only while the box shows */
+    call('saveProfile', body).then(function (r) {
       busy(b, false); if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } $('e-prof').textContent = r.error; return; }
       drawProfile(r); $('ok-prof').textContent = r.unchanged ? 'No changes to save.' : 'Saved. Tempered Tees checks changes before they show on your page.';
     }, function () { busy(b, false); $('e-prof').textContent = 'That did not go through. Try again.'; });
