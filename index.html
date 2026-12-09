@@ -217,9 +217,9 @@
     <p class="sub-err" id="f-name-err"></p>
   </div>
   <div class="sub-field" id="f-display-field" hidden>
-    <label class="tt-label" for="f-display">Name shown on your work <span aria-hidden="true">*</span></label>
+    <label class="tt-label" for="f-display">Your artist name (shown with your work) <span aria-hidden="true">*</span></label>
     <input class="tt-input" id="f-display" name="display_name" autocomplete="off" maxlength="60" aria-describedby="f-display-hint f-display-err">
-    <p class="sub-hint" id="f-display-hint">If we select your work, this is the name shown with it on our site and on a card you can share. It can be your artist name.</p>
+    <p class="sub-hint" id="f-display-hint">If we select your work, this is the name shown with it on our site and on a card you can share.</p>
     <p class="sub-err" id="f-display-err"></p>
   </div>
   <div class="sub-field">
@@ -258,11 +258,11 @@
     <p class="sub-err" id="f-age-err"></p>
   </div>
   <div class="sub-field">
-    <label class="pt-check"><input type="checkbox" id="f-resident" name="us_resident" required aria-describedby="f-resident-err"> <span id="f-resident-lbl">I confirm I am a US resident.</span></label>
+    <label class="pt-check"><input type="checkbox" id="f-resident" name="us_resident" required aria-describedby="f-resident-err"> <span id="f-resident-lbl">I live in the US (US resident).</span></label>
     <p class="sub-err" id="f-resident-err"></p>
   </div>
   <div class="sub-field">
-    <label class="pt-check"><input type="checkbox" id="f-orig" name="original_no_ai" required aria-describedby="f-orig-err"> <span id="f-orig-lbl">This design is my original work, not made with AI image generators. Normal editing tools (like Photoshop, Procreate, or Illustrator) are fine.</span></label>
+    <label class="pt-check"><input type="checkbox" id="f-orig" name="original_no_ai" required aria-describedby="f-orig-err"> <span id="f-orig-lbl">This is my own original work, not made with AI image generators. Normal editing tools (like Photoshop, Procreate, or Illustrator) are fine.</span></label>
     <p class="sub-err" id="f-orig-err"></p>
   </div>
   <div class="sub-field">
@@ -282,7 +282,7 @@
   <img src="assets/tt-daybook-mark.jpg" alt="" width="64" height="64">
   <h2 class="tt-h2" id="ok-h" tabindex="-1">Got it. Thanks.</h2>
   <p>Your work was sent to our review inbox. We'll reply from artists@temperedtees.com. Keep your reference number.</p>
-  <p class="tt-muted" id="ok-ref" style="font-size:14px"></p>
+  <p class="tt-muted" style="font-size:14px"><span id="ok-ref"></span> <button class="tt-btn tt-btn--secondary" id="ok-copy" type="button" hidden aria-describedby="ok-ref" style="margin-left:8px;min-height:44px;padding:0 14px">Copy</button><span class="sr-only" id="ok-copy-status" role="status" aria-live="polite"></span></p>
   <p id="ok-spam">Our confirmation email can land in spam or junk, so check there if you don't see it.</p>
   <button class="tt-btn tt-btn--primary" id="ok-again" type="button">Send more work</button>
 </div>
@@ -304,11 +304,11 @@
   <div class="sub-dlg__bar"><h2 id="privacy-h">Privacy Notice</h2><button type="button" class="sub-dlg__close" data-close>Close</button></div>
   <div class="sub-dlg__body">
     <p><strong>What we collect.</strong> Your name, email, portfolio link, the images you upload, your answers to the four checkboxes, and the date and time you sent them. If you answer the optional question about how you heard of us, or open this page from a tagged link, we store that answer and the source tag with your submission so we can see how people found this page.</p>
-    <p><strong>Why.</strong> Only to review your design and to contact you about it.</p>
+    <p><strong>Why.</strong> Only to review your work and to contact you about it.</p>
     <p id="privacy-where"><strong>Where it goes.</strong> Submissions are sent to artists@temperedtees.com and forwarded to a private Gmail account (hosted by Google) run by the team that operates Tempered Tees. Only that team reads them. We use your name, email and files only to review your work and reply to you, and we never sell or share them. We use Google's image check to see if a submitted work already appears online. Only the picture is sent.</p>
     <p id="privacy-retention"><strong>How long.</strong> If we don't select your work, we delete it within 12 months. If you ask us to delete it sooner, we delete it from all of our inboxes and storage, including trash, within 30 days of your request.</p>
     <p id="privacy-ai"><strong>No AI training.</strong> We never use your submissions to train AI.</p>
-    <p><strong>18+ only.</strong> This page is for people 18 and older. If we learn someone under 18 sent a design, we delete it.</p>
+    <p><strong>18+ only.</strong> This page is for people 18 and older. If we learn someone under 18 sent work, we delete it.</p>
     <p class="sub-hint" id="privacy-updated">Last updated December 4, 2026. Tempered Tees LLC, PO Box 114, Sugar Grove, IL 60554.</p>
   </div>
 </dialog>

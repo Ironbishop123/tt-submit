@@ -64,13 +64,13 @@
   function validate() {
     var ok = true, v = function (id) { return $(id).value.trim(); };
     ok = err('f-name-err', v('f-name') ? '' : 'Enter your name.') && ok;
-    if (DISPLAY_ON) ok = err('f-display-err', !v('f-display') ? 'Enter the name to show with your work.' : (/[{}<>]/.test(v('f-display')) ? 'Use letters, numbers and simple punctuation only.' : '')) && ok;   // r2.5 (L-165)
+    if (DISPLAY_ON) ok = err('f-display-err', !v('f-display') ? 'Enter your artist name.' : (/[{}<>]/.test(v('f-display')) ? 'Use letters, numbers and simple punctuation only.' : '')) && ok;   // r2.5 (L-165)
     ok = err('f-email-err', !v('f-email') ? 'Enter your email.' : (/^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(v('f-email')) ? '' : 'Enter a valid email, like name@example.com.')) && ok;
     ok = err('f-link-err', !v('f-link') ? '' : (/^https?:\/\/[^\s/$.?#][^\s]*\.[^\s]{2,}/i.test(v('f-link')) ? '' : 'Enter a full link starting with https://')) && ok;
     if (files.length < L.minFiles) ok = err('f-files-err', 'Add at least one image of your work.') && ok;
     if (TITLES_ON) files.forEach(function (f, i) { var e = $('f-title-err-' + i), t = $('f-title-' + i), msg = titleProblem(titles[i]); titleErr[i] = msg; if (e) e.textContent = msg; if (t) t.setAttribute('aria-invalid', msg ? 'true' : 'false'); if (msg) ok = false; });   // r2.6: a title for every work; r1: same rule as intake a7
     ok = err('f-age-err', $('f-age').checked ? '' : 'Confirm you are 18 or older.') && ok;
-    ok = err('f-resident-err', $('f-resident').checked ? '' : 'Confirm you are a US resident.') && ok;
+    ok = err('f-resident-err', $('f-resident').checked ? '' : 'Confirm you live in the US.') && ok;
     ok = err('f-orig-err', $('f-orig').checked ? '' : 'Confirm this is your original work with no AI-generated parts.') && ok;
     ok = err('f-terms-err', $('f-terms').checked ? '' : 'Accept the Review Terms to send your work.') && ok;
     return ok;
@@ -93,7 +93,18 @@
   // r2.3 (L-114): the ?src= tag, read once when the page opens. Raw text, cut to 100 characters; the server keeps only its allow-list values.
   var SRC_TAG = (function () { try { return String(new URLSearchParams(location.search).get('src') || '').slice(0, 100); } catch (x) { return ''; } })();
   function b64(f) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(String(r.result).split(',')[1]); }; r.onerror = rej; r.readAsDataURL(f); }); }
-  function show(id) { ['sub', 'ok', 'fail', 'testmode'].forEach(function (x) { $(x).hidden = x !== id; }); var h = $(id + '-h'); if (h) h.focus(); }
+  /* 2.7 (L-197; Paul, Dec 8, 2:48 AM: "you could put some way for them to click and copy to the clipboard"): a Copy button beside the reference number.
+   "Copy" becomes "Copied" for 2 seconds. Without the clipboard API it selects the number so the artist can copy it by hand. */
+function copyRef(ref) {
+  var b = $('ok-copy'), st = $('ok-copy-status'); if (!b) return; b.hidden = !ref; b.textContent = 'Copy';
+  b.onclick = function () {
+    var done = function () { b.textContent = 'Copied'; if (st) st.textContent = 'Reference copied.'; setTimeout(function () { b.textContent = 'Copy'; if (st) st.textContent = ''; }, 2000); };
+    var pick = function () { try { var r = document.createRange(); r.selectNodeContents($('ok-ref')); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); } catch (e) {} };
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(String(ref)).then(done, pick); return; } } catch (e) {}
+    pick();
+  };
+}
+function show(id) { ['sub', 'ok', 'fail', 'testmode'].forEach(function (x) { $(x).hidden = x !== id; }); var h = $(id + '-h'); if (h) h.focus(); }
   $('sub').addEventListener('submit', function (e) {
     e.preventDefault(); if (busy) return; err('f-form-err', '');
     if (!validate()) { var first = document.querySelector('.sub-err:not(:empty)'); if (first) { var i = first.parentNode.querySelector('input'); if (i) i.focus(); } return; }
@@ -109,7 +120,7 @@
       return fetch(URL_, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body), redirect: 'follow' }).then(function (r) { return r.json(); });
     }).then(function (j) {
       busy = false; $('f-submit').disabled = false; getToken(true);   // v1.7.9: fresh token for the next try / "send another"
-      if (j && j.ok === true && j.mail === 'sent') { $('ok-ref').textContent = 'Reference: ' + j.ref; show('ok'); }   // v1.7.1 (Gatekeeper HIGH 2): success ONLY when the server says the mail was sent
+      if (j && j.ok === true && j.mail === 'sent') { $('ok-ref').textContent = 'Reference: ' + j.ref; copyRef(j.ref); show('ok'); }   // v1.7.1 (Gatekeeper HIGH 2): success ONLY when the server says the mail was sent
       else if (j && (j.mail === 'dry_run' || j.code === 'TEST_MODE_NOT_SENT')) { $('testmode-ref').textContent = j.ref ? 'Test reference (not sent): ' + j.ref : ''; show('testmode'); } else { $('fail-msg').textContent = (j && j.error) || 'Your work wasn\u2019t sent. Try again.'; show('fail'); }
     }).catch(function () { busy = false; $('f-submit').disabled = false; show('fail'); });
   });
