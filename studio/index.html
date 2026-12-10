@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-0nz5MfqWEA3K3lq87bgz4uTzlYHK0R2yq4Fj1jLmex0='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-Ib2AU+MNGVm1EbxLzldPnGzJTwnfd6J30v8kQYcgyaY='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio 0.6.3 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
+<!-- TT Studio 0.7.2 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   :root { --bg:#0d0c0b; --panel:#171512; --line:#3a3226; --gold:#d9b45a; --gold2:#f1d48a; --text:#efe8dc; --muted:#a89f90; --err:#f0a39a; }
@@ -55,6 +55,9 @@
   .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   /* 0.6.0 (L-155): the agreement panel. Shown only while signing is open (SIGNING_ON) and there is something to sign. */
   .sign .doc { white-space: pre-wrap; max-height: 320px; overflow: auto; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 14px; font-size: 14px; line-height: 1.5; }
+  .sign .sg-sub { font-size: 16px; margin: 18px 0 6px; }
+  .sign .sg-sched { overflow-wrap: anywhere; }
+  .sign textarea { width: 100%; box-sizing: border-box; background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: inherit; font-size: 16px; }
   .sign .doc mark { background: var(--gold2); color: #1a1408; padding: 0 2px; border-radius: 2px; }
   .sign ul { margin: 8px 0 12px; padding-left: 18px; }
 </style>
@@ -110,13 +113,25 @@
         <p id="sg-intro"></p>
         <ul id="sg-works"></ul>
         <div class="doc" id="sg-doc" tabindex="0" role="document" aria-label="Agreement text"></div>
-        <div class="field" id="sg-name-wrap"><label for="sg-name">Your full legal name</label><input type="text" id="sg-name" autocomplete="name" maxlength="100"></div>
+        <!-- 0.7.0 (L-202; v1.23 2.1, 4.3, 4.1(c)): the Design Schedule for each work, with the artist's answers filled in as they type -->
+        <h3 class="sg-sub" id="sg-sched-h">Design Schedule</h3>
+        <div class="doc sg-sched" id="sg-sched" tabindex="0" role="document" aria-labelledby="sg-sched-h"></div>
+        <div class="field"><label for="sg-listings">Existing listings of these works for sale anywhere else (shop and link for each). Leave blank if none.</label><textarea id="sg-listings" rows="3" maxlength="1000"></textarea></div>
+        <div class="field"><label for="sg-promos">Discount promotions you already set up for these works (sale prices, coupon codes, bundles). Leave blank if none.</label><textarea id="sg-promos" rows="2" maxlength="600"></textarea></div>
+        <label class="keep" for="sg-solo"><input type="checkbox" id="sg-solo"> I made each work listed here alone.</label>
+        <p class="muted" id="sg-solo-note">If someone else helped make a work, don't sign here. Email artists@temperedtees.com and we'll set up signing for each of you.</p>
+        <div id="sg-master-only">
+          <div class="field" id="sg-name-wrap"><label for="sg-name">Your full legal name</label><input type="text" id="sg-name" autocomplete="name" maxlength="100"></div>
+          <label class="keep" for="sg-adult"><input type="checkbox" id="sg-adult"> I am 18 or older today.</label>
+          <div class="field"><label for="sg-by">Year you were born</label><input type="text" id="sg-by" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="bday-year"></div>
+          <label class="keep" for="sg-econsent"><input type="checkbox" id="sg-econsent"> I agree to sign this agreement and to get notices, statements and copies electronically (Section 15.1).</label>
+        </div>
         <button class="gold" id="sg-getcode" type="button">Get signing code</button>
         <p class="muted" id="sg-sent" hidden></p>
         <div class="field" id="sg-code-wrap" hidden><label for="sg-code">Signing code</label><input type="text" id="sg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
-        <label class="keep" for="sg-agree"><input type="checkbox" id="sg-agree"> I agree</label>
+        <label class="keep" for="sg-agree"><input type="checkbox" id="sg-agree"> <span id="sg-agree-l">I agree</span></label>
         <p class="muted" id="sg-privacy" hidden></p>
-        <button class="gold" id="sg-go" type="button" disabled>Sign</button>
+        <button class="gold" id="sg-go" type="button" disabled>Sign agreement</button>
         <p class="err" id="sg-err" role="alert"></p>
       </div>
       <p class="ok" id="sg-done" role="status" hidden></p>
@@ -136,8 +151,10 @@
       <div class="field" id="p-dn-field" hidden><label for="p-dn">Name shown on your work</label><input type="text" id="p-dn" autocomplete="off" maxlength="60" aria-describedby="p-dn-h"><p class="count" id="p-dn-h" style="text-align:left">If we select your work, this is the name shown with it on our site and on a card you can share. It can be your artist name.</p></div>
       <p class="muted" id="p-dn-ro" hidden></p>
       <div class="field"><label for="p-st">Statement</label><textarea id="p-st" maxlength="600" aria-describedby="p-st-n"></textarea><p class="count" id="p-st-n">0 / 600</p></div>
-      <div class="field"><label for="p-ig">Instagram (optional)</label><input type="text" id="p-ig" autocomplete="off" placeholder="@yourname" maxlength="200"></div>
-      <div class="field"><label for="p-web">Website (optional)</label><input type="text" id="p-web" autocomplete="url" placeholder="yoursite.com" maxlength="200"></div>
+      <div class="field"><label for="p-ig">Instagram (optional)</label><input type="text" id="p-ig" autocomplete="off" placeholder="@yourname" maxlength="200" aria-describedby="link-note"></div>
+      <!-- 0.7.1 (D-188, Arthur 7:50 PM Dec 9): the Website field is built but OFF and hidden (SITE_LINKS below). A saved website is kept and sent back unchanged. -->
+      <p class="muted" id="link-note">Optional. We check every link before it shows, and we may edit or remove it.</p>
+      <div class="field" id="f-web" hidden><label for="p-web">Website (optional)</label><input type="text" id="p-web" autocomplete="url" placeholder="yoursite.com" maxlength="200"></div>
       <button class="gold" id="b-prof" type="submit">Save</button>
       <p class="err" id="e-prof" role="alert"></p>
       <p class="ok" id="ok-prof" role="status"></p>
@@ -184,6 +201,9 @@
   'use strict';
   var $ = function (i) { return document.getElementById(i); };
   var token = '', email = '', admin = false, pend = null;
+  /* 0.7.1 (D-188): links out to an artist's own website or shop are built but OFF. true shows the Website field again. */
+  var SITE_LINKS = false;
+  try { if (SITE_LINKS) document.getElementById('f-web').hidden = false; } catch (e) {}
   /* 0.5.0: "Keep me signed in" keeps the sign-in in this site's local storage (it survives closing the browser); without the tick it lives only for this tab.
      On submit.temperedtees.com/studio only our own code runs, so no other script can read it. Sign out clears both and ends the sign-in on the server. */
   function store(k, v, keep) {
@@ -285,14 +305,27 @@
     var parts = String(sg.text).split(/(\{legal_name\}|\{email\})/);
     return parts.map(function (p) { return p === '{email}' ? esc(sg.email) : p === '{legal_name}' ? '<mark>' + (nm ? esc(nm) : 'your full legal name') + '</mark>' : esc(p); }).join('');
   }
+  /* 0.7.0 (L-202): the Design Schedules, with the answers as typed (the server rebuilds the same text at Sign and keeps its hash). */
+  function sgAns(id) { var v = $(id).value.split('\n').map(function (l) { return l.replace(/\s+/g, ' ').trim(); }).filter(Boolean).join('\n'); return /^(none|n\/a|na|no)\.?$/i.test(v) ? '' : v; }
+  function sgSched() {
+    var L = sgAns('sg-listings'), P = sgAns('sg-promos');
+    return (sg.schedules || []).map(function (t) { var l = L ? '\n<mark>' + esc(L) + '</mark>' : 'none', p = P ? '\n<mark>' + esc(P) + '</mark>' : 'none'; return esc(t).replace('\u0001L', function () { return l; }).replace('\u0001P', function () { return p; }); }).join('\n\n');   // a function in replace, so a $ in an answer stays as typed
+  }
   function drawSign(r) {
     sg = r; $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = '';
-    $('sg-intro').textContent = r.kind === 'master' ? 'Please read the agreement. It covers these works:' : 'A short addendum adds this work to the agreement you signed:';
+    var master = r.kind === 'master';
+    $('sg-h').textContent = master ? 'Your agreement, version ' + (r.version || '') : 'Your Design Schedule';
+    $('sg-intro').textContent = master ? 'Please read the Tempered Tees Artist Agreement, version ' + (r.version || '') + '. It covers these works:' : 'Confirm the Design Schedule for this work. It adds the work to the agreement you signed:';
+    $('sg-master-only').hidden = !master; ['sg-adult', 'sg-econsent', 'sg-solo'].forEach(function (id) { $(id).checked = false; }); $('sg-by').value = ''; $('sg-listings').value = ''; $('sg-promos').value = '';
+    $('sg-agree-l').textContent = master ? 'I agree to the Tempered Tees Artist Agreement, version ' + (r.version || '') + ', and to the Design Schedules above.' : 'I confirm the Design Schedule above under the agreement I signed.';
+    $('sg-go').textContent = master ? 'Sign agreement' : 'Confirm Design Schedule';
     $('sg-works').innerHTML = r.works.map(function (w) { return '<li>' + esc(w.title) + '</li>'; }).join('');
     $('sg-name-wrap').hidden = !r.needsName; $('sg-name').value = ''; $('sg-code').value = ''; $('sg-agree').checked = false;
-    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-doc').innerHTML = sgText(); sgReady();
+    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); sgReady();
   }
-  function sgReady() { $('sg-go').disabled = !(sg && $('sg-agree').checked && /^\d{6}$/.test($('sg-code').value.replace(/\D/g, '')) && (!sg.needsName || $('sg-name').value.trim().length >= 2)); }
+  function sgReady() { $('sg-go').disabled = !(sg && $('sg-agree').checked && $('sg-solo').checked && /^\d{6}$/.test($('sg-code').value.replace(/\D/g, '')) && (!sg.needsName || ($('sg-name').value.trim().length >= 2 && $('sg-adult').checked && $('sg-econsent').checked && /^\d{4}$/.test($('sg-by').value.trim())))); }   // 0.7.0: the v1.23 boxes
+  ['sg-solo', 'sg-adult', 'sg-econsent'].forEach(function (id) { $(id).addEventListener('change', sgReady); }); $('sg-by').addEventListener('input', sgReady);
+  ['sg-listings', 'sg-promos'].forEach(function (id) { $(id).addEventListener('input', function () { if (sg) $('sg-sched').innerHTML = sgSched(); }); });
   $('sg-name').addEventListener('input', function () { if (sg) $('sg-doc').innerHTML = sgText(); sgReady(); });
   $('sg-code').addEventListener('input', sgReady); $('sg-agree').addEventListener('change', sgReady);
   $('sg-getcode').addEventListener('click', function () {
@@ -306,7 +339,9 @@
   });
   $('sg-go').addEventListener('click', function () {
     var b = $('sg-go'); $('sg-err').textContent = ''; busy(b, true, 'Signing…');
-    call('sign', { token: token, code: $('sg-code').value.replace(/\D/g, ''), legalName: sg.needsName ? $('sg-name').value : '', agree: $('sg-agree').checked, doc: sg.doc }).then(function (r) {
+    call('sign', { token: token, code: $('sg-code').value.replace(/\D/g, ''), legalName: sg.needsName ? $('sg-name').value : '', agree: $('sg-agree').checked, doc: sg.doc,
+      solo: $('sg-solo').checked, adult: sg.needsName ? $('sg-adult').checked : false, econsent: sg.needsName ? $('sg-econsent').checked : false, birthYear: sg.needsName ? $('sg-by').value.trim() : '',
+      listings: $('sg-listings').value, promos: $('sg-promos').value, browser: String(navigator.userAgent || '').slice(0, 300) }).then(function (r) {
       busy(b, false);
       if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } if (r.code === 'CHANGED') { $('sg-err').textContent = r.error; loadSign(); return; } $('sg-err').textContent = r.error; sgReady(); return; }
       $('sg-body').hidden = true; $('sg-done').hidden = false;
@@ -318,7 +353,7 @@
     var pr = r.profile || {};
     $('f-prof').hidden = !!r.viewing; $('prof-ro').hidden = !r.viewing;
     if (r.viewing) {
-      $('prof-ro').innerHTML = pr.saved_at ? '<p class="muted">Saved ' + esc(pr.saved_at) + (pr.status ? ' · ' + esc(pr.status) : '') + '</p><p>' + (esc(pr.statement) || '<span class="muted">No statement.</span>') + '</p><p class="muted">Instagram: ' + (esc(pr.instagram) || 'none') + '<br>Website: ' + (esc(pr.website) || 'none') + '</p>' : '<p class="muted">No statement or links saved yet.</p>';
+      $('prof-ro').innerHTML = pr.saved_at ? '<p class="muted">Saved ' + esc(pr.saved_at) + (pr.status ? ' · ' + esc(pr.status) : '') + '</p><p>' + (esc(pr.statement) || '<span class="muted">No statement.</span>') + '</p><p class="muted">Instagram: ' + (esc(pr.instagram) || 'none') + (SITE_LINKS ? '<br>Website: ' + (esc(pr.website) || 'none') : '') + '</p>' : '<p class="muted">No statement or links saved yet.</p>';
       return;
     }
     $('p-st').value = pr.statement || ''; $('p-ig').value = pr.instagram || ''; $('p-web').value = pr.website || ''; stCount();
