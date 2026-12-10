@@ -1,3 +1,5 @@
+/* TT-SUB 2.8 (Claude 2026-12-09; L-200 site complete pass, Artist Agreement v1.23 7.1(c)): the original-work error now reads "Confirm this is your own original work, not made by a generative-AI tool." AI editing of the artist's own art is allowed (v1.23 7.1(c)), so "no AI-generated parts" is retired. Nothing else changed.
+   Before that: */
 /* TT-SUB v1.7.10-r2.6 r4 (Claude 2026-12-08; Forge's shared table c4513f68): ZWJ and ZWNJ (U+200D, U+200C) are allowed inside a title, as intake a8 allows them: Persian, Indic scripts and joined emoji use them. Every other control, format or filler character inside a title is still refused.
    TT-SUB v1.7.10-r2.6 r3 (Claude 2026-12-08, 12:45 AM; Gatekeeper SHOULD 1 via Arthur 12:35 AM): a title that has something in it but no letter or number (emoji or symbols only) now gets "Each title needs at least one letter or number." An empty or blank-looking title still gets "Add a title for each work."
    TT-SUB v1.7.10-r2.6 r2 (Claude 2026-12-08, 12:40 AM; Forge delta L2 f8e2e770 Med and Low): filler characters (U+115F, U+1160, U+3164, U+FFA0, U+2800 and similar) no longer count as letters, so a filler-only title gets "Add a title for each work."; a control, zero-width, soft-hyphen or filler character inside a title gets "Use letters, numbers and simple punctuation only."; inner runs of spaces are sent as one space, as intake a7 stores them.
@@ -71,7 +73,7 @@
     if (TITLES_ON) files.forEach(function (f, i) { var e = $('f-title-err-' + i), t = $('f-title-' + i), msg = titleProblem(titles[i]); titleErr[i] = msg; if (e) e.textContent = msg; if (t) t.setAttribute('aria-invalid', msg ? 'true' : 'false'); if (msg) ok = false; });   // r2.6: a title for every work; r1: same rule as intake a7
     ok = err('f-age-err', $('f-age').checked ? '' : 'Confirm you are 18 or older.') && ok;
     ok = err('f-resident-err', $('f-resident').checked ? '' : 'Confirm you live in the US.') && ok;
-    ok = err('f-orig-err', $('f-orig').checked ? '' : 'Confirm this is your original work with no AI-generated parts.') && ok;
+    ok = err('f-orig-err', $('f-orig').checked ? '' : 'Confirm this is your own original work, not made by a generative-AI tool.') && ok;
     ok = err('f-terms-err', $('f-terms').checked ? '' : 'Accept the Review Terms to send your work.') && ok;
     return ok;
   }

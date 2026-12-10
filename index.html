@@ -45,6 +45,9 @@
 .sub-field{display:grid;gap:6px;min-width:0}
 .sub-field[hidden]{display:none}
 .sub-field .tt-input{width:100%;box-sizing:border-box}
+/* 2.8 (Forge finding 11): the "Where did you hear about us?" menu draws dark on iPhone too, with its own arrow */
+#f-source{-webkit-appearance:none;appearance:none;background-color:#0F1114;color:var(--tt-text);color-scheme:dark;padding-right:40px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23D9B45A' stroke-width='2.4'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:14px 14px}
+#f-source option{background:#0F1114;color:#EFE9DF}
 .sub-hint{font-size:14px;color:var(--tt-text-muted);margin:0}
 .sub-err{color:var(--tt-err);font-size:14px;margin:0;font-weight:600}
 .sub-err:empty{display:none}
@@ -194,11 +197,11 @@
     </li>
     <li class="st-step" id="st-4" data-fx="spot">
       <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="Water Lily Pond by Monet, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st4-water-lily-pond-700.webp 700w, assets/story/st4-water-lily-pond.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st4-water-lily-pond.jpg" srcset="assets/story/st4-water-lily-pond-700.jpg 700w, assets/story/st4-water-lily-pond.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="1067" loading="lazy" decoding="async"></picture><span class="fx fx-dim" aria-hidden="true"></span><span class="fx fx-beam fx-beam-l" aria-hidden="true"></span><span class="fx fx-beam fx-beam-r" aria-hidden="true"></span><span class="fx fx-pool" aria-hidden="true"></span><span class="st-sample">Sample</span></span></figure>
-      <div><h3>Your spotlight.</h3><p>If your work is selected, you get the agreement to read first. Then your work gets its own spotlight, where visitors can get it on a shirt. After that, it joins The Archive.</p><p class="st-credit">Sample: Claude Monet, <i>Water Lily Pond</i>, 1900. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-5" data-next="st-5">Next step</a></p></div>
+      <div><h3>Your spotlight.</h3><p>If your work is selected, you read and sign our <a href="agreement/">Artist Agreement</a> first. Then your work gets its own spotlight, where visitors can get it on a shirt. After that, it joins The Archive.</p><p class="st-credit">Sample: Claude Monet, <i>Water Lily Pond</i>, 1900. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-5" data-next="st-5">Next step</a></p></div>
     </li>
     <li class="st-step" id="st-5" data-fx="sold">
       <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="A Sunday on La Grande Jatte by Seurat, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st5-grande-jatte-700.webp 700w, assets/story/st5-grande-jatte.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st5-grande-jatte.jpg" srcset="assets/story/st5-grande-jatte-700.jpg 700w, assets/story/st5-grande-jatte.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="803" loading="lazy" decoding="async"></picture><svg class="fx fx-sold" viewBox="0 0 120 120" aria-hidden="true"><path class="fx-shirt" d="M40 22l-22 12 8 18 10-5v51h48V47l10 5 8-18-22-12c-3 8-10 12-19 12s-16-4-19-12z" fill="#0d0c0be6" stroke="#b58c43" stroke-width="3" stroke-linejoin="round"/><g class="fx-tag"><rect x="34" y="56" width="52" height="22" rx="6" fill="#b58c43"/><text x="60" y="72" text-anchor="middle" font-family="Hanken Grotesk, system-ui, sans-serif" font-size="13" font-weight="700" fill="#14110c">SOLD</text></g><path class="fx-check" d="M44 92l10 9 22-22" fill="none" stroke="#E9DCC0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span class="st-sample">Sample</span></span></figure>
-      <div><h3>You earn.</h3><p>You earn from every shirt sold with your work. The terms come in writing with the agreement.</p><p class="st-credit">Sample: Georges Seurat, <i>A Sunday on La Grande Jatte</i>, 1884 to 1886. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--primary st-next" href="#sub" data-next="sub">Send us your work</a></p></div>
+      <div><h3>You earn.</h3><p>You earn 15% of every sale, never less than $2 a shirt, rising to 20% as your sales grow. The full terms are in the <a href="agreement/">agreement</a>.</p><p class="st-credit">Sample: Georges Seurat, <i>A Sunday on La Grande Jatte</i>, 1884 to 1886. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--primary st-next" href="#sub" data-next="sub">Send us your work</a></p></div>
     </li>
   </ol>
   <p class="st-end"><a class="tt-btn tt-btn--primary" id="st-go" href="#sub">Ready? Send us your work.</a></p>
@@ -207,6 +210,7 @@
 <section class="pt-sec" aria-labelledby="h-need">
   <h2 class="tt-h2" id="h-need">What happens next</h2>
   <p><span id="reply-line">We reply to every submission within 14 days, whether or not we select it.</span> Sending your work is only a request for review. Nothing is posted, printed or sold.</p>
+  <p id="norelease-line">If we select a work and you sign for it, you agree not to start a new merchandise release of that work, or anything close to it, anywhere else, and not to run your own discounts on another listing, until 7 days after its spotlight day. You can keep posting it on your portfolio and social accounts. Details are in the <a href="agreement/">Artist Agreement</a>.</p>
 </section>
 
 <section class="pt-sec" aria-label="Submission form">
@@ -262,7 +266,7 @@
     <p class="sub-err" id="f-resident-err"></p>
   </div>
   <div class="sub-field">
-    <label class="pt-check"><input type="checkbox" id="f-orig" name="original_no_ai" required aria-describedby="f-orig-err"> <span id="f-orig-lbl">This is my own original work, not made with AI image generators. Normal editing tools (like Photoshop, Procreate, or Illustrator) are fine.</span></label>
+    <label class="pt-check"><input type="checkbox" id="f-orig" name="original_no_ai" required aria-describedby="f-orig-err"> <span id="f-orig-lbl">This is my own original work, not made by a generative-AI tool. Editing tools are fine, including AI tools used to edit my own art.</span></label>
     <p class="sub-err" id="f-orig-err"></p>
   </div>
   <div class="sub-field">
