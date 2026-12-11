@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-Ib2AU+MNGVm1EbxLzldPnGzJTwnfd6J30v8kQYcgyaY='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-Pjyr/+NHONV1lXJ/zzthyHAY3qJLmz7e0cyiSbx2ymQ='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
@@ -58,7 +58,8 @@
   .sign .sg-sub { font-size: 16px; margin: 18px 0 6px; }
   .sign .sg-sched { overflow-wrap: anywhere; }
   .sign textarea { width: 100%; box-sizing: border-box; background: var(--bg); color: inherit; border: 1px solid var(--line); border-radius: 8px; padding: 10px; font: inherit; font-size: 16px; }
-  .sign .doc mark { background: var(--gold2); color: #1a1408; padding: 0 2px; border-radius: 2px; }
+  .sign .doc .h1 { display: block; font-size: 18px; } .doc .h2 { display: block; margin-top: 6px; } .doc .hdr { color: var(--muted); }
+.doc mark { background: var(--gold2); color: #1a1408; padding: 0 2px; border-radius: 2px; }
   .sign ul { margin: 8px 0 12px; padding-left: 18px; }
 </style>
 </head>
@@ -200,7 +201,7 @@
 (function () {
   'use strict';
   var $ = function (i) { return document.getElementById(i); };
-  var token = '', email = '', admin = false, pend = null;
+  var token = '', email = '', admin = false, pend = null, LINK = '';   // 0.8.0: LINK = the personal link from the Accept email
   /* 0.7.1 (D-188): links out to an artist's own website or shop are built but OFF. true shows the Website field again. */
   var SITE_LINKS = false;
   try { if (SITE_LINKS) document.getElementById('f-web').hidden = false; } catch (e) {}
@@ -239,7 +240,7 @@
      The email box comes back filled in (only when "Keep me signed in" was ticked), so returning is: Send my code, then the 6 digits. */
   function askSignOut() { $('o-all').checked = admin;   /* 0.5.2 (Forge 0.5.1 N1): for an admin, the box starts ticked */ $('dlg-out').showModal(); $('o-no').focus(); }
   function signOut(all) { if (token) call('signOut', { token: token, all: !!all }).then(function () {}, function () {}); signOutHere(); }   // 0.5.3 (Forge 0.5.2 N4): this device only now ends this sign-in on the server too
-  function signOutHere() { token = ''; admin = false; store('tt_st', null); $('f-code').hidden = true; $('f-email').hidden = false; $('i-code').value = ''; $('i-email').value = load('tt_em'); show('v-in'); $('i-email').focus(); }
+  function signOutHere() { token = ''; LINK = ''; store('tt_lk', null); admin = false; store('tt_st', null); $('f-code').hidden = true; $('f-email').hidden = false; $('i-code').value = ''; $('i-email').value = load('tt_em'); show('v-in'); $('i-email').focus(); }
   $('o-no').addEventListener('click', function () { $('dlg-out').close(); });
   $('o-go').addEventListener('click', function () { var all = $('o-all').checked; $('dlg-out').close(); signOut(all); });
 
@@ -300,10 +301,19 @@
     $('sign').hidden = true;
     call('signInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) drawSign(r); }, function () {});
   }
+  /* 0.8.0 (Paul, Dec 10): the agreement reads as formatted text. Display only: the stored text and every hash are unchanged. */
+  function sgFmt(h) {
+    return h.split('\n').map(function (l) {
+      var m = /^&lt;p class=&quot;hdr&quot;&gt;(.*)&lt;\/p&gt;$/.exec(l); if (m) return '<span class="hdr">' + m[1] + '</span>';
+      if (/^## /.test(l)) return '<b class="h2">' + l.slice(3) + '</b>';
+      if (/^# /.test(l)) return '<b class="h1">' + l.slice(2) + '</b>';
+      return l;
+    }).join('\n').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>');
+  }
   function sgText() {
     var nm = sg.needsName ? $('sg-name').value.replace(/\s+/g, ' ').trim() : '';
     var parts = String(sg.text).split(/(\{legal_name\}|\{email\})/);
-    return parts.map(function (p) { return p === '{email}' ? esc(sg.email) : p === '{legal_name}' ? '<mark>' + (nm ? esc(nm) : 'your full legal name') + '</mark>' : esc(p); }).join('');
+    return sgFmt(parts.map(function (p) { return p === '{email}' ? esc(sg.email) : p === '{legal_name}' ? '<mark>' + (nm ? esc(nm) : 'your full legal name') + '</mark>' : esc(p); }).join(''));
   }
   /* 0.7.0 (L-202): the Design Schedules, with the answers as typed (the server rebuilds the same text at Sign and keeps its hash). */
   function sgAns(id) { var v = $(id).value.split('\n').map(function (l) { return l.replace(/\s+/g, ' ').trim(); }).filter(Boolean).join('\n'); return /^(none|n\/a|na|no)\.?$/i.test(v) ? '' : v; }
@@ -316,14 +326,14 @@
     var master = r.kind === 'master';
     $('sg-h').textContent = master ? 'Your agreement, version ' + (r.version || '') : 'Your Design Schedule';
     $('sg-intro').textContent = master ? 'Please read the Tempered Tees Artist Agreement, version ' + (r.version || '') + '. It covers these works:' : 'Confirm the Design Schedule for this work. It adds the work to the agreement you signed:';
-    $('sg-master-only').hidden = !master; ['sg-adult', 'sg-econsent', 'sg-solo'].forEach(function (id) { $(id).checked = false; }); $('sg-by').value = ''; $('sg-listings').value = ''; $('sg-promos').value = '';
+    $('sg-master-only').hidden = !master; ['sg-adult', 'sg-econsent', 'sg-solo'].forEach(function (id) { $(id).checked = false; }); $('sg-by').value = ''; $('sg-listings').value = 'None'; $('sg-promos').value = 'None';   /* 0.8.0: most artists have none, so the boxes start with None */
     $('sg-agree-l').textContent = master ? 'I agree to the Tempered Tees Artist Agreement, version ' + (r.version || '') + ', and to the Design Schedules above.' : 'I confirm the Design Schedule above under the agreement I signed.';
     $('sg-go').textContent = master ? 'Sign agreement' : 'Confirm Design Schedule';
     $('sg-works').innerHTML = r.works.map(function (w) { return '<li>' + esc(w.title) + '</li>'; }).join('');
     $('sg-name-wrap').hidden = !r.needsName; $('sg-name').value = ''; $('sg-code').value = ''; $('sg-agree').checked = false;
-    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); sgReady();
+    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-getcode').hidden = !!LINK; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); sgReady();
   }
-  function sgReady() { $('sg-go').disabled = !(sg && $('sg-agree').checked && $('sg-solo').checked && /^\d{6}$/.test($('sg-code').value.replace(/\D/g, '')) && (!sg.needsName || ($('sg-name').value.trim().length >= 2 && $('sg-adult').checked && $('sg-econsent').checked && /^\d{4}$/.test($('sg-by').value.trim())))); }   // 0.7.0: the v1.23 boxes
+  function sgReady() { $('sg-go').disabled = !(sg && $('sg-agree').checked && $('sg-solo').checked && (!!LINK || /^\d{6}$/.test($('sg-code').value.replace(/\D/g, ''))) && (!sg.needsName || ($('sg-name').value.trim().length >= 2 && $('sg-adult').checked && $('sg-econsent').checked && /^\d{4}$/.test($('sg-by').value.trim())))); }   // 0.7.0: the v1.23 boxes
   ['sg-solo', 'sg-adult', 'sg-econsent'].forEach(function (id) { $(id).addEventListener('change', sgReady); }); $('sg-by').addEventListener('input', sgReady);
   ['sg-listings', 'sg-promos'].forEach(function (id) { $(id).addEventListener('input', function () { if (sg) $('sg-sched').innerHTML = sgSched(); }); });
   $('sg-name').addEventListener('input', function () { if (sg) $('sg-doc').innerHTML = sgText(); sgReady(); });
@@ -339,7 +349,7 @@
   });
   $('sg-go').addEventListener('click', function () {
     var b = $('sg-go'); $('sg-err').textContent = ''; busy(b, true, 'Signing…');
-    call('sign', { token: token, code: $('sg-code').value.replace(/\D/g, ''), legalName: sg.needsName ? $('sg-name').value : '', agree: $('sg-agree').checked, doc: sg.doc,
+    call('sign', { token: token, k: LINK, code: $('sg-code').value.replace(/\D/g, ''), legalName: sg.needsName ? $('sg-name').value : '', agree: $('sg-agree').checked, doc: sg.doc,
       solo: $('sg-solo').checked, adult: sg.needsName ? $('sg-adult').checked : false, econsent: sg.needsName ? $('sg-econsent').checked : false, birthYear: sg.needsName ? $('sg-by').value.trim() : '',
       listings: $('sg-listings').value, promos: $('sg-promos').value, browser: String(navigator.userAgent || '').slice(0, 300) }).then(function (r) {
       busy(b, false);
@@ -411,6 +421,19 @@
      (Only there: the Apps Script fallback and the old store frame are framed by design.) */
   var framed = false; try { framed = window.top !== window.self; } catch (e) { framed = true; }
   if (framed && /(^|\.)temperedtees\.com$/.test(location.hostname)) { $('frame-link').href = location.href; show('v-frame'); return; }
+  /* 0.8.0 (Paul, Dec 10, option 1): the personal link in the Accept email (v1.24 15.2(a)) ends in #k=... It opens the studio signed in, and signing then needs no code,
+     because the link went only to the artist's inbox. The link leaves the address bar as soon as it is read. */
+  var hk = /^#k=(L1\.[A-Za-z0-9_.-]+)$/.exec(location.hash || '');
+  try { LINK = hk ? hk[1] : (sessionStorage.getItem('tt_lk') || ''); } catch (e) { LINK = hk ? hk[1] : ''; }
+  if (hk) {
+    try { history.replaceState(null, '', location.pathname + location.search); sessionStorage.setItem('tt_lk', LINK); } catch (e) {}
+    loading();
+    call('linkIn', { k: LINK }).then(function (r) {
+      if (!r.ok) { LINK = ''; store('tt_lk', null); show('v-in'); $('e-email').textContent = r.error; return; }
+      token = r.token; admin = !!r.admin; store('tt_st', token, true); openStudio();
+    }, function () { show('v-in'); $('e-email').textContent = 'That did not go through. Reload the page to try again.'; });
+    return;
+  }
   token = load('tt_st');
   call('hello').then(function (r) { $('testmode').hidden = !!r.mailLive; }, function () {});
   if (token) { loading(); openStudio(); } else { $('i-email').value = load('tt_em'); show('v-in'); }   // 0.5.1: "Opening your studio…" while a saved sign-in is checked, not the email form
