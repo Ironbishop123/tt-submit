@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-Ue3A6eaOFV75CsRCOFX6Ho8vKiFIYis5YVK+s0tTILo='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-NJRRRLc4J6ae3rgD88iKE5be3656GS7ryTd8OfONbds='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
+<!-- TT Studio page 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   :root { --bg:#0d0c0b; --panel:#171512; --line:#3a3226; --gold:#d9b45a; --gold2:#f1d48a; --text:#efe8dc; --muted:#a89f90; --err:#f0a39a; }
@@ -438,7 +438,7 @@
     if (s.date) return '<div class="step">Day on show: ' + esc(longDay(s.date)) + ', 12:00 AM to 11:59 PM Central Time.</div>';
     var p = s.print, h = '', ref = esc(w.ref);
     if (p && p.state === 'pass') h += '<p class="ok">Print file: ' + esc(p.note) + '</p>';
-    if (p && p.state === 'pass') h += '<p>' + (s.signed ? 'Next: your day is being set. We\'ll email it to you.' : 'Next: sign the Design Schedule for this work at the top of this page. Then you get your day.') + '</p>';
+    if (p && p.state === 'pass') h += '<p>' + (s.signed ? 'Next: your day comes once our launch date is final. We\'ll email it to you.' : 'Next: sign the Design Schedule for this work at the top of this page. Then you get your day.') + '</p>';
     else {
       h += '<p>' + (s.signed ? 'Next: send your print file. Then you get your day.' : 'Next: sign the Design Schedule for this work at the top of this page, and send your print file. When both are in, you get your day.') + '</p>';
       if (p && p.state === 'fail') h += '<p class="err">Your last file did not pass: ' + esc(p.note) + '</p>';
