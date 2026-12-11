@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-Pjyr/+NHONV1lXJ/zzthyHAY3qJLmz7e0cyiSbx2ymQ='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-Ue3A6eaOFV75CsRCOFX6Ho8vKiFIYis5YVK+s0tTILo='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio 0.7.2 (Claude). Built from TT_Studio.html by build_standalone.py. Do not edit by hand. -->
+<!-- TT Studio page 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   :root { --bg:#0d0c0b; --panel:#171512; --line:#3a3226; --gold:#d9b45a; --gold2:#f1d48a; --text:#efe8dc; --muted:#a89f90; --err:#f0a39a; }
@@ -61,6 +61,30 @@
   .sign .doc .h1 { display: block; font-size: 18px; } .doc .h2 { display: block; margin-top: 6px; } .doc .hdr { color: var(--muted); }
 .doc mark { background: var(--gold2); color: #1a1408; padding: 0 2px; border-radius: 2px; }
   .sign ul { margin: 8px 0 12px; padding-left: 18px; }
+  /* 0.9.0 (Paul, Dec 10): pictures, next steps, the print file, plus boxes, the schedule table, a gold privacy link */
+  .work { align-items: flex-start; } .work .main { display: flex; gap: 14px; min-width: 0; flex: 1; }
+  .work .pic { width: 72px; height: 72px; flex: none; border: 1px solid var(--line); border-radius: 8px; background: #0f0e0c center / contain no-repeat; }
+  .step { margin-top: 8px; font-size: 14px; border-left: 2px solid var(--gold); padding: 2px 0 2px 10px; }
+  .step .err { margin: 4px 0 0; min-height: 0; }
+  .step .ok { margin: 4px 0 0; min-height: 0; }
+  .step .row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 6px; }
+  .step .gold { margin-top: 0; padding: 8px 14px; font-size: 12px; }
+  .step input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 6px; max-width: 280px; } .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
+  details.plus { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 0 12px; }
+  details.plus > summary { list-style: none; cursor: pointer; padding: 10px 0; color: var(--gold); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: flex; gap: 10px; align-items: center; }
+  details.plus > summary::-webkit-details-marker { display: none; }
+  details.plus > summary::before { content: "+"; font-size: 18px; line-height: 1; width: 14px; text-align: center; }
+  details.plus[open] > summary::before { content: "\2212"; }
+  details.plus > summary .have { text-transform: none; letter-spacing: 0; color: var(--muted); font-size: 13px; }
+  details.plus > .field { padding-bottom: 4px; } details.plus label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .sign table.sched { margin: 0 0 14px; } .sign table.sched th { width: 38%; vertical-align: top; } .sign table.sched td { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .sign table.sched caption { text-align: left; font-family: "Cormorant Garamond", Georgia, serif; font-size: 17px; padding: 6px 0; }
+  #sg-privacy a, #agr-foot a { color: var(--gold2); }
+  /* 0.9.0 (Paul, 10:45 PM): the 18+ box and the year of birth are one item, on one line */
+  .age { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; margin: 12px 0 8px; }
+  .age .keep { margin: 0; } .age .by { margin: 0; font-size: 12px; } .age input[type=text] { width: 92px; padding: 8px 10px; font-size: 16px; }
+  #agr-foot { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 14px; }
 </style>
 </head>
 <body>
@@ -116,15 +140,14 @@
         <div class="doc" id="sg-doc" tabindex="0" role="document" aria-label="Agreement text"></div>
         <!-- 0.7.0 (L-202; v1.23 2.1, 4.3, 4.1(c)): the Design Schedule for each work, with the artist's answers filled in as they type -->
         <h3 class="sg-sub" id="sg-sched-h">Design Schedule</h3>
-        <div class="doc sg-sched" id="sg-sched" tabindex="0" role="document" aria-labelledby="sg-sched-h"></div>
-        <div class="field"><label for="sg-listings">Existing listings of these works for sale anywhere else (shop and link for each). Leave blank if none.</label><textarea id="sg-listings" rows="3" maxlength="1000"></textarea></div>
-        <div class="field"><label for="sg-promos">Discount promotions you already set up for these works (sale prices, coupon codes, bundles). Leave blank if none.</label><textarea id="sg-promos" rows="2" maxlength="600"></textarea></div>
+        <div class="sg-sched" id="sg-sched"></div>
+        <details class="plus" id="sg-l-box"><summary>Existing listings <span class="have" id="sg-l-have">None</span></summary><div class="field"><label for="sg-listings">Existing listings of these works for sale anywhere else (shop and link for each). Leave blank if none.</label><textarea id="sg-listings" rows="3" maxlength="1000"></textarea></div></details>
+        <details class="plus" id="sg-p-box"><summary>Discount promotions <span class="have" id="sg-p-have">None</span></summary><div class="field"><label for="sg-promos">Discount promotions you already set up for these works (sale prices, coupon codes, bundles). Leave blank if none.</label><textarea id="sg-promos" rows="2" maxlength="600"></textarea></div></details>
         <label class="keep" for="sg-solo"><input type="checkbox" id="sg-solo"> I made each work listed here alone.</label>
         <p class="muted" id="sg-solo-note">If someone else helped make a work, don't sign here. Email artists@temperedtees.com and we'll set up signing for each of you.</p>
         <div id="sg-master-only">
           <div class="field" id="sg-name-wrap"><label for="sg-name">Your full legal name</label><input type="text" id="sg-name" autocomplete="name" maxlength="100"></div>
-          <label class="keep" for="sg-adult"><input type="checkbox" id="sg-adult"> I am 18 or older today.</label>
-          <div class="field"><label for="sg-by">Year you were born</label><input type="text" id="sg-by" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="bday-year"></div>
+          <div class="age" role="group" aria-label="Your age"><label class="keep" for="sg-adult"><input type="checkbox" id="sg-adult"> I am 18 or older today.</label><label class="by" for="sg-by">Year you were born</label><input type="text" id="sg-by" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="bday-year" placeholder="YYYY"></div>
           <label class="keep" for="sg-econsent"><input type="checkbox" id="sg-econsent"> I agree to sign this agreement and to get notices, statements and copies electronically (Section 15.1).</label>
         </div>
         <button class="gold" id="sg-getcode" type="button">Get signing code</button>
@@ -135,7 +158,6 @@
         <button class="gold" id="sg-go" type="button" disabled>Sign agreement</button>
         <p class="err" id="sg-err" role="alert"></p>
       </div>
-      <p class="ok" id="sg-done" role="status" hidden></p>
     </section>
     <div class="nums" aria-label="Your numbers">
       <div class="num"><b id="n-shown">0</b><span>Works shown</span></div>
@@ -151,8 +173,8 @@
       <p class="muted">Your statement and links for your artist page. Tempered Tees checks changes before they show on your page.</p>
       <div class="field" id="p-dn-field" hidden><label for="p-dn">Name shown on your work</label><input type="text" id="p-dn" autocomplete="off" maxlength="60" aria-describedby="p-dn-h"><p class="count" id="p-dn-h" style="text-align:left">If we select your work, this is the name shown with it on our site and on a card you can share. It can be your artist name.</p></div>
       <p class="muted" id="p-dn-ro" hidden></p>
-      <div class="field"><label for="p-st">Statement</label><textarea id="p-st" maxlength="600" aria-describedby="p-st-n"></textarea><p class="count" id="p-st-n">0 / 600</p></div>
-      <div class="field"><label for="p-ig">Instagram (optional)</label><input type="text" id="p-ig" autocomplete="off" placeholder="@yourname" maxlength="200" aria-describedby="link-note"></div>
+      <details class="plus" id="p-st-box"><summary>Statement <span class="have" id="p-st-have"></span></summary><div class="field"><label for="p-st">Statement</label><textarea id="p-st" maxlength="600" aria-describedby="p-st-n"></textarea><p class="count" id="p-st-n">0 / 600</p></div></details>
+      <details class="plus" id="p-ig-box" data-social="instagram"><summary>Instagram <span class="have" id="p-ig-have"></span></summary><div class="field"><label for="p-ig">Instagram (optional)</label><input type="text" id="p-ig" autocomplete="off" placeholder="@yourname" maxlength="200" aria-describedby="link-note"></div></details>
       <!-- 0.7.1 (D-188, Arthur 7:50 PM Dec 9): the Website field is built but OFF and hidden (SITE_LINKS below). A saved website is kept and sent back unchanged. -->
       <p class="muted" id="link-note">Optional. We check every link before it shows, and we may edit or remove it.</p>
       <div class="field" id="f-web" hidden><label for="p-web">Website (optional)</label><input type="text" id="p-web" autocomplete="url" placeholder="yoursite.com" maxlength="200"></div>
@@ -162,6 +184,7 @@
     </form>
     <div class="panel ro" id="prof-ro" hidden></div>
     <p class="muted" id="all-wrap"><button class="link" id="b-all" type="button">Withdraw all my works</button><span class="tag" id="all-tag" hidden>Withdrawal of all works requested</span></p>
+    <section id="agr-foot" hidden aria-labelledby="agr-h"><h2 id="agr-h" style="font-size:18px;margin-top:0">Your agreement</h2><p class="ok" id="sg-done" role="status" tabindex="-1" hidden></p><p class="muted" id="agr-line"></p></section>
     <p><button class="link" id="b-out" type="button">Sign out</button> <button class="link" id="b-to-admin" type="button" hidden>All artists</button></p>
   </section>
 
@@ -213,19 +236,21 @@
   }
   function load(k) { var v = ''; try { v = localStorage.getItem(k) || ''; } catch (e) {} if (!v) { try { v = sessionStorage.getItem(k) || ''; } catch (e) {} } return v; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* 0.9.0: "2027-02-05" -> "Fri Feb 5, 2027" (a calendar day; no time zone math) */
+  function longDay(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || '')); if (!m) return String(iso || ''); var d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3], 12)); return ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'][d.getUTCDay()] + ' ' + ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'][+m[2] - 1] + ' ' + (+m[3]) + ', ' + m[1]; }
   /* 0.4 (L-58): two ways to reach the server.
      On our own store page (sections/tt-studio.liquid) the page sets window.TT_STUDIO_API to the Apps Script /exec link and talks to it with fetch:
      a cross-site fetch carries no Google sign-in, so a browser signed in to several Google accounts works.
      Served by Apps Script itself (the team's fallback), it uses google.script.run as before.
      Either way a call that hangs gives up after 30 seconds with the usual "did not go through" line (Forge N3). */
   var API = typeof window.TT_STUDIO_API === 'string' && /^https:\/\/script\.google\.com\/macros\/s\/[A-Za-z0-9_-]+\/exec$/.test(window.TT_STUDIO_API) ? window.TT_STUDIO_API : '';
-  function call(a, p) {
+  function call(a, p, ms) {   // 0.9.0: ms = a longer wait, for a print-file part
     var ctl = API && typeof AbortController === 'function' ? new AbortController() : null, timer;   // 0.4.1 (Forge N2): a timed-out fetch is really stopped
     var job = API
       ? fetch(API, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action: a, payload: p || {} }), credentials: 'omit', redirect: 'follow', cache: 'no-store', signal: ctl ? ctl.signal : undefined })
           .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
       : new Promise(function (ok, bad) { google.script.run.withSuccessHandler(ok).withFailureHandler(bad).studioApi(a, p || {}); });
-    var late = new Promise(function (ok, bad) { timer = setTimeout(function () { if (ctl) ctl.abort(); bad(new Error('TIMEOUT')); }, 30000); });
+    var late = new Promise(function (ok, bad) { timer = setTimeout(function () { if (ctl) ctl.abort(); bad(new Error('TIMEOUT')); }, ms || 30000); });
     return Promise.race([job, late]).then(function (r) { clearTimeout(timer); if (!r || typeof r !== 'object') throw new Error('BAD_REPLY'); return r; }, function (e) { clearTimeout(timer); throw e; });
   }
   function show(v) { if (v !== 'v-load') clearTimeout(loadTimer); ['v-in', 'v-load', 'v-frame', 'v-studio', 'v-admin'].forEach(function (x) { $(x).hidden = x !== v; }); }
@@ -287,8 +312,11 @@
     $('n-shown').textContent = r.numbers.works_shown; $('n-sent').textContent = r.numbers.works_sent;
     $('works').innerHTML = r.works.length ? r.works.map(function (w) {
       var act = r.viewing ? '' : w.withdraw === 'requested' ? '<span class="tag">Withdrawal requested</span>' : w.withdraw === 'can' && !r.all_requested ? '<button class="link" type="button" data-wd="' + esc(w.ref) + '" data-t="' + esc(w.title) + '">Withdraw</button>' : '';
-      return '<div class="work"><div><div class="t">' + esc(w.title) + '</div><div class="s">' + esc(w.status) + (w.shown_on ? ' · ' + esc(w.shown_on) : '') + (w.sent ? ' · sent ' + esc(w.sent) : '') + '</div></div><div>' + act + '</div></div>';
+      return '<div class="work"><div class="main"><div class="pic" data-pic="' + esc(w.ref) + '" role="img" aria-label="' + esc(w.title) + '"></div><div><div class="t">' + esc(w.title) + '</div><div class="s">' + esc(w.status) + (w.shown_on ? ' · ' + esc(longDay(w.shown_on)) : '') + (w.sent ? ' · sent ' + esc(w.sent) : '') + '</div>' + (r.viewing ? '' : stepHtml(w)) + '</div></div><div>' + act + '</div></div>';
     }).join('') : '<p class="muted">No works yet.</p>';
+    pics(r.works);
+    /* 0.9.0 (Paul, 10:30 PM): the signed agreement line lives at the foot of the page, out of the way */
+    var ag = r.agreement; $('agr-foot').hidden = r.viewing || !ag; $('agr-line').textContent = ag ? 'Tempered Tees Artist Agreement' + (ag.version ? ', version ' + ag.version : '') + ', signed ' + ag.signed_at + '.' : '';
     $('all-wrap').hidden = r.viewing || !r.works.length; $('b-all').hidden = !!r.all_requested; $('all-tag').hidden = !r.all_requested;
     $('visitor').hidden = !r.visitor_url || r.viewing; if (r.visitor_url) $('visitor').href = r.visitor_url;
     drawProfile(r);
@@ -317,16 +345,26 @@
   }
   /* 0.7.0 (L-202): the Design Schedules, with the answers as typed (the server rebuilds the same text at Sign and keeps its hash). */
   function sgAns(id) { var v = $(id).value.split('\n').map(function (l) { return l.replace(/\s+/g, ' ').trim(); }).filter(Boolean).join('\n'); return /^(none|n\/a|na|no)\.?$/i.test(v) ? '' : v; }
+  /* 0.9.0 (Paul, Dec 10, 9:51 PM): each Design Schedule shows as a table, one row per line ("Label: value"). Display only: the words are unchanged, and the server rebuilds the same text at Sign. */
   function sgSched() {
     var L = sgAns('sg-listings'), P = sgAns('sg-promos');
-    return (sg.schedules || []).map(function (t) { var l = L ? '\n<mark>' + esc(L) + '</mark>' : 'none', p = P ? '\n<mark>' + esc(P) + '</mark>' : 'none'; return esc(t).replace('\u0001L', function () { return l; }).replace('\u0001P', function () { return p; }); }).join('\n\n');   // a function in replace, so a $ in an answer stays as typed
+    $('sg-l-have').textContent = L ? 'Added' : 'None'; $('sg-p-have').textContent = P ? 'Added' : 'None';
+    return (sg.schedules || []).map(function (t) {
+      var l = L ? '<mark>' + esc(L) + '</mark>' : 'none', p = P ? '<mark>' + esc(P) + '</mark>' : 'none', lines = String(t).replace(/\n+$/, '').split('\n'), cap = esc(lines.shift() || 'Design Schedule'), rows = [];
+      lines.forEach(function (ln) {
+        var i = ln.indexOf(': '), k = i > 0 ? ln.slice(0, i) : '', v = i > 0 ? ln.slice(i + 2) : ln;
+        var cell = esc(v).replace('\u0001L', function () { return l; }).replace('\u0001P', function () { return p; });   // a function in replace, so a $ in an answer stays as typed
+        if (!k && rows.length) rows[rows.length - 1][1] += '\n' + cell; else rows.push([esc(k), cell]);
+      });
+      return '<table class="sched"><caption>' + cap + '</caption>' + rows.map(function (r) { return r[0] ? '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>' : '<tr><td colspan="2">' + r[1] + '</td></tr>'; }).join('') + '</table>';
+    }).join('');
   }
   function drawSign(r) {
     sg = r; $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = '';
     var master = r.kind === 'master';
     $('sg-h').textContent = master ? 'Your agreement, version ' + (r.version || '') : 'Your Design Schedule';
     $('sg-intro').textContent = master ? 'Please read the Tempered Tees Artist Agreement, version ' + (r.version || '') + '. It covers these works:' : 'Confirm the Design Schedule for this work. It adds the work to the agreement you signed:';
-    $('sg-master-only').hidden = !master; ['sg-adult', 'sg-econsent', 'sg-solo'].forEach(function (id) { $(id).checked = false; }); $('sg-by').value = ''; $('sg-listings').value = 'None'; $('sg-promos').value = 'None';   /* 0.8.0: most artists have none, so the boxes start with None */
+    $('sg-master-only').hidden = !master; ['sg-adult', 'sg-econsent', 'sg-solo'].forEach(function (id) { $(id).checked = false; }); $('sg-by').value = ''; $('sg-listings').value = 'None'; $('sg-promos').value = 'None'; $('sg-l-box').open = false; $('sg-p-box').open = false;   /* 0.8.0: most artists have none, so the boxes start with None. 0.9.0: closed, with a plus to open */
     $('sg-agree-l').textContent = master ? 'I agree to the Tempered Tees Artist Agreement, version ' + (r.version || '') + ', and to the Design Schedules above.' : 'I confirm the Design Schedule above under the agreement I signed.';
     $('sg-go').textContent = master ? 'Sign agreement' : 'Confirm Design Schedule';
     $('sg-works').innerHTML = r.works.map(function (w) { return '<li>' + esc(w.title) + '</li>'; }).join('');
@@ -354,9 +392,9 @@
       listings: $('sg-listings').value, promos: $('sg-promos').value, browser: String(navigator.userAgent || '').slice(0, 300) }).then(function (r) {
       busy(b, false);
       if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } if (r.code === 'CHANGED') { $('sg-err').textContent = r.error; loadSign(); return; } $('sg-err').textContent = r.error; sgReady(); return; }
-      $('sg-body').hidden = true; $('sg-done').hidden = false;
+      $('sign').hidden = true; $('agr-foot').hidden = false; $('sg-done').hidden = false;   // 0.9.0: the thank-you goes to the foot of the page; the page then reloads the works
       $('sg-done').textContent = 'Signed. Thank you.' + (r.dateMailOn ? ' Your date will come by email from artists@temperedtees.com.' : '');
-      $('sg-done').focus && $('sg-done').setAttribute('tabindex', '-1'); $('sg-done').focus();
+      $('sg-done').focus(); openStudio();
     }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; sgReady(); });
   });
   function drawProfile(r) {
@@ -366,7 +404,7 @@
       $('prof-ro').innerHTML = pr.saved_at ? '<p class="muted">Saved ' + esc(pr.saved_at) + (pr.status ? ' · ' + esc(pr.status) : '') + '</p><p>' + (esc(pr.statement) || '<span class="muted">No statement.</span>') + '</p><p class="muted">Instagram: ' + (esc(pr.instagram) || 'none') + (SITE_LINKS ? '<br>Website: ' + (esc(pr.website) || 'none') : '') + '</p>' : '<p class="muted">No statement or links saved yet.</p>';
       return;
     }
-    $('p-st').value = pr.statement || ''; $('p-ig').value = pr.instagram || ''; $('p-web').value = pr.website || ''; stCount();
+    $('p-st').value = pr.statement || ''; $('p-ig').value = pr.instagram || ''; $('p-web').value = pr.website || ''; stCount(); haves();
     /* 0.6.3 (L-166): the name box shows only while one of the artist's works has no name yet. Once every work has one, the name shows as text. */
     var ns = r.name_shown || {}, need = Number(ns.missing) > 0;
     $('p-dn-field').hidden = !need; $('p-dn-ro').hidden = need || !ns.on_file;
@@ -374,6 +412,10 @@
     $('p-dn-ro').textContent = need || !ns.on_file ? '' : 'Name shown on your work: ' + ns.on_file;
   }
   function stCount() { $('p-st-n').textContent = $('p-st').value.length + ' / 600'; }
+  /* 0.9.0 (Paul, 10:30 PM): the statement and each social start closed behind a plus. The line beside the plus says whether something is saved.
+     More socials later: copy the Instagram box with its own data-social name, and add the field on the server (D-188 rules: checked, nofollow ugc, new tab). */
+  function haves() { $('p-st-have').textContent = $('p-st').value.trim() ? 'Added' : ''; $('p-ig-have').textContent = $('p-ig').value.trim() ? $('p-ig').value.trim().replace(/^https?:\/\/(www\.)?instagram\.com\/([^/]+)\/?$/i, '@$2') : ''; }
+  $('p-ig').addEventListener('change', haves); $('p-st').addEventListener('change', haves);
   $('p-st').addEventListener('input', function () { stCount(); $('ok-prof').textContent = ''; });
   $('p-dn').addEventListener('input', function () { $('ok-prof').textContent = ''; });
   $('p-ig').addEventListener('input', function () { $('ok-prof').textContent = ''; }); $('p-web').addEventListener('input', function () { $('ok-prof').textContent = ''; });
@@ -387,6 +429,57 @@
       busy(b, false); if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } $('e-prof').textContent = r.error; return; }
       drawProfile(r); $('ok-prof').textContent = r.unchanged ? 'No changes to save.' : 'Saved. Tempered Tees checks changes before they show on your page.';
     }, function () { busy(b, false); $('e-prof').textContent = 'That did not go through. Try again.'; });
+  });
+  /* ---------- 0.9.0: the next step and the print file for each selected work (Paul, Dec 10, 7:53 to 8:05 PM) ----------
+     The server decides every state; the page only shows it. The date comes from the review console once the Design Schedule is signed AND the file passed. */
+  var SPEC = 'A PNG, 3600 x 4800 px (12 x 16 in) at 300 DPI. Never under 1800 x 2400 px (150 DPI). Up to 200 MB.';
+  function stepHtml(w) {
+    var s = w.step; if (!s) return '';
+    if (s.date) return '<div class="step">Day on show: ' + esc(longDay(s.date)) + ', 12:00 AM to 11:59 PM Central Time.</div>';
+    var p = s.print, h = '', ref = esc(w.ref);
+    if (p && p.state === 'pass') h += '<p class="ok">Print file: ' + esc(p.note) + '</p>';
+    if (p && p.state === 'pass') h += '<p>' + (s.signed ? 'Next: your day is being set. We\'ll email it to you.' : 'Next: sign the Design Schedule for this work at the top of this page. Then you get your day.') + '</p>';
+    else {
+      h += '<p>' + (s.signed ? 'Next: send your print file. Then you get your day.' : 'Next: sign the Design Schedule for this work at the top of this page, and send your print file. When both are in, you get your day.') + '</p>';
+      if (p && p.state === 'fail') h += '<p class="err">Your last file did not pass: ' + esc(p.note) + '</p>';
+      if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose PNG</label><input type="file" id="pf-' + ref + '" accept="image/png,.png" data-pf="' + ref + '">' +
+        (s.can_use_submitted ? '<button class="link" type="button" data-use="' + ref + '">Use the image I already sent (' + s.submitted_dpi + ' DPI)</button>' : '') + '</div><div class="bar" id="pb-' + ref + '" hidden><i></i></div><p class="muted" id="pm-' + ref + '" role="status"></p><p class="err" id="pe-' + ref + '" role="alert"></p>';
+    }
+    return '<div class="step">' + h + '</div>';
+  }
+  /* The small picture of each work (Paul, 10:30 PM). One request per work, after the list shows. */
+  function pics(works) { (works || []).forEach(function (w) { if (!w.has_pic) return; call('thumb', { token: token, ref: w.ref }).then(function (r) { var el = document.querySelector('[data-pic="' + CSS.escape(w.ref) + '"]'); if (el && r && r.ok && /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(r.src || '')) el.style.backgroundImage = 'url("' + r.src + '")'; }, function () {}); }); }
+  /* Reads the PNG's width and height from its first 24 bytes. null = not a PNG. */
+  function pngSize(buf) { var b = new Uint8Array(buf), sig = [137, 80, 78, 71, 13, 10, 26, 10]; if (b.length < 24) return null; for (var i = 0; i < 8; i++) if (b[i] !== sig[i]) return null; if (String.fromCharCode(b[12], b[13], b[14], b[15]) !== 'IHDR') return null; var v = new DataView(buf); return { w: v.getUint32(16), h: v.getUint32(20) }; }
+  function b64(buf) { var b = new Uint8Array(buf), out = '', n = 0x8000; for (var i = 0; i < b.length; i += n) out += String.fromCharCode.apply(null, b.subarray(i, i + n)); return btoa(out); }
+  function pfMsg(ref, m, err) { var a = $('pm-' + ref), e = $('pe-' + ref); if (a) a.textContent = err ? '' : m; if (e) e.textContent = err ? m : ''; }
+  function pfDone(r) { if (!r.ok) throw r; drawStudio(r); if (r.print_done) { var ok = r.print_done.state === 'pass'; $('sr-status').textContent = ok ? 'Print file passed.' : 'Print file did not pass.'; } }
+  function sendPrint(ref, file) {
+    var bar = $('pb-' + ref), fill = bar ? bar.firstChild : null, dead = function (m) { if (bar) bar.hidden = true; pfMsg(ref, m, true); };
+    if (!file) return; if (file.size > 200 * 1024 * 1024) return dead('This file is over 200 MB. Please save a smaller PNG (3600 x 4800 px is plenty).');
+    pfMsg(ref, 'Checking your file…');
+    file.slice(0, 24).arrayBuffer().then(function (head) {
+      var sz = pngSize(head); if (!sz) return dead('This file is not a PNG. Please save your original as a PNG and send that.');
+      var dpi = Math.floor(Math.max(sz.w / 12, sz.h / 16)); if (dpi < 150) return dead('This file is ' + sz.w + ' x ' + sz.h + ' px, so it prints at about ' + dpi + ' DPI. We need at least 150 DPI: at least 1800 x 2400 px. 3600 x 4800 px (300 DPI) prints sharpest.');
+      return call('printStart', { token: token, ref: ref, name: file.name, type: file.type, size: file.size, width: sz.w, height: sz.h }).then(function (r) {
+        if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } return dead(r.error); }
+        if (bar) bar.hidden = false; var part = r.chunk, off = 0;
+        var next = function () {
+          var end = Math.min(off + part, file.size); pfMsg(ref, 'Sending… ' + Math.round(off / file.size * 100) + '%'); if (fill) fill.style.width = Math.round(off / file.size * 100) + '%';
+          return file.slice(off, end).arrayBuffer().then(function (buf) { return call('printChunk', { token: token, upload: r.upload, offset: off, data: b64(buf) }, 120000); }).then(function (c) {
+            if (!c.ok) { if (c.code === 'SIGNED_OUT') { signOutHere(); return; } return dead(c.error); }
+            if (c.got != null && c.got < file.size) { off = c.got; return next(); }
+            if (fill) fill.style.width = '100%'; pfDone(c);
+          });
+        };
+        return next();
+      });
+    }).catch(function () { dead('That did not go through. Please choose your file again.'); });
+  }
+  $('works').addEventListener('change', function (e) { var t = e.target; if (t && t.dataset && t.dataset.pf) { var f = t.files && t.files[0]; sendPrint(t.dataset.pf, f); t.value = ''; } });
+  $('works').addEventListener('click', function (e) {
+    var u = e.target.closest('[data-use]'); if (!u) return; var ref = u.dataset.use; u.disabled = true; pfMsg(ref, 'Checking…');
+    call('printUseSubmitted', { token: token, ref: ref }).then(function (r) { if (!r.ok) { u.disabled = false; if (r.code === 'SIGNED_OUT') { signOutHere(); return; } pfMsg(ref, r.error, true); return; } pfDone(r); }, function () { u.disabled = false; pfMsg(ref, 'That did not go through. Try again.', true); });
   });
   $('works').addEventListener('click', function (e) { var b = e.target.closest('[data-wd]'); if (b) ask({ scope: 'one', ref: b.dataset.wd }, 'Ask Tempered Tees to withdraw "' + b.dataset.t + '"?'); });
   $('b-all').addEventListener('click', function () { ask({ scope: 'all' }, 'Ask Tempered Tees to withdraw all your works?'); });
