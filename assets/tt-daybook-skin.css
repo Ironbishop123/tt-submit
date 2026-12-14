@@ -144,3 +144,10 @@ html { scroll-padding-top: calc(var(--head-h) + 16px); } /* the fixed header nev
   .tt-body .tt-label { font-size: 12px; letter-spacing: 0.1em; }
   .sub-cta span { font-size: 12px; letter-spacing: 0.12em; }
 }
+
+/* Upload box (Claude, Dec 14, 2026; Paul's yes 1:03 PM): touch screens can't drag, so phones and tablets read "Tap to choose images". Mouse screens keep the old line. */
+.sub-drop .drop-touch { display: none; }
+@media (hover: none) and (pointer: coarse) {
+  .sub-drop .drop-fine { display: none; }
+  .sub-drop .drop-touch { display: inline; }
+}
