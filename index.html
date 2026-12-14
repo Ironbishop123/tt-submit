@@ -51,6 +51,8 @@
 .sub-hint{font-size:14px;color:var(--tt-text-muted);margin:0}
 .sub-err{color:var(--tt-err);font-size:14px;margin:0;font-weight:600}
 .sub-err:empty{display:none}
+.sub-hint{margin:4px 0 0;font-size:15px;font-weight:600}.sub-hint:empty{display:none}.sub-hint.is-ok{color:var(--tt-ok)}.sub-hint button{font:inherit;color:inherit;background:none;border:0;padding:0;text-decoration:underline;cursor:pointer;min-height:32px}
+.ok-links{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:14px 0}
 [aria-invalid="true"]{border-color:var(--tt-err)!important;box-shadow:0 0 0 1px var(--tt-err)}
 .sub-drop{display:block;border:2px dashed var(--tt-straw);border-radius:var(--tt-r-lg);padding:20px 14px;text-align:center;background:#D9B45A0d;cursor:pointer}
 .sub-drop.is-over{background:#D9B45A26}
@@ -158,7 +160,7 @@
 <link rel="stylesheet" href="assets/tt-daybook-skin.css">
 
 <style>
-/* 2.11 r2 (Claude, Dec 12, 2026; Paul, 12:57 PM): a visible "still working" signal while the work uploads. Don't let the wait look like nothing is happening. */
+/* 2.12 (Claude, Dec 14, 2026): fix list items 1 to 3 (keep details on Send more work, live email check, two links on the Got it card) and the no-day-to-itself wording (Paul, Dec 13). 2.11 r2 (Claude, Dec 12, 2026; Paul, 12:57 PM): a visible "still working" signal while the work uploads. Don't let the wait look like nothing is happening. */
 .sub-wait{display:flex;align-items:center;gap:12px;margin:14px 0 0;font-size:15px;color:var(--tt-text)}
 .sub-wait[hidden]{display:none}
 .sub-spin{flex:none;width:22px;height:22px;border-radius:50%;border:3px solid rgba(201,162,92,.25);border-top-color:#c9a25c;animation:subspin .9s linear infinite}
@@ -182,7 +184,7 @@
 <main class="tt-wrap pt-main sub-main" id="main">
 <section class="sub-hero pt-sec" aria-labelledby="h-hero">
   <h1 id="h-hero">Send us your work.</h1>
-  <p id="hero-line">Wearable art by real artists. Every work gets its own spotlight. Then it joins The Archive. First works coming soon. If you make art you'd want on a shirt, send it in for review. A person looks at every submission.</p>
+  <p id="hero-line">Wearable art by real artists. Selected works go on show on our site. Then they join The Archive. First works coming soon. If you make art you'd want on a shirt, send it in for review. A person looks at every submission.</p>
   <p class="sub-cta"><a class="tt-btn tt-btn--primary" id="cta-top" href="#sub">Send your work</a><span class="tt-muted" id="limits-line"></span></p>
   <a class="st-skip" id="st-skip" href="#sub">Submit your work</a>
 </section>
@@ -205,7 +207,7 @@
     </li>
     <li class="st-step" id="st-4" data-fx="spot">
       <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="Water Lily Pond by Monet, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st4-water-lily-pond-700.webp 700w, assets/story/st4-water-lily-pond.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st4-water-lily-pond.jpg" srcset="assets/story/st4-water-lily-pond-700.jpg 700w, assets/story/st4-water-lily-pond.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="1067" loading="lazy" decoding="async"></picture><span class="fx fx-dim" aria-hidden="true"></span><span class="fx fx-beam fx-beam-l" aria-hidden="true"></span><span class="fx fx-beam fx-beam-r" aria-hidden="true"></span><span class="fx fx-pool" aria-hidden="true"></span><span class="st-sample">Sample</span></span></figure>
-      <div><h3>Your spotlight.</h3><p>If your work is selected, you read and sign our <a href="agreement/">Artist Agreement</a> first. Then your work gets its own spotlight, where visitors can get it on a shirt. After that, it joins The Archive.</p><p class="st-credit">Sample: Claude Monet, <i>Water Lily Pond</i>, 1900. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-5" data-next="st-5">Next step</a></p></div>
+      <div><h3>Your spotlight.</h3><p>If your work is selected, you read and sign our <a href="agreement/">Artist Agreement</a> first. Then your work goes on show, where visitors can get it on a shirt. After that, it joins The Archive.</p><p class="st-credit">Sample: Claude Monet, <i>Water Lily Pond</i>, 1900. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-5" data-next="st-5">Next step</a></p></div>
     </li>
     <li class="st-step" id="st-5" data-fx="sold">
       <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="A Sunday on La Grande Jatte by Seurat, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st5-grande-jatte-700.webp 700w, assets/story/st5-grande-jatte.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st5-grande-jatte.jpg" srcset="assets/story/st5-grande-jatte-700.jpg 700w, assets/story/st5-grande-jatte.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="803" loading="lazy" decoding="async"></picture><svg class="fx fx-sold" viewBox="0 0 120 120" aria-hidden="true"><path class="fx-shirt" d="M40 22l-22 12 8 18 10-5v51h48V47l10 5 8-18-22-12c-3 8-10 12-19 12s-16-4-19-12z" fill="#0d0c0be6" stroke="#b58c43" stroke-width="3" stroke-linejoin="round"/><g class="fx-tag"><rect x="34" y="56" width="52" height="22" rx="6" fill="#b58c43"/><text x="60" y="72" text-anchor="middle" font-family="Hanken Grotesk, system-ui, sans-serif" font-size="13" font-weight="700" fill="#14110c">SOLD</text></g><path class="fx-check" d="M44 92l10 9 22-22" fill="none" stroke="#E9DCC0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span class="st-sample">Sample</span></span></figure>
@@ -238,6 +240,7 @@
     <label class="tt-label" for="f-email">Email <span aria-hidden="true">*</span></label>
     <input class="tt-input" id="f-email" name="email" type="email" autocomplete="email" inputmode="email" required maxlength="254" aria-describedby="f-email-err">
     <p class="sub-err" id="f-email-err"></p>
+    <p class="sub-hint" id="f-email-hint" aria-live="polite"></p>
   </div>
   <div class="sub-field">
     <label class="tt-label" for="f-link">Portfolio link (optional)</label>
@@ -297,6 +300,7 @@
   <p>Your work was sent to our review inbox. We'll reply from artists@temperedtees.com. Keep your reference number.</p>
   <p class="tt-muted" style="font-size:14px"><span id="ok-ref"></span> <button class="tt-btn tt-btn--secondary" id="ok-copy" type="button" hidden aria-describedby="ok-ref" style="margin-left:8px;min-height:44px;padding:0 14px">Copy</button><span class="sr-only" id="ok-copy-status" role="status" aria-live="polite"></span></p>
   <p id="ok-spam">Our confirmation email can land in spam or junk, so check there if you don't see it.</p>
+  <p class="ok-links"><a class="tt-btn tt-btn--secondary" id="ok-site" href="https://temperedtees.com">See the site</a> <a class="tt-btn tt-btn--secondary" id="ok-archive" href="https://temperedtees.com">The Archive</a></p>
   <button class="tt-btn tt-btn--primary" id="ok-again" type="button">Send more work</button>
 </div>
 <div id="testmode" class="tt-card tt-card--pad sub-state" role="alert" hidden>
@@ -338,7 +342,9 @@
   var $ = function (id) { return document.getElementById(id); };
   var form = $('sub'), cta = $('cta-top'), again = $('ok-again'), failMsg = $('fail-msg'), failDefault = failMsg.textContent;
   function cardShowing() { return !$('ok').hidden || !$('fail').hidden || !$('testmode').hidden; }
-  function resetForm() {
+  function resetForm(keep) {
+    /* 2.12 (fix list item 1, Paul, Dec 13): "Send more work" keeps the name, artist name, email and link, so the artist only adds the next work. The top button still starts clean. */
+    var kept = keep === true ? ['f-name', 'f-display', 'f-email', 'f-link'].map(function (id) { var el = $(id); return el ? [el, el.value] : null; }) : [];
     /* review.js keeps the chosen files in a private list; its own Remove buttons are the only way to empty it, so press them (the last click re-renders an empty list). */
     var btn, guard = 10; while (guard-- > 0 && (btn = $('f-list').querySelector('button'))) btn.click();
     form.reset(); $('f-files').value = '';
@@ -347,10 +353,38 @@
     $('f-drop').classList.remove('is-over'); $('f-status').textContent = '';
     $('ok-ref').textContent = ''; $('testmode-ref').textContent = ''; failMsg.textContent = failDefault;
     form.hidden = false; ['ok', 'fail', 'testmode'].forEach(function (id) { $(id).hidden = true; });
-    form.scrollIntoView({ block: 'start' }); $('f-name').focus({ preventScroll: true });
+    kept.forEach(function (k) { if (k) k[0].value = k[1]; });
+    if (typeof ttEmailCheck === 'function') ttEmailCheck();
+    form.scrollIntoView({ block: 'start' }); (keep === true ? $('f-files') || $('f-name') : $('f-name')).focus({ preventScroll: true });
   }
   cta.addEventListener('click', function (e) { if (cardShowing()) { e.preventDefault(); resetForm(); } });
-  again.addEventListener('click', resetForm);
+  again.addEventListener('click', function () { resetForm(true); });
+})();
+</script>
+<script>
+/* 2.12 (fix list item 2, Paul, Dec 13): a live email check. After the box is left, or while typing once it has an @ and a dot: a green tick when it looks right,
+   and a "Did you mean" fix for common typos of the big mail providers. It never blocks sending; review.js still runs its own check on Send. */
+var ttEmailCheck = (function () {
+  'use strict';
+  var box = document.getElementById('f-email'), hint = document.getElementById('f-email-hint'); if (!box || !hint) return function () {};
+  var BIG = ['gmail.com', 'yahoo.com', 'outlook.com', 'hotmail.com', 'icloud.com', 'aol.com', 'live.com', 'msn.com', 'me.com', 'proton.me', 'protonmail.com', 'comcast.net', 'att.net', 'verizon.net', 'sbcglobal.net'];
+  var FIX = { 'gmial.com': 'gmail.com', 'gmai.com': 'gmail.com', 'gamil.com': 'gmail.com', 'gnail.com': 'gmail.com', 'gmail.co': 'gmail.com', 'gmail.con': 'gmail.com', 'gmaill.com': 'gmail.com', 'gmal.com': 'gmail.com', 'gmail.cm': 'gmail.com', 'yaho.com': 'yahoo.com', 'yahooo.com': 'yahoo.com', 'yahoo.con': 'yahoo.com', 'yahoo.co': 'yahoo.com', 'hotmial.com': 'hotmail.com', 'hotmai.com': 'hotmail.com', 'hotmail.con': 'hotmail.com', 'hotmal.com': 'hotmail.com', 'outlok.com': 'outlook.com', 'outloo.com': 'outlook.com', 'outlook.con': 'outlook.com', 'iclod.com': 'icloud.com', 'icloud.con': 'icloud.com', 'icoud.com': 'icloud.com' };
+  function dist(a, b) { if (Math.abs(a.length - b.length) > 2) return 9; var d = [], i, j; for (i = 0; i <= a.length; i++) d[i] = [i]; for (j = 0; j <= b.length; j++) d[0][j] = j; for (i = 1; i <= a.length; i++) for (j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; }
+  function guess(dom) { if (FIX[dom]) return FIX[dom]; if (BIG.indexOf(dom) >= 0 || dom.indexOf('.') < 0) return ''; var best = '', bd = 3; BIG.forEach(function (x) { var k = dist(dom, x); if (k < bd) { bd = k; best = x; } }); return bd <= 1 ? best : ''; }
+  function show() {
+    var v = box.value.trim(); hint.className = 'sub-hint'; hint.textContent = '';
+    if (!v || v.indexOf('@') < 0) return;
+    var at = v.lastIndexOf('@'), user = v.slice(0, at), dom = v.slice(at + 1).toLowerCase();
+    var good = /^[^\s@,;<>]+@[^\s@,;<>]+\.[^\s@,;<>]{2,}$/.test(v), g = dom ? guess(dom) : '';
+    if (g && g !== dom && user) {
+      hint.appendChild(document.createTextNode('Did you mean ')); var b = document.createElement('button'); b.type = 'button'; b.textContent = user + '@' + g;
+      b.addEventListener('click', function () { box.value = user + '@' + g; show(); box.focus(); }); hint.appendChild(b); hint.appendChild(document.createTextNode('?')); return;
+    }
+    if (good) { hint.className = 'sub-hint is-ok'; hint.textContent = '✓ Looks good'; }
+  }
+  box.addEventListener('blur', show);
+  box.addEventListener('input', function () { var v = box.value, at = v.indexOf('@'); if (hint.textContent || (at > 0 && v.indexOf('.', at) > at)) show(); });
+  return show;
 })();
 </script>
 <script>
