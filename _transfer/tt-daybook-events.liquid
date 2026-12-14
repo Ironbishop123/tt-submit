@@ -1,0 +1,124 @@
+{%- comment -%}
+  Tempered Tees, The Daybook 1.10.13 (Claude, 2026-12-14). Site switches, set from the review console's Switches window (RC2_Switches.gs 0.1.0).
+  Paul, Dec 14, 10:30 to 10:42 AM: "just major U.S. holidays and maybe seasonal options ... very soft, subtle, professional" (a thin line plus a soft accent),
+  and "add any additional switches that you think should be there."
+  The console writes the shop metafield tt_site.events (json), keys and true/false only; every public word lives here:
+    {"v":2,"season":"winter","event":"winter-holidays","notice":"ship-extra-time","until":"2026-12-24","pause":false,"artist_call":true,"calm":false}
+  - season: a faint tint in the gallery light and a fine hairline under the header. No line of text.
+  - event: a holiday or the Artist Showcase: its own hairline and tint, and one quiet line with a small icon.
+  - notice: a short practical line (delivery time, site work).
+  - until: a Central date. The day after it, the event and the notice are gone by themselves.
+  - pause: browsing stays open; adding to the cart and checkout stop, and the line says so.
+  - artist_call: when nothing else needs the line, it invites artists to send their work.
+  - calm: the moving smoke and sheen rest.
+  One line at a time, most important first: pause, notice, event, artist call. A visitor can close it for the visit.
+  Don'ts: don't move or cover the art; don't animate for visitors who ask for less motion; don't show anything for a missing value or an unknown key;
+  don't let the line push the buy bar off the screen; don't claim a work gets a day to itself.
+  Rendered from snippets/tt-daybook-head.liquid on the Daybook pages only.
+{%- endcomment -%}
+{%- assign ttev = shop.metafields.tt_site.events.value -%}
+{%- if ttev -%}
+<style>
+  html[data-tt-season="winter"] { --ev-a: #a9bfd3; --ev-b: #dfe7ee; }
+  html[data-tt-season="spring"] { --ev-a: #b7cfa4; --ev-b: #e7d9e4; }
+  html[data-tt-season="summer"] { --ev-a: #e6c27a; --ev-b: #f0dfb6; }
+  html[data-tt-season="fall"]   { --ev-a: #c99062; --ev-b: #a8734a; }
+  html[data-tt-event="new-year"]         { --ev-a: #e2c486; --ev-b: #c9ccd3; }
+  html[data-tt-event="memorial-day"]     { --ev-a: #9aaecb; --ev-b: #c9ccd3; }
+  html[data-tt-event="independence-day"] { --ev-a: #b9615a; --ev-b: #7f99c2; }
+  html[data-tt-event="labor-day"]        { --ev-a: #a9b6c4; --ev-b: #c9a35a; }
+  html[data-tt-event="thanksgiving"]     { --ev-a: #c98f58; --ev-b: #a8734a; }
+  html[data-tt-event="winter-holidays"]  { --ev-a: #8fb39a; --ev-b: #b96a62; }
+  html[data-tt-event="showcase"]         { --ev-a: #e2c486; --ev-b: #efe9df; }
+  /* 1. a fine hairline under the header, fading out at both ends */
+  html.tt-ev .ttd-head::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 1px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--ev-a) 30%, var(--ev-b) 70%, transparent); opacity: 0.7; }
+  /* 2. the gallery light takes a faint tint */
+  html.tt-ev .ttd { background: radial-gradient(120% 42% at 50% 0%, color-mix(in srgb, var(--ev-a) 8%, transparent), transparent 66%), var(--bg); }
+  html.tt-ev .ttd-skin-room .ttd-glow { background: radial-gradient(110% 50% at 50% 12%, color-mix(in srgb, var(--ev-a) 10%, transparent), transparent 62%); }
+  /* 3. the line: thin, quiet, one sentence, closable */
+  .tt-evb { position: relative; z-index: 3; flex: none; height: var(--ev-h, 34px); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 0 48px;
+    background: #12100e; color: #d8cfbf; font-family: var(--sans, system-ui, sans-serif); font-size: 12.5px; letter-spacing: 0.03em; line-height: 1.2; text-align: center; }
+  .tt-evb::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--ev-a, #c9a35a), var(--ev-b, #e2c486), transparent); opacity: 0.55; }
+  .tt-evb svg { flex: none; width: 14px; height: 14px; color: var(--ev-a, #c9a35a); }
+  .tt-evb span { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .tt-evb a { color: #e2c486; text-decoration: underline; text-decoration-color: rgba(201, 163, 90, 0.5); text-underline-offset: 0.2em; }
+  .tt-evb button { position: absolute; right: 0; top: 0; width: 44px; height: 100%; border: 0; background: transparent; color: #a79f92; font-size: 18px; line-height: 1; cursor: pointer; }
+  .tt-evb button:hover, .tt-evb button:focus-visible { color: #efe9df; }
+  .tt-evb button:focus-visible, .tt-evb a:focus-visible { outline: 2px solid #e2c486; outline-offset: 2px; }
+  html.ttd-skin .tt-evb { position: sticky; top: 0; z-index: 51; }
+  html.ttd-skin .tt-evb ~ .ttd-skin-head { top: var(--ev-h, 34px); }
+  @media (prefers-reduced-motion: no-preference) { .tt-evb { animation: tt-evb-in 0.5s ease-out both; } @keyframes tt-evb-in { from { opacity: 0; } to { opacity: 1; } } }
+  /* the art gives up exactly the line's height, so the buy bar stays on the screen */
+  html.tt-ev-line .ttd { --ev-h: 34px; --art-h: max(150px, min(100dvh - var(--head-h) - var(--strip-h) - var(--tabs-h) - var(--buy-h) - 136px - var(--ev-h), 470px)); }
+  @media (max-height: 520px) and (min-width: 560px) { html.tt-ev-line .ttd { --ev-h: 28px; --art-h: max(140px, calc(100dvh - var(--head-h) - var(--strip-h) - var(--tabs-h) - 44px - var(--ev-h))); } }
+  @media (min-width: 900px) and (min-height: 521px) { html.tt-ev-line .ttd { --art-h: calc(100dvh - 250px - var(--ev-h)); } }
+  @media (max-width: 420px) { .tt-evb { font-size: 12px; padding: 0 44px 0 12px; } }
+  /* pause: the buy buttons rest (the Return Showing request bar stays) */
+  html.tt-paused .ttd-acq-go button, html.tt-paused [data-checkout], html.tt-paused [data-ap-acquire], html.tt-paused .ttd-buy:not(.ttd-reqbar) button { opacity: 0.45; pointer-events: none; }
+  /* calm: the room's slow motion rests */
+  html.tt-calm .ttd-smoke, html.tt-calm .ttd-sheen, html.tt-calm .ttd-glow { animation-play-state: paused !important; }
+</style>
+<script data-tt-ev>
+  (function () {
+    var ev = {{ ttev | json }} || {}, d = document.documentElement;
+    var SEASONS = ['winter', 'spring', 'summer', 'fall'];
+    var EVENTS = {
+      'new-year': ['spark', 'Happy New Year from Tempered Tees.'],
+      'memorial-day': ['star', 'This Memorial Day, we remember those who served.'],
+      'independence-day': ['star', 'Happy Independence Day from Tempered Tees.'],
+      'labor-day': ['tool', 'Happy Labor Day from Tempered Tees.'],
+      'thanksgiving': ['leaf', 'Happy Thanksgiving. Thanks for supporting artists.'],
+      'winter-holidays': ['snow', 'Happy holidays from Tempered Tees.'],
+      'showcase': ['frame', 'The Artist Showcase is on now.']
+    };
+    var NOTICES = {
+      'ship-extra-time': ['box', 'Holiday orders: please allow extra delivery time.'],
+      'site-work': ['tool', 'Improvements underway. Thank you for your patience.']
+    };
+    var PAUSE = ['pause', 'The shop is briefly paused. You can still browse.'];
+    var CALL = ['brush', 'Are you an artist? <a href="https://submit.temperedtees.com/?src=daybook">Send your work for review</a>.'];
+    var I = { snow: '<path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 4l3 2 3-2M9 20l3-2 3 2"/>', leaf: '<path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/>',
+      star: '<path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6-4.5-4.1 6-.7z"/>', spark: '<path d="M12 2l2 8 8 2-8 2-2 8-2-8-8-2 8-2z"/>',
+      frame: '<rect x="3" y="3" width="18" height="18" rx="1"/><rect x="7" y="7" width="10" height="10"/>', tool: '<path d="M14 6l4 4M4 20l9-9M13 4l7 7-3 3-7-7z"/>',
+      box: '<path d="M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10"/>', pause: '<path d="M9 5v14M15 5v14"/>', brush: '<path d="M14 4l6 6-8 8-6-6zM6 12l-3 8 8-3"/>' };
+    var today = ''; try { today = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Chicago', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date()); } catch (e) {}
+    var live = !(ev.until && today && today > ev.until);
+    var season = SEASONS.indexOf(ev.season) >= 0 ? ev.season : '';
+    var event = live && EVENTS[ev.event] ? ev.event : '';
+    var notice = live && NOTICES[ev.notice] ? ev.notice : '';
+    if (season || event) d.classList.add('tt-ev');
+    if (season) d.setAttribute('data-tt-season', season);
+    if (event) d.setAttribute('data-tt-event', event);
+    if (ev.calm === true) d.classList.add('tt-calm');
+    if (ev.pause === true) {
+      d.classList.add('tt-paused');
+      /* no new cart lines while paused; the Daybook shows this message where it would show any add error */
+      var f0 = window.fetch;
+      if (f0) window.fetch = function (u, o) { var s = typeof u === 'string' ? u : (u && u.url) || ''; if (/\/cart\/add/.test(s)) return Promise.resolve(new Response(JSON.stringify({ description: PAUSE[1] }), { status: 423, headers: { 'Content-Type': 'application/json' } })); return f0.apply(this, arguments); };
+      document.addEventListener('click', function (e) { var t = e.target.closest && e.target.closest('[data-checkout],[data-ap-acquire],a[href^="/checkout"],button[name="checkout"]'); if (t) { e.preventDefault(); e.stopPropagation(); } }, true);
+      document.addEventListener('submit', function (e) { if (e.target && /\/cart\/?$|\/checkout/.test(e.target.getAttribute('action') || '')) e.preventDefault(); }, true);
+    }
+    var pick = ev.pause === true ? PAUSE : notice ? NOTICES[notice] : event ? EVENTS[event] : ev.artist_call === true ? CALL : null;
+    if (!pick) return;
+    var shut = 'tt-evb:' + pick[1].slice(0, 24) + ':' + (ev.until || ''); try { if (sessionStorage.getItem(shut) && pick !== PAUSE) return; } catch (e) {}
+    d.classList.add('tt-ev-line');
+    function make() {
+      var b = document.createElement('div'); b.className = 'tt-evb'; b.setAttribute('role', pick === PAUSE ? 'status' : 'note');
+      b.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">' + I[pick[0]] + '</svg><span>' + pick[1] + '</span>' + (pick === PAUSE ? '' : '<button type="button" aria-label="Close this note">×</button>');
+      var x = b.querySelector('button'); if (x) x.addEventListener('click', function () { try { sessionStorage.setItem(shut, '1'); } catch (e) {} d.classList.remove('tt-ev-line'); Array.prototype.forEach.call(document.querySelectorAll('.tt-evb'), function (n) { n.remove(); }); if (mo) mo.disconnect(); });
+      return b;
+    }
+    /* the Daybook builds its page in script, so the line goes in once that page exists, and comes back if the page is rebuilt */
+    function place() {
+      if (!d.classList.contains('tt-ev-line')) return;
+      var app = document.querySelector('.ttd'), head = document.querySelector('.ttd-skin-head');
+      if (app) { if (!(app.firstElementChild && app.firstElementChild.classList.contains('tt-evb'))) app.insertBefore(make(), app.firstChild); }
+      else if (head && !(head.previousElementSibling && head.previousElementSibling.classList.contains('tt-evb'))) head.parentNode.insertBefore(make(), head);
+    }
+    var mo = window.MutationObserver ? new MutationObserver(place) : null;
+    if (mo) mo.observe(d, { childList: true, subtree: true });
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place); else place();
+  })();
+</script>
+{%- endif -%}

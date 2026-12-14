@@ -1,0 +1,198 @@
+{%- comment -%}
+  Tempered Tees, The Daybook 1.10.13 (Claude, 2026-12-14; Paul, Dec 14, 10:30 to 10:42 AM: site switches from the console): renders snippets/tt-daybook-events.liquid on the Daybook pages (season and event touches, store notice, pause sales, artist call, calm). Nothing shows until the console sets tt_site.events. Was 1.10.9 (Claude, 2026-12-09; Paul, 7:48 to 7:50 PM: https://submit.temperedtees.com/studio/ is the one artist sign-in page, so the store's old /pages/studio sends visitors there). Was 1.10.8 (Claude, 2026-12-09; Forge FB126 findings 6 and 15): the not-found page goes to the Daybook with ?nf=1, so the Daybook can say the page was not found; and a small stand-in for requestIdleCallback, which Safari lacks and Horizon's base scripts call (about 20 page errors a load on iPhone). Was 1.10.6 (Claude, 2026-12-09; L-200 site pass C2: a Returns link after Terms in the footer, to the store's refund policy; shown only when the store has one. Nothing else changed). Was 1.5.0 (Claude, 2026-11-21; was 1.2.1). Theme path: snippets/tt-daybook-head.liquid.
+  1.5.0 (site audit, Nov 21; Paul: "yes build 1.5.0"): the theme's stock pages give way to the Daybook. The home page, collection pages,
+  the collection list, search and the not-found page go to the Daybook page. A product page with no view goes to its Daybook work page.
+  So no stock page shows a price or an Add to cart for a work that is not on show. Not in the theme editor, so those pages can still be edited.
+  This hides the doors. It cannot stop a direct add to cart; the store itself must do that (Arthur list, J2).
+  1.2.1 (Paul, Nov 20, 3:42 PM: "one row"): from 900 px wide the footer is one row. Privacy, Terms and Contact sit on the left.
+  Instagram and TikTok sit on the right. Below 900 px it stays a centred stack.
+  1.2.0 (Paul, Nov 20: every page moves the same way). On the policy and contact pages the text now slides up from the bottom,
+  at the speed of the Daybook's sheets (0.7 s, the same curve). The header is in place from the first paint, so nothing drops
+  from the top. From 900 px wide the footer has no second menu. The footer's Privacy, Terms, Contact, Instagram and TikTok
+  links open the Daybook's own sheets.
+  1.1.0: the Contact page fix. Horizon 4.4 paints each section on its own white layer (.section-background), and gives the
+  contact form half the width on wide screens. From 990 px wide, Horizon also locks the page and scrolls only .page-wrapper,
+  so the Daybook header and footer now go inside .page-wrapper. Before this, the footer never showed on wide screens.
+  1.0.7: the policy and contact pages get the Daybook's light and slow smoke behind the text.
+  Paul pastes ONE line into layout/theme.liquid, on its own line just above </head>:
+      {%- render 'tt-daybook-head' -%}
+  What it does, and only on these pages:
+  1. The Daybook pages (page.gallery, product.tt-daybook, the cart): a dark page from the first paint, so no white flash (item 18),
+     and the gold TT mark as the tab icon (item 1).
+  2. Shopify's policy pages (/policies/...) and the contact page (/pages/contact): the Daybook header and footer, and the
+     Daybook look on the page text and the contact form (items 3 and 7). Shopify still writes the policy text and runs the
+     contact form. Nothing about the form changes but its look.
+  Every other page of the theme is left alone.
+{%- endcomment -%}
+<script>/* 1.10.8 (Forge FB126 finding 15): Safari has no requestIdleCallback; Horizon's base scripts call it. A stand-in, only where it is missing. */window.requestIdleCallback||(window.requestIdleCallback=function(cb){var s=Date.now();return setTimeout(function(){cb({didTimeout:false,timeRemaining:function(){return Math.max(0,50-(Date.now()-s));}});},1);},window.cancelIdleCallback=function(id){clearTimeout(id);});</script>
+{%- assign ttdh_on = false -%}{%- assign ttdh_skin = false -%}
+{%- if template.name == 'page' and template.suffix == 'gallery' -%}{%- assign ttdh_on = true -%}{%- endif -%}
+{%- if template.name == 'product' and template.suffix == 'tt-daybook' -%}{%- assign ttdh_on = true -%}{%- endif -%}
+{%- if template.name == 'cart' -%}{%- assign ttdh_on = true -%}{%- endif -%}
+{%- if request.page_type == 'policy' or request.path contains '/policies/' -%}{%- assign ttdh_on = true -%}{%- assign ttdh_skin = 'policy' -%}{%- endif -%}
+{%- if template.name == 'page' and page.handle == 'contact' -%}{%- assign ttdh_on = true -%}{%- assign ttdh_skin = 'contact' -%}{%- endif -%}
+{%- assign ttdh_go = '' -%}
+{%- unless request.design_mode -%}
+  {%- if template.name == 'index' or template.name == 'collection' or template.name == 'list-collections' or template.name == 'search' -%}{%- assign ttdh_go = '/pages/gallery' -%}{%- endif -%}
+  {%- if template.name == '404' -%}{%- assign ttdh_go = '/pages/gallery?nf=1' -%}{%- endif -%}
+  {%- if template.name == 'product' and template.suffix != 'tt-daybook' and product -%}{%- assign ttdh_go = product.url | append: '?view=tt-daybook' -%}{%- endif -%}
+{%- endunless -%}
+{%- unless request.design_mode -%}{%- if template.name == 'page' and page.handle == 'studio' -%}
+<script data-ttd-studio>document.documentElement.style.cssText = 'background:#0d0c0b;visibility:hidden'; location.replace('https://submit.temperedtees.com/studio/');</script>
+<noscript><meta http-equiv="refresh" content="0; url=https://submit.temperedtees.com/studio/"></noscript>
+{%- endif -%}{%- endunless -%}
+{%- if ttdh_go != '' -%}
+<script data-ttd-go>
+  (function () {
+    var u = {{ ttdh_go | json }}, p = u.split('?')[0];
+    if (location.pathname === p && (u.indexOf('view=') < 0 || /[?&]view=tt-daybook/.test(location.search))) return;   // never a loop
+    var pv = /[?&](preview_theme_id=[^&#]+)/.exec(location.search); if (pv) u += (u.indexOf('?') < 0 ? '?' : '&') + pv[1];
+    document.documentElement.style.cssText = 'background:#0d0c0b;visibility:hidden';
+    location.replace(u);
+  })();
+</script>
+<noscript><meta http-equiv="refresh" content="0; url={{ ttdh_go }}"></noscript>
+{%- endif -%}
+{%- if ttdh_on -%}
+<style>html, body { background: #0d0c0b; }</style>
+<link rel="icon" type="image/jpeg" href="{{ 'tt-daybook-mark.jpg' | asset_url }}">
+{%- render 'tt-daybook-events' -%}
+{%- endif -%}
+{%- if ttdh_skin -%}
+{%- assign ttdh_home = '/pages/gallery' -%}
+<style>
+  @font-face { font-family: "TTD Serif"; font-weight: 500; font-style: normal; font-display: swap; src: url("{{ "tt-daybook-cormorant-500.woff2" | asset_url }}") format("woff2"); }
+  @font-face { font-family: "TTD Sans"; font-weight: 400; font-style: normal; font-display: swap; src: url("{{ "tt-daybook-hanken-400.woff2" | asset_url }}") format("woff2"); }
+  @font-face { font-family: "TTD Sans"; font-weight: 600; font-style: normal; font-display: swap; src: url("{{ "tt-daybook-hanken-600.woff2" | asset_url }}") format("woff2"); }
+</style>
+{{ "tt-daybook.css" | asset_url | stylesheet_tag }}
+<style>
+  html.ttd-skin { --bg: #0d0c0b; --panel: #161412; --line: #2c2925; --line2: #4a4338; --ink: #efe9df; --muted: #a79f92; --gold: #c9a35a; --gold2: #e2c486;
+    --serif: "TTD Serif", "Cormorant Garamond", Georgia, serif; --sans: "TTD Sans", system-ui, -apple-system, "Segoe UI", sans-serif; --ease: cubic-bezier(0.22, 0.9, 0.24, 1); --head-h: 56px; }
+  /* the theme's own header, footer and bars give way to the Daybook's */
+  html.ttd-skin .shopify-section-group-header-group, html.ttd-skin .shopify-section-group-footer-group, html.ttd-skin #shopify-section-header, html.ttd-skin #shopify-section-footer,
+  html.ttd-skin .section-header, html.ttd-skin .section-footer, html.ttd-skin header.header, html.ttd-skin footer.footer, html.ttd-skin .announcement-bar, html.ttd-skin #shopify-section-announcement-bar { display: none !important; }
+  html.ttd-skin body { margin: 0; background: transparent !important; color: var(--ink) !important; font-family: var(--sans); font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  html.ttd-skin body * { box-sizing: border-box; }
+  .ttd-skin-head { position: sticky; top: 0; z-index: 50; height: var(--head-h); background: var(--bg); border-bottom-color: var(--gold) !important; }
+  /* 1.2.0: the page text slides up under the header, like a sheet. No motion for visitors who ask for less. */
+  @keyframes ttd-skin-rise { from { transform: translateY(100vh); } to { transform: translateY(0); } }
+  @media (prefers-reduced-motion: no-preference) {
+    html.ttd-skin main, .ttd-skin-cap, .ttd-skin-foot { animation: ttd-skin-rise 0.7s var(--ease) backwards; }
+    html.ttd-skin-rising, html.ttd-skin-rising body, html.ttd-skin-rising .page-wrapper { overflow: hidden !important; }
+  }
+  .ttd-skin-head .ttd-nav { display: none; }
+  .ttd-skin-head .ttd-tab { color: var(--ink); }
+  .ttd-skin-head .ttd-tab[aria-current="page"] { color: var(--gold); }
+  html.ttd-skin .ttd-brand span, html.ttd-skin .ttd-skin-head a { text-decoration: none; }
+  /* the page itself: one centred column, the title in the middle, a gold rule under it */
+  html.ttd-skin main, html.ttd-skin #MainContent { background: transparent !important; color: var(--ink) !important; }
+  /* 1.0.7: the room's light and slow smoke, fixed behind the page. The page's own grounds are clear so it shows. */
+  html.ttd-skin { background: var(--bg); }
+  .ttd-skin-room { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+  .ttd-skin-room .ttd-glow { background: radial-gradient(110% 50% at 50% 12%, rgba(201, 163, 90, 0.10), transparent 62%); }
+  @media (prefers-reduced-motion: reduce) { .ttd-skin-room * { animation: none !important; } }
+  .ttd-skin-room.is-idle * { animation-play-state: paused; }
+  html.ttd-skin main .shopify-section, html.ttd-skin main section, html.ttd-skin main [class*="color-scheme"], html.ttd-skin main [class*="gradient"] { background: transparent !important; color: var(--ink) !important; }
+  .ttd-skin-cap { margin: 40px auto 0; max-width: 720px; padding: 0 20px; text-align: center; font-size: 11px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+  html.ttd-skin .shopify-policy__container { max-width: 720px !important; margin: 0 auto !important; padding: 12px 20px 72px !important; }
+  html.ttd-skin .shopify-policy__title { text-align: center; margin: 0 0 32px; padding-bottom: 24px; border-bottom: 1px solid var(--gold); }
+  html.ttd-skin .shopify-policy__title h1, html.ttd-skin.ttd-skin-contact main h1, html.ttd-skin.ttd-skin-contact main h2 { margin: 6px 0 0; font-family: var(--serif) !important; font-weight: 500 !important; font-size: clamp(34px, 6vw, 56px) !important; line-height: 1.08 !important; letter-spacing: 0 !important; color: var(--ink) !important; text-align: center; text-transform: none !important; }
+  html.ttd-skin .shopify-policy__body, html.ttd-skin .shopify-policy__body .rte { color: #d8cfbf !important; font-size: 16px; line-height: 1.75; }
+  html.ttd-skin .shopify-policy__body h2, html.ttd-skin .shopify-policy__body h3, html.ttd-skin .shopify-policy__body h4 { margin: 36px 0 10px; font-family: var(--serif) !important; font-weight: 500 !important; font-size: 26px !important; line-height: 1.2; color: var(--ink) !important; }
+  html.ttd-skin .shopify-policy__body p, html.ttd-skin .shopify-policy__body li { color: #d8cfbf !important; }
+  html.ttd-skin main a, html.ttd-skin .shopify-policy__body a { color: var(--gold2) !important; text-decoration-color: rgba(201, 163, 90, 0.5); text-underline-offset: 0.18em; }
+  /* the contact page: the theme's own form, in the Daybook's look */
+  html.ttd-skin.ttd-skin-contact main { max-width: 720px; margin: 0 auto; padding: 12px 20px 72px; text-align: left; }
+  html.ttd-skin.ttd-skin-contact main .page-width, html.ttd-skin.ttd-skin-contact main [class*="page-width"] { max-width: 720px !important; padding-left: 0 !important; padding-right: 0 !important; }
+  html.ttd-skin.ttd-skin-contact main p, html.ttd-skin.ttd-skin-contact main .rte { color: #d8cfbf !important; }
+  html.ttd-skin.ttd-skin-contact main label { color: var(--muted) !important; font-size: 12px !important; letter-spacing: 0.1em; text-transform: uppercase; }
+  html.ttd-skin.ttd-skin-contact main input:not([type="hidden"]):not([type="checkbox"]):not([type="radio"]), html.ttd-skin.ttd-skin-contact main textarea, html.ttd-skin.ttd-skin-contact main select {
+    width: 100%; min-height: 48px; padding: 12px 14px !important; border: 1px solid var(--line2) !important; border-radius: 2px !important; background: var(--panel) !important; color: var(--ink) !important; font-family: var(--sans) !important; font-size: 15px !important; box-shadow: none !important; }
+  html.ttd-skin.ttd-skin-contact main textarea { min-height: 160px; }
+  html.ttd-skin.ttd-skin-contact main input:focus-visible, html.ttd-skin.ttd-skin-contact main textarea:focus-visible { outline: 2px solid var(--gold2) !important; outline-offset: 2px; }
+  html.ttd-skin.ttd-skin-contact main ::placeholder { color: var(--muted) !important; opacity: 1; }
+  html.ttd-skin.ttd-skin-contact main button[type="submit"], html.ttd-skin.ttd-skin-contact main input[type="submit"] {
+    display: inline-flex; align-items: center; justify-content: center; width: 100%; min-height: 54px; padding: 0 22px !important; border: 0 !important; border-radius: 2px !important;
+    background: linear-gradient(180deg, #dcb96f, #b58c43) !important; color: #14110c !important; font-family: var(--sans) !important; font-size: 13px !important; font-weight: 600 !important; letter-spacing: 0.08em !important; text-transform: uppercase !important; cursor: pointer; box-shadow: none !important; }
+  /* 1.1.0: Horizon's own section layers and widths give way on the policy and contact pages */
+  html.ttd-skin main .section-background, html.ttd-skin main .custom-section-background, html.ttd-skin main [class*="color-custom"] { background: transparent !important; background-image: none !important; color: var(--ink) !important; }
+  html.ttd-skin.ttd-skin-contact main { width: 100%; }
+  html.ttd-skin.ttd-skin-contact main .shopify-section { flex-grow: 0 !important; }
+  html.ttd-skin.ttd-skin-contact main .section { grid-template-columns: 0 minmax(0, 1fr) 0 !important; }
+  html.ttd-skin.ttd-skin-contact main .contact-form { width: 100% !important; max-width: none !important; }
+  /* the footer: the same links as The House, centred */
+  .ttd-skin-foot { max-width: 720px; margin: 0 auto; padding: 28px 20px calc(40px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+  .ttd-skin-foot p, .ttd-skin-foot nav { margin: 0; color: var(--muted); font-size: 13px; }
+  .ttd-skin-foot nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 18px; }
+  .ttd-skin-foot a { display: inline-flex; align-items: center; min-height: 44px; color: var(--gold) !important; text-decoration: none; }
+  .ttd-skin-foot nav a { color: var(--ink) !important; font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; }
+  .ttd-skin-foot a[aria-current="page"] { color: var(--gold2) !important; text-decoration: underline; text-underline-offset: 0.3em; }
+  @media (min-width: 900px) {
+    html.ttd-skin { --head-h: 72px; }
+    .ttd-skin-head { padding: 0 40px; }
+    .ttd-skin-head .ttd-nav { display: flex; gap: 8px; }
+    .ttd-skin-head .ttd-brand img { width: 44px; height: 44px; } .ttd-skin-head .ttd-brand span { font-size: 19px; letter-spacing: 0.22em; }
+    .ttd-skin-cap { margin-top: 56px; }
+    /* 1.2.0: the header shows the menu from this width, so the footer does not repeat it */
+    .ttd-skin-foot nav { display: none; }
+    /* 1.2.1: one row. The policy links on the left, the social links on the right, inside the text column. */
+    .ttd-skin-foot { width: 100%; flex-direction: row; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 4px 24px; text-align: left; padding-top: 16px; }
+  }
+</style>
+<template id="ttd-skin-tpl">
+  <header class="ttd-head ttd-skin-head">
+    <a class="ttd-brand" href="{{ ttdh_home }}" aria-label="Tempered Tees, today's work"><img src="{{ 'tt-daybook-mark.jpg' | asset_url }}" alt="" width="34" height="34"><span>TEMPERED TEES</span></a>
+    <nav class="ttd-nav" aria-label="Sections"><a class="ttd-tab" href="{{ ttdh_home }}">Today</a><a class="ttd-tab" href="{{ ttdh_home }}#archive">The Archive</a><a class="ttd-tab" href="{{ ttdh_home }}#house">The House</a><a class="ttd-tab" href="{{ ttdh_home }}#artists">Artists</a></nav>
+    <div class="ttd-head-r"><a class="ttd-ghost" href="{{ routes.cart_url | default: '/cart' }}" aria-label="Cart, {{ cart.item_count }} items"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span>{{ cart.item_count }}</span></a></div>
+  </header>
+  <p class="ttd-skin-cap">{% if ttdh_skin == 'contact' %}The House{% else %}The House · Policies{% endif %}</p>
+  <footer class="ttd-skin-foot">
+    <nav aria-label="Sections"><a href="{{ ttdh_home }}">Today</a><a href="{{ ttdh_home }}#archive">The Archive</a><a href="{{ ttdh_home }}#house">The House</a><a href="{{ ttdh_home }}#artists">Artists</a></nav>
+    <p><a href="{{ ttdh_home }}#privacy" data-self="/policies/privacy-policy">Privacy</a> · <a href="{{ ttdh_home }}#terms" data-self="/policies/terms-of-service">Terms</a>{%- if shop.refund_policy.url != blank %} · <a href="{{ shop.refund_policy.url }}">Returns</a>{%- endif %} · <a href="{{ ttdh_home }}#contact" data-self="/pages/contact">Contact</a></p>
+    <p><a href="{{ ttdh_home }}#follow">Instagram</a> · <a href="{{ ttdh_home }}#follow">TikTok</a> @temperedtees</p>
+  </footer>
+</template>
+<script>
+  (function () {
+    var d = document.documentElement; d.classList.add('ttd-skin'{% if ttdh_skin == 'contact' %}, 'ttd-skin-contact'{% endif %});
+    // 1.2.0: the slide. The page cannot scroll for the 0.7 s it takes, so no scroll bar flickers.
+    var calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches), t0 = 0, done = {};
+    if (!calm) d.classList.add('ttd-skin-rising');
+    function rested() { d.classList.remove('ttd-skin-rising'); }
+    // a part that arrives late joins the slide where the page text already is
+    function sync(n) { if (calm) return n; var e = t0 ? performance.now() - t0 : 0; if (e >= 700) n.style.animation = 'none'; else if (e > 0) n.style.animationDelay = (-Math.round(e)) + 'ms'; return n; }
+    var pv = /[?&]preview_theme_id=([^&#]+)/.exec(location.search), here = location.pathname;
+    function links(root) {
+      Array.prototype.forEach.call(root.querySelectorAll('a'), function (a) {
+        var u = a.getAttribute('href'); if (!u || /^https?:/.test(u)) return;
+        if (a.getAttribute('data-self') === here) { u = here; a.setAttribute('href', u); }   // the page you are on stays a link to itself
+        if (u === here) a.setAttribute('aria-current', 'page');
+        if (pv) { var i = u.indexOf('#'), h = i < 0 ? '' : u.slice(i); u = i < 0 ? u : u.slice(0, i); a.setAttribute('href', u + (u.indexOf('?') < 0 ? '?' : '&') + 'preview_theme_id=' + pv[1] + h); }
+      });
+      return root;
+    }
+    // 1.2.0: the header goes in as soon as the page's wrapper exists, before the first paint. The footer follows when the page is read.
+    function place(last) {
+      var t = document.getElementById('ttd-skin-tpl'), b = document.body; if (!t || !b) return;
+      var f = t.content, main = document.querySelector('main') || (last ? b.querySelector(':scope > :not(.ttd-skin-room)') : null);
+      // 1.1.0: Horizon scrolls .page-wrapper on wide screens, so the header and footer live inside it
+      var host = document.querySelector('.page-wrapper') || (last ? b : null);
+      if (main && !t0) { t0 = performance.now(); if (!calm) setTimeout(rested, 760); }
+      if (!done.room) {
+        done.room = 1; var rm = document.createElement('div'); rm.className = 'ttd-skin-room'; rm.setAttribute('aria-hidden', 'true'); rm.innerHTML = '<div class="ttd-glow is-on"></div><div class="ttd-smoke"></div>'; b.insertBefore(rm, b.firstChild);
+        document.addEventListener('visibilitychange', function () { rm.classList.toggle('is-idle', document.hidden); });
+      }
+      if (host && !done.head) { done.head = 1; host.insertBefore(links(f.querySelector('header').cloneNode(true)), host.firstChild); }
+      if (main && main.parentNode && !done.cap) { done.cap = 1; main.parentNode.insertBefore(sync(f.querySelector('.ttd-skin-cap').cloneNode(true)), main); }
+      if (last && host && !done.foot) { done.foot = 1; host.appendChild(sync(links(f.querySelector('footer').cloneNode(true)))); if (!t0) rested(); }
+    }
+    var mo = null;
+    if (document.readyState === 'loading') {
+      if (window.MutationObserver) { mo = new MutationObserver(function () { place(false); if (done.head && done.cap) { mo.disconnect(); mo = null; } }); mo.observe(d, { childList: true, subtree: true }); }
+      document.addEventListener('DOMContentLoaded', function () { if (mo) mo.disconnect(); place(true); });
+    } else place(true);
+    setTimeout(rested, 3000);   // a safety net: the page always scrolls again
+  })();
+</script>
+{%- endif -%}
