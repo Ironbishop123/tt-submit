@@ -22,6 +22,7 @@ var RC2_TL = {
     'of 10', 'ten requests', 'get paid', 'last chance', 'selling fast', 'almost gone', 'sold out', 'limited time', 'human-made',
     'human made', 'own spotlight', 'day to itself', 'founding'],
   FOUNDING_OK: { 'accept.founding': true },
+  ALLOW: ['Design Schedule'],   // the agreement's own name for a document (v1.24); "design" stays banned everywhere else
   SAMPLE: { ARTIST_FIRST_NAME: 'Ana', ARTIST: 'Ana Rivera', DESIGN: 'Night Heron', SUB_ID: 'TT-D-0042', TITLES: 'Night Heron', LINK: 'https://submit.temperedtees.com/studio/?t=sample',
     BACKGROUND: '(the background question shows here when Paul marks a work "ask")', FOUNDING: '(the Founding block shows here while fewer than 50 artists have signed)',
     OTHER_WORKS: '(the other works in the set show here)', OTHER_LINES: 'Blue Fox (work 2 of 2): Please send a larger file.', Name: 'Ana', 'DROP DATE': '', 'SHIRT #': '' }
@@ -89,14 +90,16 @@ function rc2TlAll_(rows) {
 }
 function rc2TlList_() {
   var all = rc2TlAll_(rc2TlRows_());
-  return { ok: true, version: RC2_TL.VERSION, words: RC2_TL.WORDS, sample: RC2_TL.SAMPLE, templates: all };
+  return { ok: true, version: RC2_TL.VERSION, words: RC2_TL.WORDS, allow: RC2_TL.ALLOW, sample: RC2_TL.SAMPLE, templates: all };
 }
 
 /* ---------- checking ---------- */
 function rc2TlCheck_(id, f, text, fd) {
   var bad = [], look = [], s = String(text == null ? '' : text);
   if (s.length > RC2_TL.MAX_TEXT) bad.push('Too long (' + s.length + ' characters; the limit is ' + RC2_TL.MAX_TEXT + ').');
-  var plain = s.replace(/\[[^\]]*\]/g, ' ').toLowerCase();   // words inside [TOKENS] are not checked ([DESIGN] is a token, not a word)
+  var plain = s.replace(/\[[^\]]*\]/g, ' ');
+  RC2_TL.ALLOW.forEach(function (p) { plain = plain.split(p).join(' '); });
+  plain = plain.toLowerCase();   // words inside [TOKENS] are not checked ([DESIGN] is a token, not a word)
   var hits = RC2_TL.WORDS.filter(function (w) {
     if (w === 'founding' && RC2_TL.FOUNDING_OK[id + '.' + f]) return false;
     return new RegExp('(^|[^a-z0-9])' + w.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '($|[^a-z0-9])').test(plain);
