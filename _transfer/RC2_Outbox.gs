@@ -1,4 +1,5 @@
-/** RC2_Outbox.gs 0.1.0 (Claude, Dec 14, 2026). The console's Outbox: Paul sends the artists@ drafts himself, one or a whole group, with no AI in the step.
+/** RC2_Outbox.gs 0.1.1 (Claude, Dec 14, 2026). 0.1.1: the window checks that Google has approved sending (send_ok) and says so plainly if not.
+ * 0.1.0: The console's Outbox: Paul sends the artists@ drafts himself, one or a whole group, with no AI in the step.
  *
  * Paul, Dec 14, 11:42 AM: "in Grokbot, he opens an email box, and it'll show like 1 of 20 ... there's a send button ... send all ...
  * Is there a way to incorporate some type of functionality like that inside the admin console ... remove AI's interaction but still have that step work perfectly."
@@ -18,7 +19,7 @@
  * Installer: Claude. Without its two server hooks this file does nothing.
  */
 var RC2_OB = {
-  VERSION: '0.1.0',
+  VERSION: '0.1.1',
   SENDER: 'artists@temperedtees.com',
   CAP_PROP: 'OUTREACH_DAILY_CAP', CAP_DEFAULT: 10, CAP_CEILING: 20,
   MAX_DRAFTS: 150, SEND_GAP_MS: 1500, DUP_DAYS: 30,
@@ -40,7 +41,7 @@ function rc2ObList_() {
   var groups = {}, order = [];
   items.forEach(function (x) { if (!groups[x.group]) { groups[x.group] = { key: x.group, subject: x.subject, items: [] }; order.push(x.group); } groups[x.group].items.push(x); });
   return { ok: true, version: RC2_OB.VERSION, sender: who.email, cap: cap, ceiling: RC2_OB.CAP_CEILING, sent_today: sentToday, left_today: Math.max(0, cap - sentToday),
-    total: items.length, ready: items.filter(function (x) { return !x.held.length; }).length, groups: order.map(function (k) { return groups[k]; }) };
+    send_ok: rc2ObSendOk_(), total: items.length, ready: items.filter(function (x) { return !x.held.length; }).length, groups: order.map(function (k) { return groups[k]; }) };
 }
 /* One draft, read and checked. Returns null for a draft with no recipient at all (a note to self, a half-written reply). */
 function rc2ObCheck_(d, log) {
@@ -74,6 +75,7 @@ function rc2ObSend_(q) {
   var who = rc2ObSender_(); if (!who.ok) return who;
   var ids = (q && q.ids || []).map(String).filter(function (x) { return /^[\w-]{4,80}$/.test(x); });
   if (!ids.length) return { ok: false, code: 'NOTHING', error: 'Nothing to send.' };
+  if (!rc2ObSendOk_()) return { ok: false, code: 'AUTH', error: 'Google has not approved sending yet. On a PC: script editor, Run rc2_outboxSelfTest, then Allow.' };
   if (ids.length > RC2_OB.CAP_CEILING) return { ok: false, code: 'TOO_MANY', error: 'At most ' + RC2_OB.CAP_CEILING + ' at a time.' };
   var l = LockService.getScriptLock(); if (!l.tryLock(30000)) return { ok: false, code: 'BUSY', error: 'Another send is running. Try again in a minute.' };
   var done = [], t0 = Date.now();
@@ -144,6 +146,10 @@ function rc2ObWrite_(row) {
 
 /* Run once from the editor (Paul or Claude): makes a draft to artists@ itself and sends it through the same path, so Gmail's permission is
    asked for and proved without writing to anyone outside. */
+/* True once Google has approved every permission the script asks for (sending included). A failed check never blocks. */
+function rc2ObSendOk_() {
+  try { return ScriptApp.getAuthorizationInfo(ScriptApp.AuthMode.FULL).getAuthorizationStatus() !== ScriptApp.AuthorizationStatus.REQUIRED; } catch (e) { return true; }
+}
 function rc2_outboxSelfTest() {
   var who = rc2ObSender_(); if (!who.ok) throw new Error(who.error);
   var d = GmailApp.createDraft(RC2_OB.SENDER, 'Outbox self-test ' + rc2ObNow_(), 'A test from the console Outbox to its own address. Nothing went to anyone else.');
