@@ -29,7 +29,7 @@
   .ok { color: var(--gold2); font-size: 14px; min-height: 1.2em; margin-top: 8px; }
   .ro p { white-space: pre-wrap; }
   .gold:disabled { opacity: .5; cursor: default; }
-  .link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; font-size: 14px; }
+  .link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0 2px; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; vertical-align: middle; cursor: pointer; }   /* 0.9.4 (Claude, Dec 14; Proving Ground): every text button is at least 44 px tall to tap (was 22 px) */
   .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
   .num { border: 1px solid var(--line); border-radius: 10px; padding: 14px; } .num b { display: block; font-size: 28px; font-family: Georgia, serif; font-weight: 500; color: var(--gold2); } .num span { font-size: 13px; color: var(--muted); }
   .work { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 12px 0; } .work:first-child { border-top: 0; }
