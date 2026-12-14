@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-NJRRRLc4J6ae3rgD88iKE5be3656GS7ryTd8OfONbds='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-OfI5Dwtz+xvpQJTxbOrwqAuP/VVGN/qJLzdLKn80Ib4='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
+<!-- TT Studio page 0.9.4 (Claude, Dec 14, 2026; fix list 10, 11 and 13 from Paul's Dec 13 test): the "Design Schedule" heading shows once (each table already names it); schedule rows line up at the top; the print file box takes a drag and drop and shows the file's name, pixel size and print quality before it sends. Before that: 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   :root { --bg:#0d0c0b; --panel:#171512; --line:#3a3226; --gold:#d9b45a; --gold2:#f1d48a; --text:#efe8dc; --muted:#a89f90; --err:#f0a39a; }
@@ -29,7 +29,7 @@
   .ok { color: var(--gold2); font-size: 14px; min-height: 1.2em; margin-top: 8px; }
   .ro p { white-space: pre-wrap; }
   .gold:disabled { opacity: .5; cursor: default; }
-  .link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0; font-size: 14px; }
+  .link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0 2px; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; vertical-align: middle; cursor: pointer; }   /* 0.9.4 (Claude, Dec 14; Proving Ground): every text button is at least 44 px tall to tap (was 22 px) */
   .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
   .num { border: 1px solid var(--line); border-radius: 10px; padding: 14px; } .num b { display: block; font-size: 28px; font-family: Georgia, serif; font-weight: 500; color: var(--gold2); } .num span { font-size: 13px; color: var(--muted); }
   .work { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--line); padding: 12px 0; } .work:first-child { border-top: 0; }
@@ -70,6 +70,18 @@
   .step .row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 6px; }
   .step .gold { margin-top: 0; padding: 8px 14px; font-size: 12px; }
   .step input[type=file] { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  /* 0.9.4: the print file box */
+  .drop { margin-top: 8px; border: 1.5px dashed var(--line); border-radius: 10px; padding: 18px 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; transition: border-color .15s, background-color .15s; }
+  .drop.over { border-color: var(--gold); background: rgba(217,180,90,.07); }
+  .drop .big { font-family: "Cormorant Garamond", Georgia, serif; font-size: 19px; color: var(--text); margin: 0; }
+  .drop .or { margin: 0; font-size: 13px; color: var(--muted); }
+  .drop .row { justify-content: center; margin-top: 0; }
+  .pf-pick { margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; background: #0f0e0c; }
+  .pf-pick .name { margin: 0 0 4px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+  .pf-pick .facts { margin: 0; font-size: 14px; color: var(--muted); }
+  .pf-pick .row { margin-top: 10px; }
+  @media (hover: none) { .drop .big, .drop .or { display: none; } .drop { border-style: solid; padding: 12px; } }
+  @media (prefers-reduced-motion: reduce) { .drop { transition: none; } }
   .bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 6px; max-width: 280px; } .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
   details.plus { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 12px; padding: 0 12px; }
   details.plus > summary { list-style: none; cursor: pointer; padding: 10px 0; color: var(--gold); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; display: flex; gap: 10px; align-items: center; }
@@ -78,7 +90,7 @@
   details.plus[open] > summary::before { content: "\2212"; }
   details.plus > summary .have { text-transform: none; letter-spacing: 0; color: var(--muted); font-size: 13px; }
   details.plus > .field { padding-bottom: 4px; } details.plus label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
-  .sign table.sched { margin: 0 0 14px; } .sign table.sched th { width: 38%; vertical-align: top; } .sign table.sched td { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .sign table.sched { margin: 0 0 14px; } .sign table.sched th { width: 38%; vertical-align: top; } .sign table.sched td { vertical-align: top; } .sign table.sched td { white-space: pre-wrap; overflow-wrap: anywhere; }
   .sign table.sched caption { text-align: left; font-family: "Cormorant Garamond", Georgia, serif; font-size: 17px; padding: 6px 0; }
   #sg-privacy a, #agr-foot a { color: var(--gold2); }
   /* 0.9.0 (Paul, 10:45 PM): the 18+ box and the year of birth are one item, on one line */
@@ -369,7 +381,7 @@
     $('sg-go').textContent = master ? 'Sign agreement' : 'Confirm Design Schedule';
     $('sg-works').innerHTML = r.works.map(function (w) { return '<li>' + esc(w.title) + '</li>'; }).join('');
     $('sg-name-wrap').hidden = !r.needsName; $('sg-name').value = ''; $('sg-code').value = ''; $('sg-agree').checked = false;
-    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-getcode').hidden = !!LINK; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); sgReady();
+    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-getcode').hidden = !!LINK; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); $('sg-sched-h').hidden = (r.schedules || []).length > 0 && r.schedules.every(function (t) { return /^\s*Design Schedule/i.test(String(t)); }); sgReady();   // 0.9.4 (fix list 10): each table already says Design Schedule
   }
   function sgReady() { $('sg-go').disabled = !(sg && $('sg-agree').checked && $('sg-solo').checked && (!!LINK || /^\d{6}$/.test($('sg-code').value.replace(/\D/g, ''))) && (!sg.needsName || ($('sg-name').value.trim().length >= 2 && $('sg-adult').checked && $('sg-econsent').checked && /^\d{4}$/.test($('sg-by').value.trim())))); }   // 0.7.0: the v1.23 boxes
   ['sg-solo', 'sg-adult', 'sg-econsent'].forEach(function (id) { $(id).addEventListener('change', sgReady); }); $('sg-by').addEventListener('input', sgReady);
@@ -442,8 +454,8 @@
     else {
       h += '<p>' + (s.signed ? 'Next: send your print file. Then you get your day.' : 'Next: sign the Design Schedule for this work at the top of this page, and send your print file. When both are in, you get your day.') + '</p>';
       if (p && p.state === 'fail') h += '<p class="err">Your last file did not pass: ' + esc(p.note) + '</p>';
-      if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose PNG</label><input type="file" id="pf-' + ref + '" accept="image/png,.png" data-pf="' + ref + '">' +
-        (s.can_use_submitted ? '<button class="link" type="button" data-use="' + ref + '">Use the image I already sent (' + s.submitted_dpi + ' DPI)</button>' : '') + '</div><div class="bar" id="pb-' + ref + '" hidden><i></i></div><p class="muted" id="pm-' + ref + '" role="status"></p><p class="err" id="pe-' + ref + '" role="alert"></p>';
+      if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="drop" data-drop="' + ref + '"><p class="big">Drop your PNG here</p><p class="or">or</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose PNG</label><input type="file" id="pf-' + ref + '" accept="image/png,.png" data-pf="' + ref + '">' +
+        (s.can_use_submitted ? '<button class="link" type="button" data-use="' + ref + '">Use the image I already sent (' + s.submitted_dpi + ' DPI)</button>' : '') + '</div></div><div class="pf-pick" id="pk-' + ref + '" hidden></div><div class="bar" id="pb-' + ref + '" hidden><i></i></div><p class="muted" id="pm-' + ref + '" role="status"></p><p class="err" id="pe-' + ref + '" role="alert"></p>';
     }
     return '<div class="step">' + h + '</div>';
   }
@@ -460,7 +472,7 @@
     pfMsg(ref, 'Checking your file…');
     file.slice(0, 24).arrayBuffer().then(function (head) {
       var sz = pngSize(head); if (!sz) return dead('This file is not a PNG. Please save your original as a PNG and send that.');
-      var dpi = Math.floor(Math.max(sz.w / 12, sz.h / 16)); if (dpi < 150) return dead('This file is ' + sz.w + ' x ' + sz.h + ' px, so it prints at about ' + dpi + ' DPI. We need at least 150 DPI: at least 1800 x 2400 px. 3600 x 4800 px (300 DPI) prints sharpest.');
+      var dpi = Math.floor(Math.max(sz.w / 12, sz.h / 16)); if (dpi < 150) return dead('This file is ' + sz.w + ' \u00d7 ' + sz.h + ' px, so it prints at about ' + dpi + ' DPI. We need at least 150 DPI: at least 1800 x 2400 px. 3600 x 4800 px (300 DPI) prints sharpest.');
       return call('printStart', { token: token, ref: ref, name: file.name, type: file.type, size: file.size, width: sz.w, height: sz.h }).then(function (r) {
         if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } return dead(r.error); }
         if (bar) bar.hidden = false; var part = r.chunk, off = 0;
@@ -476,7 +488,31 @@
       });
     }).catch(function () { dead('That did not go through. Please choose your file again.'); });
   }
-  $('works').addEventListener('change', function (e) { var t = e.target; if (t && t.dataset && t.dataset.pf) { var f = t.files && t.files[0]; sendPrint(t.dataset.pf, f); t.value = ''; } });
+  /* 0.9.4 (fix list 13): a chosen or dropped file is checked in the page first. The artist sees its name, pixel size and print quality, then presses Send. */
+  var PICK = Object.create(null);
+  function pfPick(ref, file) {
+    var box = $('pk-' + ref); if (!file || !box) return; pfMsg(ref, ''); PICK[ref] = null; box.hidden = true;
+    if (file.size > 200 * 1024 * 1024) return pfMsg(ref, 'This file is over 200 MB. Please save a smaller PNG (3600 x 4800 px is plenty).', true);
+    file.slice(0, 24).arrayBuffer().then(function (head) {
+      var sz = pngSize(head); if (!sz) return pfMsg(ref, 'This file is not a PNG. Please save your original as a PNG and send that.', true);
+      var dpi = Math.floor(Math.max(sz.w / 12, sz.h / 16)), low = dpi < 150, mb = file.size / 1048576;
+      var note = low ? '<p class="err">It prints at about ' + dpi + ' DPI. We need at least 150 DPI: at least 1800 \u00d7 2400 px.</p>' : dpi < 300 ? '<p class="facts">Prints at about ' + dpi + ' DPI. That works; 3600 \u00d7 4800 px (300 DPI) prints sharpest.</p>' : '<p class="facts">Prints at about ' + Math.min(dpi, 300) + ' DPI or better. Sharp.</p>';
+      box.innerHTML = '<p class="name">' + esc(file.name) + '</p><p class="facts">' + sz.w + ' \u00d7 ' + sz.h + ' px · ' + (mb < 1 ? Math.max(1, Math.round(file.size / 1024)) + ' KB' : mb.toFixed(1) + ' MB') + '</p>' + note +
+        '<div class="row">' + (low ? '' : '<button class="gold" type="button" style="margin:0" data-pfgo="' + esc(ref) + '">Send this file</button>') + '<button class="link" type="button" data-pfno="' + esc(ref) + '">' + (low ? 'Choose another file' : 'Choose another') + '</button></div>';
+      box.hidden = false; if (!low) PICK[ref] = file;
+    }, function () { pfMsg(ref, 'That file could not be read. Please choose it again.', true); });
+  }
+  $('works').addEventListener('change', function (e) { var t = e.target; if (t && t.dataset && t.dataset.pf) { var f = t.files && t.files[0]; pfPick(t.dataset.pf, f); t.value = ''; } });
+  $('works').addEventListener('click', function (e) {
+    var g = e.target.closest('[data-pfgo]'), n = e.target.closest('[data-pfno]');
+    if (g) { var r1 = g.dataset.pfgo, f1 = PICK[r1]; if (!f1) return; PICK[r1] = null; $('pk-' + r1).hidden = true; sendPrint(r1, f1); }
+    else if (n) { var r2 = n.dataset.pfno; PICK[r2] = null; $('pk-' + r2).hidden = true; var inp = $('pf-' + r2); if (inp) inp.click(); }
+  });
+  ['dragenter', 'dragover'].forEach(function (ev) { $('works').addEventListener(ev, function (e) { var z = e.target.closest && e.target.closest('[data-drop]'); if (!z) return; e.preventDefault(); z.classList.add('over'); }); });
+  ['dragleave', 'drop'].forEach(function (ev) { $('works').addEventListener(ev, function (e) { var z = e.target.closest && e.target.closest('[data-drop]'); if (!z) return; if (ev === 'dragleave' && z.contains(e.relatedTarget)) return; z.classList.remove('over'); }); });
+  $('works').addEventListener('drop', function (e) { var z = e.target.closest && e.target.closest('[data-drop]'); if (!z) return; e.preventDefault(); var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0]; pfPick(z.dataset.drop, f); });
+  /* A file dropped outside a box does not open in the tab (which would leave the Studio). */
+  ['dragover', 'drop'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0 && !(e.target.closest && e.target.closest('[data-drop]'))) e.preventDefault(); }); });
   $('works').addEventListener('click', function (e) {
     var u = e.target.closest('[data-use]'); if (!u) return; var ref = u.dataset.use; u.disabled = true; pfMsg(ref, 'Checking…');
     call('printUseSubmitted', { token: token, ref: ref }).then(function (r) { if (!r.ok) { u.disabled = false; if (r.code === 'SIGNED_OUT') { signOutHere(); return; } pfMsg(ref, r.error, true); return; } pfDone(r); }, function () { u.disabled = false; pfMsg(ref, 'That did not go through. Try again.', true); });
