@@ -1,4 +1,4 @@
-/** RC2_Switches.gs 0.1.0 (Claude, Dec 14, 2026). The console's Switches window.
+/** RC2_Switches.gs 0.1.1 (Claude, Dec 14, 2026). The console's Switches window. 0.1.1: OUTREACH_DAILY_CAP is live (the Outbox, console 2.2.35), so it moves from Reserved to the read-only list, with its value.
  *
  * Paul, Dec 14, 10:30 to 10:42 AM: admin switches inside the console, "just major U.S. holidays and maybe seasonal options ...
  * very soft, subtle, professional" (his pick: a thin line plus a soft accent), and "add any additional switches that you think
@@ -18,7 +18,7 @@
  * Installer: Claude. With its two server hooks removed, this file does nothing.
  */
 var RC2_SW = {
-  VERSION: '0.1.0',
+  VERSION: '0.1.1',
   PROP: 'TT_SITE_EVENTS',
   NS: 'tt_site', KEY: 'events', TYPE: 'json',
   SEASONS: ['winter', 'spring', 'summer', 'fall'],
@@ -42,7 +42,8 @@ var RC2_SW = {
     { key: 'SHOPIFY_CLIENT_ID', kind: 'key', what: 'Shopify app ID' },
     { key: 'SHOPIFY_CLIENT_SECRET', kind: 'key', what: 'Shopify app secret' },
     { key: 'PRINTFUL_API_TOKEN', kind: 'key', what: 'Printful key' },
-    { key: 'VISION_API_KEY', kind: 'key', what: 'Found online check (Google Vision)' }
+    { key: 'VISION_API_KEY', kind: 'key', what: 'Found online check (Google Vision)' },
+    { key: 'OUTREACH_DAILY_CAP', kind: 'num', what: 'Outbox: first emails a day (10 if unset; never above 20)' }
   ],
   /* 3. reserved names. Nothing reads them yet. 'connects' says which build will. */
   PLANNED: [
@@ -54,7 +55,6 @@ var RC2_SW = {
     { key: 'site.free_ship_note', what: 'A free-shipping line, for a promotion', connects: 'a Shopify discount (Paul)' },
     { key: 'BG_REMOVE_ON', what: 'Clean background step in review (L-228)', connects: 'the background removal tool, after Paul looks at the contact sheet' },
     { key: 'SOCIAL_SYNC_AUTO', what: 'Social sync runs by itself each night', connects: 'RC2_Social.gs (Arthur, after Dec 15)' },
-    { key: 'OUTREACH_DAILY_CAP', what: 'First emails a day (10 now; 20 on hold, D-226)', connects: 'Arthur\'s outreach cards' },
     { key: 'ORDER_BLOCKED_COLOR_FLAG', what: 'Flag an order for a blocked color before print', connects: 'the Orders window' },
     { key: 'ADMIN_APP_MODE', what: 'The desktop admin app runs this console', connects: 'the TT Admin installer (the .exe goal)' }
   ]
@@ -77,6 +77,7 @@ function rc2SwList_(P) {
   return RC2_SW.READ.map(function (d) {
     var v = String(P.getProperty(d.key) || '').trim(), state;
     if (d.kind === 'flag') state = /^(yes|true|on|1)$/i.test(v) ? 'on' : 'off';
+    else if (d.kind === 'num') state = /^\d{1,3}$/.test(v) ? v : '10 (not set)';
     else state = v ? 'set' : 'not set';   // never the value
     return { key: d.key, what: d.what, state: state };
   });
