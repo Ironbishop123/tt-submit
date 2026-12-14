@@ -138,3 +138,9 @@ html { scroll-padding-top: calc(var(--head-h) + 16px); } /* the fixed header nev
   .sub-main { padding-top: 24px; }
 }
 @media (prefers-reduced-motion: reduce) { .tt-body .tt-btn { transition: none; } .tt-body .tt-btn--primary:active { transform: none; } }
+
+/* Phones (Claude, Dec 14, 2026; Proving Ground 1.0.2 finding): the gold uppercase labels go from 11px to 12px so artists can read the form on a phone. Letter spacing drops a little so the lines keep their length. Desktop unchanged. */
+@media (max-width: 640px) {
+  .tt-body .tt-label { font-size: 12px; letter-spacing: 0.1em; }
+  .sub-cta span { font-size: 12px; letter-spacing: 0.12em; }
+}
