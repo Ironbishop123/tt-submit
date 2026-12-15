@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-MhTW2GXOrWwi5JSLW6cQXXzRBjWnJUazoy/oC0IfE60='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-XEJf5bhfR1Ly5LUspm31/EjTuphn4s2q+56dBYmflyA='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.10.0 (Claude, Dec 15, 2026; Paul, 11:33 AM): "Getting paid" shows after an artist signs: the next payment, what is still clearing, the PayPal address, the tax form line and the monthly statements. Every number comes from the server. Before that: 0.9.8 (Claude, Dec 15, 2026; Paul, 1:36 AM): a "Send more work" button under Your works opens the submit page with the name, artist name and email filled in. They pass through this tab's own storage, never the address bar, and the submit page clears them as it reads them. 0.9.7 (Claude, Dec 14, 2026; Paul, 11:39 PM): right after signing, each work says what comes next at once (before, the old "sign" line stayed while the page reloaded); the waiting lines say the day comes once our launch date is final. 0.9.5 and 0.9.6 (Dec 14): site fonts; a personal email link signs in this tab only. Before that: 0.9.4 (Claude, Dec 14, 2026; fix list 10, 11 and 13 from Paul's Dec 13 test): the "Design Schedule" heading shows once (each table already names it); schedule rows line up at the top; the print file box takes a drag and drop and shows the file's name, pixel size and print quality before it sends. Before that: 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
+<!-- TT Studio page 0.10.1 (Claude, Dec 15, 2026; Paul, 11:33 AM): "Getting paid" shows after an artist signs: the next payment, what is still clearing, the PayPal address, the tax form line and the monthly statements. Every number comes from the server. Pay and signing try a second time when the first call fails. Before that: 0.9.8 (Claude, Dec 15, 2026; Paul, 1:36 AM): a "Send more work" button under Your works opens the submit page with the name, artist name and email filled in. They pass through this tab's own storage, never the address bar, and the submit page clears them as it reads them. 0.9.7 (Claude, Dec 14, 2026; Paul, 11:39 PM): right after signing, each work says what comes next at once (before, the old "sign" line stayed while the page reloaded); the waiting lines say the day comes once our launch date is final. 0.9.5 and 0.9.6 (Dec 14): site fonts; a personal email link signs in this tab only. Before that: 0.9.4 (Claude, Dec 14, 2026; fix list 10, 11 and 13 from Paul's Dec 13 test): the "Design Schedule" heading shows once (each table already names it); schedule rows line up at the top; the print file box takes a drag and drop and shows the file's name, pixel size and print quality before it sends. Before that: 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   /* 0.9.5 (Claude, Dec 14): the page loads the site's own two fonts (same files as the submit page); before, it fell back to Georgia and the system font. */
@@ -194,6 +194,8 @@
     <p><a id="visitor" href="#" hidden>View as visitor</a></p>
     <section id="pay" hidden aria-labelledby="pay-h">
       <h2 id="pay-h">Getting paid</h2>
+      <p id="pay-x" hidden>Your pay didn't load. <button class="link" id="pay-again" type="button">Try again</button></p>
+      <div id="pay-in">
       <div class="nums" aria-label="Your pay">
         <div class="num"><b id="pn-due">$0.00</b><span id="pn-due-l">Next payment</span></div>
         <div class="num"><b id="pn-wait">$0.00</b><span id="pn-wait-l">Still clearing</span></div>
@@ -211,6 +213,7 @@
         <p id="pay-w9"></p>
       </div>
       <div id="pay-months"></div>
+      </div>
     </section>
     <h2>Your page</h2>
     <form class="panel" id="f-prof" novalidate>
@@ -374,7 +377,7 @@
   var sg = null, sgWait = 0;
   function loadSign() {
     $('sign').hidden = true;
-    call('signInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) drawSign(r); }, function () {});
+    twice('signInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) drawSign(r); }, function () {});
   }
   /* 0.8.0 (Paul, Dec 10): the agreement reads as formatted text. Display only: the stored text and every hash are unchanged. */
   function sgFmt(h) {
@@ -450,7 +453,10 @@
   function usd(c) { var n = Math.abs(c); return (c < 0 ? '\u2212' : '') + '$' + String(Math.floor(n / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + ('0' + n % 100).slice(-2); }
   function many(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
   function monthName(m) { return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+m.slice(5) - 1] + ' ' + m.slice(0, 4); }
-  function loadPay() { call('payInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) drawPay(r); else $('pay').hidden = true; }, function () { $('pay').hidden = true; }); }
+  function twice(a, p) { return call(a, p).catch(function () { return new Promise(function (ok) { setTimeout(ok, 2000); }).then(function () { return call(a, p); }); }); }   // for reading only: a second try when the first call fails
+  function payFails(x) { $('pay').hidden = false; $('pay-x').hidden = !x; $('pay-in').hidden = x; }
+  function loadPay() { var t = token; twice('payInfo', { token: t }).then(function (r) { if (t !== token) return; if (r.ok && r.available) { payFails(false); drawPay(r); } else if (r.ok || r.code === 'SIGNED_OUT') $('pay').hidden = true; else payFails(true); }, function () { if (t === token) payFails(true); }); }
+  $('pay-again').addEventListener('click', function () { $('pay').hidden = true; loadPay(); });
   function drawPay(r) {
     var v = r.view, open = !r.pay_to && !r.sent; $('pay').hidden = false;
     $('pn-due').textContent = usd(v ? (v.paid ? v.paid.cents : v.due || v.carry) : 0); $('pn-due-l').textContent = !v ? 'Next payment' : v.paid ? 'Paid ' + longDay(v.paid.day) : v.due ? 'Next payment, by ' + longDay(v.pay_by) : v.carry < 0 ? 'A refund. It comes out of your next payment' : v.carry ? 'Under $10. It waits for the next month' : 'Next payment';
