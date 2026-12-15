@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-rcykCs3rxv3W1/mRZn+UPrjnuZsHOQMxvDUQ4Hlruho=' 'sha256-R20ql6vh2udqt7OqpTyRG705z2gKxgUJ8OBSEjl21fQ=' 'sha256-8MQut3Ox2EGLCHjfbryuYA7hjiMhiTlTtQ2ACl246+Y=' 'sha256-CPIrY1IFvqAjcyBa+Yz2w0atPUJBV1iVuhPR8sEzA10='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oiW1eJ+RFcFEuqvfpR8HlxSjleJ9lM0M09xSbtfL1aw=' 'sha256-R20ql6vh2udqt7OqpTyRG705z2gKxgUJ8OBSEjl21fQ=' 'sha256-8MQut3Ox2EGLCHjfbryuYA7hjiMhiTlTtQ2ACl246+Y=' 'sha256-CPIrY1IFvqAjcyBa+Yz2w0atPUJBV1iVuhPR8sEzA10='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>Call for Artists: Submit Your Art for Review · Tempered Tees</title>
@@ -362,6 +362,16 @@
   }
   cta.addEventListener('click', function (e) { if (cardShowing()) { e.preventDefault(); resetForm(); } });
   again.addEventListener('click', function () { resetForm(true); });
+  /* 2.13 (Paul, Dec 15, 1:37 AM): "Send more work" in the artist studio leaves the name, artist name and email in this tab's storage. Read once, removed at once, used only within 10 minutes and only in empty boxes.
+     The artist can change any of them. The check boxes always start empty: the artist confirms them for every submission. */
+  function fillFromStudio() {
+    var m = null; try { m = JSON.parse(sessionStorage.getItem('tt_more') || 'null'); sessionStorage.removeItem('tt_more'); } catch (e) { m = null; }
+    if (!m || !(Date.now() - m.at < 600000)) return;
+    [['f-name', m.name], ['f-display', m.display], ['f-email', m.email]].forEach(function (p) { var el = $(p[0]); if (el && !el.value && typeof p[1] === 'string' && p[1]) el.value = p[1].slice(0, el.maxLength > 0 ? el.maxLength : 200); });
+    if (typeof ttEmailCheck === 'function') ttEmailCheck();
+    if (cta && cta.scrollIntoView) form.scrollIntoView({ block: 'start' }); $('f-files').focus({ preventScroll: true });
+  }
+  window.addEventListener('load', fillFromStudio);
 })();
 </script>
 <script>

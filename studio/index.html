@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-VWWgGG08ggc8j/EMuWJcRTA/l2ZvZkgxWXdaMigHG3A='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-+HamORKqrNbZrxYNVxvfoxINp8WSxMEf8oIqc4Iq3OI='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.9.7 (Claude, Dec 14, 2026; Paul, 11:39 PM): right after signing, each work says what comes next at once (before, the old "sign" line stayed while the page reloaded); the waiting lines say the day comes once our launch date is final. 0.9.5 and 0.9.6 (Dec 14): site fonts; a personal email link signs in this tab only. Before that: 0.9.4 (Claude, Dec 14, 2026; fix list 10, 11 and 13 from Paul's Dec 13 test): the "Design Schedule" heading shows once (each table already names it); schedule rows line up at the top; the print file box takes a drag and drop and shows the file's name, pixel size and print quality before it sends. Before that: 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
+<!-- TT Studio page 0.9.8 (Claude, Dec 15, 2026; Paul, 1:36 AM): a "Send more work" button under Your works opens the submit page with the name, artist name and email filled in. They pass through this tab's own storage, never the address bar, and the submit page clears them as it reads them. 0.9.7 (Claude, Dec 14, 2026; Paul, 11:39 PM): right after signing, each work says what comes next at once (before, the old "sign" line stayed while the page reloaded); the waiting lines say the day comes once our launch date is final. 0.9.5 and 0.9.6 (Dec 14): site fonts; a personal email link signs in this tab only. Before that: 0.9.4 (Claude, Dec 14, 2026; fix list 10, 11 and 13 from Paul's Dec 13 test): the "Design Schedule" heading shows once (each table already names it); schedule rows line up at the top; the print file box takes a drag and drop and shows the file's name, pixel size and print quality before it sends. Before that: 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   /* 0.9.5 (Claude, Dec 14): the page loads the site's own two fonts (same files as the submit page); before, it fell back to Georgia and the system font. */
@@ -32,6 +32,7 @@
   .field { margin: 0 0 14px; } .count { font-size: 12px; color: var(--muted); text-align: right; margin-top: 4px; }
   .ok { color: var(--gold2); font-size: 14px; min-height: 1.2em; margin-top: 8px; }
   .ro p { white-space: pre-wrap; }
+  a.more { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; text-decoration: none; margin-top: 0; }   /* 0.9.8 */
   .gold:disabled { opacity: .5; cursor: default; }
   .link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0 2px; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; vertical-align: middle; cursor: pointer; }   /* 0.9.4 (Claude, Dec 14; Proving Ground): every text button is at least 44 px tall to tap (was 22 px) */
   .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
@@ -183,6 +184,7 @@
     </div>
     <h2>Your works</h2>
     <div class="panel" id="works"></div>
+    <p id="more-wrap"><a class="gold more" id="b-more" href="https://submit.temperedtees.com/">Send more work</a></p>
     <p><a id="visitor" href="#" hidden>View as visitor</a></p>
     <h2>Your page</h2>
     <form class="panel" id="f-prof" novalidate>
@@ -334,6 +336,7 @@
     pics(r.works);
     /* 0.9.0 (Paul, 10:30 PM): the signed agreement line lives at the foot of the page, out of the way */
     var ag = r.agreement; $('agr-foot').hidden = r.viewing || !ag; $('agr-line').textContent = ag ? 'Tempered Tees Artist Agreement' + (ag.version ? ', version ' + ag.version : '') + ', signed ' + ag.signed_at + '.' : '';
+    $('more-wrap').hidden = !!r.viewing;   // 0.9.8: not on an admin's view of an artist
     $('all-wrap').hidden = r.viewing || !r.works.length; $('b-all').hidden = !!r.all_requested; $('all-tag').hidden = !r.all_requested;
     $('visitor').hidden = !r.visitor_url || r.viewing; if (r.visitor_url) $('visitor').href = r.visitor_url;
     drawProfile(r);
@@ -528,6 +531,11 @@
     call('printUseSubmitted', { token: token, ref: ref }).then(function (r) { if (!r.ok) { u.disabled = false; if (r.code === 'SIGNED_OUT') { signOutHere(); return; } pfMsg(ref, r.error, true); return; } pfDone(r); }, function () { u.disabled = false; pfMsg(ref, 'That did not go through. Try again.', true); });
   });
   $('works').addEventListener('click', function (e) { var b = e.target.closest('[data-wd]'); if (b) ask({ scope: 'one', ref: b.dataset.wd }, 'Ask Tempered Tees to withdraw "' + b.dataset.t + '"?'); });
+  /* 0.9.8 (Paul, Dec 15, 1:37 AM): hand the known details to the submit page (same site, this tab only). It reads them once and removes them. */
+  $('b-more').addEventListener('click', function () {
+    var r = lastStudio; if (!r || r.viewing || !r.works.length) return;
+    try { sessionStorage.setItem('tt_more', JSON.stringify({ name: r.name || '', display: (r.name_shown && r.name_shown.on_file) || '', email: r.email || '', at: Date.now() })); } catch (e) {}
+  });
   $('b-all').addEventListener('click', function () { ask({ scope: 'all' }, 'Ask Tempered Tees to withdraw all your works?'); });
   function ask(p, text) { pend = p; $('d-text').textContent = text; $('d-ok').checked = false; $('d-go').disabled = true; $('d-err').textContent = ''; $('dlg').showModal(); $('d-ok').focus(); }
   $('d-ok').addEventListener('change', function () { $('d-go').disabled = !this.checked; });
