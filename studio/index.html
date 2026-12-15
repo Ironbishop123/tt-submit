@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-OfI5Dwtz+xvpQJTxbOrwqAuP/VVGN/qJLzdLKn80Ib4='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-R1+eSmDPIsTz9Y3XVgZ8h1jtshg325MPgEY6hy3RQak='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
@@ -563,7 +563,7 @@
     loading();
     call('linkIn', { k: LINK }).then(function (r) {
       if (!r.ok) { LINK = ''; store('tt_lk', null); show('v-in'); $('e-email').textContent = r.error; return; }
-      token = r.token; admin = !!r.admin; store('tt_st', token, true); openStudio();
+      token = r.token; admin = !!r.admin; store('tt_st', token, false);   /* 0.9.6 (Claude, Dec 14): this tab only, so a shared computer does not stay signed in; the email link opens the studio again */ openStudio();
     }, function () { show('v-in'); $('e-email').textContent = 'That did not go through. Reload the page to try again.'; });
     return;
   }
