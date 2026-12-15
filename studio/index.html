@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-+HamORKqrNbZrxYNVxvfoxINp8WSxMEf8oIqc4Iq3OI='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-MhTW2GXOrWwi5JSLW6cQXXzRBjWnJUazoy/oC0IfE60='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.9.8 (Claude, Dec 15, 2026; Paul, 1:36 AM): a "Send more work" button under Your works opens the submit page with the name, artist name and email filled in. They pass through this tab's own storage, never the address bar, and the submit page clears them as it reads them. 0.9.7 (Claude, Dec 14, 2026; Paul, 11:39 PM): right after signing, each work says what comes next at once (before, the old "sign" line stayed while the page reloaded); the waiting lines say the day comes once our launch date is final. 0.9.5 and 0.9.6 (Dec 14): site fonts; a personal email link signs in this tab only. Before that: 0.9.4 (Claude, Dec 14, 2026; fix list 10, 11 and 13 from Paul's Dec 13 test): the "Design Schedule" heading shows once (each table already names it); schedule rows line up at the top; the print file box takes a drag and drop and shows the file's name, pixel size and print quality before it sends. Before that: 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
+<!-- TT Studio page 0.10.0 (Claude, Dec 15, 2026; Paul, 11:33 AM): "Getting paid" shows after an artist signs: the next payment, what is still clearing, the PayPal address, the tax form line and the monthly statements. Every number comes from the server. Before that: 0.9.8 (Claude, Dec 15, 2026; Paul, 1:36 AM): a "Send more work" button under Your works opens the submit page with the name, artist name and email filled in. They pass through this tab's own storage, never the address bar, and the submit page clears them as it reads them. 0.9.7 (Claude, Dec 14, 2026; Paul, 11:39 PM): right after signing, each work says what comes next at once (before, the old "sign" line stayed while the page reloaded); the waiting lines say the day comes once our launch date is final. 0.9.5 and 0.9.6 (Dec 14): site fonts; a personal email link signs in this tab only. Before that: 0.9.4 (Claude, Dec 14, 2026; fix list 10, 11 and 13 from Paul's Dec 13 test): the "Design Schedule" heading shows once (each table already names it); schedule rows line up at the top; the print file box takes a drag and drop and shows the file's name, pixel size and print quality before it sends. Before that: 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
   /* 0.9.5 (Claude, Dec 14): the page loads the site's own two fonts (same files as the submit page); before, it fell back to Georgia and the system font. */
@@ -101,6 +101,12 @@
   /* 0.9.0 (Paul, 10:45 PM): the 18+ box and the year of birth are one item, on one line */
   .age { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; margin: 12px 0 8px; }
   .age .keep { margin: 0; } .age .by { margin: 0; font-size: 12px; } .age input[type=text] { width: 92px; padding: 8px 10px; font-size: 16px; }
+  /* 0.10.0: Getting paid */
+  #pay h3 { font-size: 16px; font-weight: 600; margin: 22px 0 6px; } #pay .panel h3:first-child { margin-top: 0; }
+  #pay .num b { font-variant-numeric: tabular-nums; } #f-pay .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
+  #pay .err:empty, #pay .ok:empty { display: none; }
+  .psl { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; } .psl span { grid-column: 1; color: var(--muted); font-size: 14px; } .psl i { font-style: normal; font-variant-numeric: tabular-nums; text-align: right; } .psl.tot { font-weight: 600; border-top-color: var(--gold); }
+  #pay details.plus { padding: 0 16px; } #pay details.plus > summary { min-height: 44px; text-transform: none; letter-spacing: 0; font-size: 16px; color: var(--text); } #pay details.plus > summary .have { margin-left: auto; font-size: 15px; color: var(--gold2); font-variant-numeric: tabular-nums; } #pay details.plus .in { padding-bottom: 12px; }
   #agr-foot { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 14px; }
 </style>
 </head>
@@ -186,6 +192,26 @@
     <div class="panel" id="works"></div>
     <p id="more-wrap"><a class="gold more" id="b-more" href="https://submit.temperedtees.com/">Send more work</a></p>
     <p><a id="visitor" href="#" hidden>View as visitor</a></p>
+    <section id="pay" hidden aria-labelledby="pay-h">
+      <h2 id="pay-h">Getting paid</h2>
+      <div class="nums" aria-label="Your pay">
+        <div class="num"><b id="pn-due">$0.00</b><span id="pn-due-l">Next payment</span></div>
+        <div class="num"><b id="pn-wait">$0.00</b><span id="pn-wait-l">Still clearing</span></div>
+        <div class="num"><b id="pn-year">$0.00</b><span id="pn-year-l">Paid this year</span></div>
+      </div>
+      <div class="panel">
+        <h3>How it works</h3>
+        <p>A shirt clears 30 days after its order, if it isn't refunded. We pay by PayPal, by the 15th of each month, for shirts that cleared the month before. If you're owed less than $10, it waits for the next month.</p>
+        <h3 id="pay-to-h">Where we send your money</h3>
+        <p id="pay-to-line"></p>
+        <p id="pay-chg-w"><button class="link" id="pay-chg" type="button">Change it</button></p>
+        <form id="f-pay" novalidate><div class="two"><div class="field"><label for="pay-a">Your PayPal email</label><input type="email" id="pay-a" autocomplete="email" maxlength="254"></div><div class="field"><label for="pay-b">Type it again</label><input type="email" id="pay-b" autocomplete="off" maxlength="254"></div></div><button class="gold" id="b-pay" type="submit">Save</button></form>
+        <p class="err" id="e-pay" role="alert"></p><p class="ok" id="ok-pay" role="status"></p>
+        <h3>Tax form</h3>
+        <p id="pay-w9"></p>
+      </div>
+      <div id="pay-months"></div>
+    </section>
     <h2>Your page</h2>
     <form class="panel" id="f-prof" novalidate>
       <p class="muted">Your statement and links for your artist page. Tempered Tees checks changes before they show on your page.</p>
@@ -340,6 +366,7 @@
     $('all-wrap').hidden = r.viewing || !r.works.length; $('b-all').hidden = !!r.all_requested; $('all-tag').hidden = !r.all_requested;
     $('visitor').hidden = !r.visitor_url || r.viewing; if (r.visitor_url) $('visitor').href = r.visitor_url;
     drawProfile(r);
+    if (r.viewing || !r.agreement) $('pay').hidden = true; else loadPay();   // 0.10.0: only for the artist, only after signing
     if (r.viewing) $('sign').hidden = true; else if (!noSign) loadSign();
   }
   /* 0.6.0 (L-155): signing. The server decides everything (what to sign, the text, the works); the page only shows it.
@@ -418,6 +445,37 @@
       $('sg-done').textContent = 'Signed. Thank you.' + (r.dateMailOn ? ' Your date will come by email from artists@temperedtees.com.' : '');
       $('sg-done').focus(); openStudio();
     }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; sgReady(); });
+  });
+  /* ---------- 0.10.0: Getting paid ---------- The server sends whole numbers of cents; the page only shows them. */
+  function usd(c) { var n = Math.abs(c); return (c < 0 ? '\u2212' : '') + '$' + String(Math.floor(n / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + ('0' + n % 100).slice(-2); }
+  function many(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
+  function monthName(m) { return ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'][+m.slice(5) - 1] + ' ' + m.slice(0, 4); }
+  function loadPay() { call('payInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) drawPay(r); else $('pay').hidden = true; }, function () { $('pay').hidden = true; }); }
+  function drawPay(r) {
+    var v = r.view, open = !r.pay_to && !r.sent; $('pay').hidden = false;
+    $('pn-due').textContent = usd(v ? (v.paid ? v.paid.cents : v.due || v.carry) : 0); $('pn-due-l').textContent = !v ? 'Next payment' : v.paid ? 'Paid ' + longDay(v.paid.day) : v.due ? 'Next payment, by ' + longDay(v.pay_by) : v.carry < 0 ? 'A refund. It comes out of your next payment' : v.carry ? 'Under $10. It waits for the next month' : 'Next payment';
+    $('pn-wait').textContent = usd(v ? v.clearing.cents : 0); $('pn-wait-l').textContent = 'Still clearing' + (v && v.clearing.shirts ? ', ' + many(v.clearing.shirts, 'shirt') : ''); $('pn-year').textContent = usd(v ? v.year_paid : 0); $('pn-year-l').textContent = v ? 'Paid in ' + v.year : 'Paid this year';
+    $('pay-to-line').innerHTML = r.sent ? 'You sent us <b>' + esc(r.sent.pay_to) + '</b>. We check it before your next payment.' + (r.pay_to ? ' Until then we have ' + esc(r.pay_to) + '.' : '') : r.pay_to ? 'We pay you at <b>' + esc(r.pay_to) + '</b>.' : 'Add the email address of your PayPal account.';
+    $('f-pay').hidden = !open; $('pay-chg-w').hidden = open; $('pay-w9').textContent = r.w9 ? 'We have your W-9.' : "We need a W-9 before your first payment. We'll send you a private link for it. Never send a W-9 or your Social Security number by email.";
+    var ms = v ? v.months.filter(function (m) { return m.works.length || m.total || m.paid; }) : [];
+    $('pay-months').innerHTML = ms.length ? '<h3>Your statements</h3>' + ms.map(payMonth).join('') : '';
+  }
+  function payMonth(m) {
+    var ln = function (t, s, c, k) { return '<div class="psl' + (k ? ' tot' : '') + '"><b style="font-weight:inherit">' + t + '</b><i>' + usd(c) + '</i>' + (s ? '<span>' + s + '</span>' : '') + '</div>'; };
+    var h = m.works.map(function (w) { var a = [w.sold + ' sold', w.cleared + ' cleared', w.clearing + ' still clearing']; if (w.refunds) a.push(many(w.refunds, 'refund')); var rt = w.rates.map(function (x) { return many(x.n, 'shirt') + ' at ' + usd(x.base) + ', ' + x.bp / 100 + '%'; }).join('<br>'); if (rt && w.share < 10000) rt += '<br>Your share of this work: ' + w.share / 100 + '%'; return ln(esc(w.title), a.join(', ') + (rt ? '<br>' + rt : ''), w.cents); }).join('');
+    if (m.before) h += ln('Carried in from before', '', m.before); if (m.back) h += ln('Refunds of cleared shirts', '', m.back); if (m.fixes) h += ln('Corrections', '', m.fixes);
+    h += ln('Total', m.paid ? 'Paid ' + esc(longDay(m.paid.day)) + (m.paid.txn ? ', PayPal transaction ' + esc(m.paid.txn) : '') : m.total >= 1000 ? 'To be paid by ' + esc(longDay(m.pay_by)) : 'Waits for the next month', m.total, 1);
+    return '<details class="plus"><summary>' + esc(monthName(m.month)) + '<span class="have">' + usd(m.total) + '</span></summary><div class="in">' + h + (m.held ? '<p class="muted">On hold while a claim is open: ' + usd(m.held) + '.</p>' : '') + '<p class="muted">' + many(m.life, 'shirt') + ' cleared so far, all works.</p></div></details>';
+  }
+  $('pay-chg').addEventListener('click', function () { $('f-pay').hidden = false; $('pay-chg-w').hidden = true; $('ok-pay').textContent = ''; $('pay-a').focus(); });
+  $('f-pay').addEventListener('submit', function (e) {
+    e.preventDefault(); var b = $('b-pay'), a = $('pay-a').value.trim(), z = $('pay-b').value.trim(); $('e-pay').textContent = ''; $('ok-pay').textContent = '';
+    if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/i.test(a)) { $('e-pay').textContent = 'Enter the email address of your PayPal account.'; $('pay-a').focus(); return; }
+    if (a.toLowerCase() !== z.toLowerCase()) { $('e-pay').textContent = 'The two addresses are not the same.'; $('pay-b').focus(); return; }
+    busy(b, true); call('savePay', { token: token, pay_to: a, again: z }).then(function (r) {
+      busy(b, false); if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } $('e-pay').textContent = r.error; return; }
+      $('pay-a').value = ''; $('pay-b').value = ''; drawPay(r); $('ok-pay').textContent = r.unchanged ? 'We already have that address.' : 'Saved. Thank you.';
+    }, function () { busy(b, false); $('e-pay').textContent = 'That did not go through. Try again.'; });
   });
   function drawProfile(r) {
     var pr = r.profile || {};
