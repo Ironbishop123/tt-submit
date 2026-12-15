@@ -106,7 +106,9 @@ function copyRef(ref) {
     pick();
   };
 }
-function show(id) { ['sub', 'ok', 'fail', 'testmode'].forEach(function (x) { $(x).hidden = x !== id; }); var h = $(id + '-h'); if (h) h.focus(); }
+function show(id) { ['sub', 'ok', 'fail', 'testmode'].forEach(function (x) { $(x).hidden = x !== id; }); var h = $(id + '-h'), c = $(id);
+  if (h) h.focus({ preventScroll: true });   // Dec 14 (Claude; Paul's test, 11:53 PM): show the whole card, not only its heading
+  if (id !== 'sub' && c && c.scrollIntoView) c.scrollIntoView({ block: c.offsetHeight + 120 < window.innerHeight ? 'center' : 'start' }); }
   $('sub').addEventListener('submit', function (e) {
     e.preventDefault(); if (busy) return; err('f-form-err', '');
     if (!validate()) { var first = document.querySelector('.sub-err:not(:empty)'); if (first) { var i = first.parentNode.querySelector('input'); if (i) i.focus(); } return; }
