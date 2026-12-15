@@ -56,7 +56,7 @@ html { scroll-padding-top: calc(var(--head-h) + 16px); } /* the fixed header nev
 .sub-hero h1 { margin: 6px 0 16px; font-family: var(--serif); font-weight: 500; font-size: clamp(38px, 9vw, 60px); line-height: 1.06; letter-spacing: 0; color: var(--ink); }
 .sub-hero p { max-width: 34em; margin-left: auto; margin-right: auto; font-size: 16px; line-height: 1.7; color: var(--soft); }
 .sub-cta { flex-direction: column; justify-content: center; gap: 12px; margin-top: 24px; }
-.sub-cta span { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+.sub-cta span { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
 .sub-main .tt-h2 { font-family: var(--serif); font-weight: 500; font-size: 30px; line-height: 1.15; color: var(--ink); }
 .sub-main section[aria-labelledby="h-need"] { text-align: center; }
 .sub-main section[aria-labelledby="h-need"] p { max-width: 34em; margin: 10px auto 0; color: var(--soft); }
@@ -86,7 +86,7 @@ html { scroll-padding-top: calc(var(--head-h) + 16px); } /* the fixed header nev
 .tt-body .tt-card { background: var(--panel); border: 1px solid var(--line); border-radius: 2px; overflow: visible; }
 .tt-body .tt-card--pad { padding: 24px 20px; }
 .sub-form { gap: 22px; }
-.tt-body .tt-label { margin-bottom: 6px; font: 600 11px/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
+.tt-body .tt-label { margin-bottom: 6px; font: 600 12px/1.4 var(--sans); letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold); }
 .tt-body .tt-input { min-height: 48px; padding: 12px 14px; border: 1px solid var(--field); border-radius: 2px; background: var(--bg); color: var(--ink); font: 400 16px/1.4 var(--sans); }
 .tt-body .tt-input::placeholder { color: var(--muted); opacity: 1; }
 .tt-body .tt-input:focus-visible { border-color: var(--gold2); outline: 2px solid var(--gold2); outline-offset: 2px; box-shadow: none; }

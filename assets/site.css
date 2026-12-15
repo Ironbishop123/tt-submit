@@ -50,7 +50,7 @@ a{color:var(--tt-link)}
 .pt-steps svg{width:32px;height:32px;stroke:var(--tt-straw);fill:none;stroke-width:2}
 .pt-form{display:grid;gap:var(--tt-s-4)}
 @media(min-width:768px){.pt-form .pt-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--tt-s-4)}}
-.pt-check{display:flex;gap:10px;align-items:flex-start;font-size:15px}.pt-check input{width:22px;height:22px;margin-top:2px;flex:none;accent-color:var(--tt-straw)}
+.pt-check{display:flex;gap:10px;align-items:flex-start;font-size:15px}.pt-check input{width:24px;height:24px;margin-top:1px;flex:none;accent-color:var(--tt-straw)}
 .pt-drop{border:2px dashed var(--tt-straw);border-radius:var(--tt-r-lg);padding:var(--tt-s-6);text-align:center;background:#D9B45A0d}
 .pt-err{background:var(--tt-crust);border:1px solid #7a2e12;border-radius:var(--tt-r-md);padding:12px 14px;color:var(--tt-err)}
 .pt-ok{border:1px solid #2f5a39;border-radius:var(--tt-r-md);padding:12px 14px;color:var(--tt-ok);background:#11201a}
