@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-yIaniQNb7tHgnwP5yN0vu61rDCM9wXuK52R59vR/oXE='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-yM1/7oEL2A3R0B/Lr/6q86PfLeJjJQxMfrJTTAhEc1w='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
+<!-- TT Studio page 0.10.5 (Claude, Dec 16, 2026; Paul, 3:05 PM): the signing box is a bar that opens. For a Design Schedule it starts closed, says "Action needed" and names the works, so the artist's works are in view at once. A first agreement still starts open. Each work that waits for a signature has a button that opens the bar. On a phone or tablet the print file box also has a "Take a photo" button. No agreement words and no server calls changed. -->
 <!-- TT Studio page 0.10.4 (Claude, Dec 16, 2026): the print file box takes a JPG as well as a PNG. A JPG is turned into a PNG in the browser, at 300 DPI at most, so the server still gets a PNG. -->
 <!-- TT Studio page 0.10.3 (Claude, Dec 15, 2026; Paul, 11:33 AM): "Getting paid" shows after an artist signs: the next payment, what is still clearing, the PayPal address, the tax form line and the monthly statements. Every number comes from the server. Pay and signing try a second time when the first call fails. After signing, the page goes to the works, where the next step is. Before that: 0.9.8 (Claude, Dec 15, 2026; Paul, 1:36 AM): a "Send more work" button under Your works opens the submit page with the name, artist name and email filled in. They pass through this tab's own storage, never the address bar, and the submit page clears them as it reads them. 0.9.7 (Claude, Dec 14, 2026; Paul, 11:39 PM): right after signing, each work says what comes next at once (before, the old "sign" line stayed while the page reloaded); the waiting lines say the day comes once our launch date is final. 0.9.5 and 0.9.6 (Dec 14): site fonts; a personal email link signs in this tab only. Before that: 0.9.4 (Claude, Dec 14, 2026; fix list 10, 11 and 13 from Paul's Dec 13 test): the "Design Schedule" heading shows once (each table already names it); schedule rows line up at the top; the print file box takes a drag and drop and shows the file's name, pixel size and print quality before it sends. Before that: 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
@@ -86,6 +87,9 @@
   .pf-pick .name { margin: 0 0 4px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
   .pf-pick .facts { margin: 0; font-size: 14px; color: var(--muted); }
   .pf-pick .row { margin-top: 10px; }
+  .drop label.cam, .cam-tip { display: none; } .drop label.cam { margin: 0; cursor: pointer; color: #1a1408; letter-spacing: .08em; } .cam-tip { margin: 0; font-size: 14px; color: var(--muted); }   /* 0.10.5 (Paul, Dec 16, 3:07 PM): the camera, on phones and tablets */
+  @media (hover: none), (pointer: coarse) { .drop .row label.gold { display: inline-flex; align-items: center; min-height: 44px; } .cam-tip { display: block; } .drop .row { gap: 10px 12px; } }
+  .drop label:has(+ input:focus-visible) { outline: 2px solid var(--gold2); outline-offset: 2px; }
   @media (hover: none) { .drop .big, .drop .or { display: none; } .drop { border-style: solid; padding: 12px; } }
   @media (prefers-reduced-motion: reduce) { .drop { transition: none; } }
   .bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 6px; max-width: 280px; } .bar i { display: block; height: 100%; width: 0; background: var(--gold); }
@@ -98,6 +102,15 @@
   details.plus > .field { padding-bottom: 4px; } details.plus label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
   .sign table.sched { margin: 0 0 14px; } .sign table.sched th { width: 38%; vertical-align: top; } .sign table.sched td { vertical-align: top; } .sign table.sched td { white-space: pre-wrap; overflow-wrap: anywhere; }
   .sign table.sched caption { text-align: left; font-family: "Cormorant Garamond", Georgia, serif; font-size: 17px; padding: 6px 0; }
+  /* 0.10.5 (Paul, Dec 16, 3:05 PM): the signing box is a bar that opens */
+  .panel.sign { padding: 0; border-color: var(--gold); border-left-width: 4px; overflow: hidden; }
+  #sg-bar { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; min-height: 64px; }
+  #sg-bar::-webkit-details-marker { display: none; } #sg-bar:hover { background: rgba(217,180,90,.07); } #sg-bar:focus-visible { outline: 2px solid var(--gold2); outline-offset: -3px; }
+  .sg-t { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; min-width: 0; }
+  .sg-need { font-size: 13px; font-weight: 600; background: var(--gold2); color: #1a1408; border-radius: 99px; padding: 2px 10px; }
+  .sg-h { font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; line-height: 1.25; } .sg-sub2 { font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
+  .sg-x { flex: none; display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--gold); border-radius: 8px; padding: 0 14px; color: var(--gold2); font-size: 15px; font-weight: 600; } .sg-x::before { content: "Open"; } #sg-box[open] .sg-x::before { content: "Close"; }
+  #sg-body { padding: 16px 20px 20px; border-top: 1px solid var(--line); }
   #sg-privacy a, #agr-foot a { color: var(--gold2); }
   /* 0.9.0 (Paul, 10:45 PM): the 18+ box and the year of birth are one item, on one line */
   .age { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; margin: 12px 0 8px; }
@@ -161,7 +174,7 @@
     <p id="who"></p>
     <!-- 0.6.0 (L-155): the agreement panel. Hidden unless the server says there is something to sign. -->
     <section class="panel sign" id="sign" hidden aria-labelledby="sg-h">
-      <h2 id="sg-h">Your agreement</h2>
+      <details id="sg-box"><summary id="sg-bar"><span class="sg-t"><span class="sg-need">Action needed</span><span class="sg-h" id="sg-h" role="heading" aria-level="2">Your agreement</span><span class="sg-sub2" id="sg-sub2"></span></span><span class="sg-x" aria-hidden="true"></span></summary>
       <div id="sg-body">
         <p id="sg-intro"></p>
         <ul id="sg-works"></ul>
@@ -185,7 +198,7 @@
         <p class="muted" id="sg-privacy">How we handle your personal data: <a href="https://submit.temperedtees.com/privacy-artists/" target="_blank" rel="noopener">Tempered Tees Onboarding Privacy Notice, v1.0</a> (Section 10.3).</p>
         <button class="gold" id="sg-go" type="button" disabled>Sign agreement</button>
         <p class="err" id="sg-err" role="alert"></p>
-      </div>
+      </div></details>
     </section>
     <div class="nums" aria-label="Your numbers">
       <div class="num"><b id="n-shown">0</b><span>Works shown</span></div>
@@ -415,10 +428,13 @@
       return '<table class="sched"><caption>' + cap + '</caption>' + rows.map(function (r) { return r[0] ? '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>' : '<tr><td colspan="2">' + r[1] + '</td></tr>'; }).join('') + '</table>';
     }).join('');
   }
+  var sgKeep = false;   // 0.10.5: the schedule changed while the artist was signing, so the bar stays open
+  function sgOpen() { var b = $('sign').hidden ? null : $('sg-box'); if (b) b.open = true; (b ? $('sign') : $('h-studio')).scrollIntoView({ block: 'start' }); if (b) $('sg-bar').focus({ preventScroll: true }); }
   function drawSign(r) {
-    sg = r; $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = '';
+    sg = r; $('sg-box').open = r.kind === 'master' || sgKeep; sgKeep = false; $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = '';
     var master = r.kind === 'master';
     $('sg-h').textContent = master ? 'Your agreement, version ' + (r.version || '') : 'Your Design Schedule';
+    $('sg-sub2').textContent = (master ? 'Read and sign to show ' : r.works.length === 1 ? 'Read and confirm this work: ' : 'Read and confirm ' + r.works.length + ' works: ') + r.works.map(function (w) { return w.title; }).join(', ');   // 0.10.5
     $('sg-intro').textContent = master ? 'Please read the Tempered Tees Artist Agreement, version ' + (r.version || '') + '. It covers these works:' : 'Confirm the Design Schedule for this work. It adds the work to the agreement you signed:';
     $('sg-master-only').hidden = !master; ['sg-adult', 'sg-econsent', 'sg-solo'].forEach(function (id) { $(id).checked = false; }); $('sg-by').value = ''; $('sg-listings').value = 'None'; $('sg-promos').value = 'None'; $('sg-l-box').open = false; $('sg-p-box').open = false;   /* 0.8.0: most artists have none, so the boxes start with None. 0.9.0: closed, with a plus to open */
     $('sg-agree-l').textContent = master ? 'I agree to the Tempered Tees Artist Agreement, version ' + (r.version || '') + ', and to the Design Schedules above.' : 'I confirm the Design Schedule above under the agreement I signed.';
@@ -447,7 +463,7 @@
       solo: $('sg-solo').checked, adult: sg.needsName ? $('sg-adult').checked : false, econsent: sg.needsName ? $('sg-econsent').checked : false, birthYear: sg.needsName ? $('sg-by').value.trim() : '',
       listings: $('sg-listings').value, promos: $('sg-promos').value, browser: String(navigator.userAgent || '').slice(0, 300) }).then(function (r) {
       busy(b, false);
-      if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } if (r.code === 'CHANGED') { $('sg-err').textContent = r.error; loadSign(); return; } $('sg-err').textContent = r.error; sgReady(); return; }
+      if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } if (r.code === 'CHANGED') { $('sg-err').textContent = r.error; sgKeep = true; loadSign(); return; } $('sg-err').textContent = r.error; sgReady(); return; }
       if (sg) sg.works.forEach(function (w) { justSigned[String(w.id).toUpperCase()] = true; });
       if (lastStudio) drawStudio(lastStudio, true);
       $('sign').hidden = true; $('agr-foot').hidden = false; $('sg-done').hidden = false;   // 0.10.2: the thank-you stands above the works, where the next step is; the page then reloads the works
@@ -532,13 +548,15 @@
     if (!s.signed && justSigned[String(w.ref).toUpperCase()]) { s = Object.assign({}, s); s.signed = true; }
     if (s.date) return '<div class="step">Day on show: ' + esc(longDay(s.date)) + ', 12:00 AM to 11:59 PM Central Time.</div>';
     var p = s.print, h = '', ref = esc(w.ref);
+    var sgB = !s.signed && $('viewing').hidden ? '<button class="gold" type="button" data-sgopen style="margin:0 0 14px">Read and sign</button>' : '';   // 0.10.5
     if (p && p.state === 'pass') h += '<p class="ok">Print file: ' + esc(p.note) + '</p>';
-    if (p && p.state === 'pass') h += '<p>' + (s.signed ? 'Next: your day comes once our launch date is final. We\'ll email it to you.' : 'Next: sign the Design Schedule for this work at the top of this page. Your day comes once our launch date is final.') + '</p>';
+    if (p && p.state === 'pass') h += '<p>' + (s.signed ? 'Next: your day comes once our launch date is final. We\'ll email it to you.' : 'Next: sign the Design Schedule for this work at the top of this page. Your day comes once our launch date is final.') + '</p>' + sgB;
     else {
       h += '<p>' + (s.signed ? 'Next: send your print file. Your day comes once our launch date is final.' : 'Next: sign the Design Schedule for this work at the top of this page, and send your print file. Your day comes once our launch date is final.') + '</p>';
+      h += sgB;
       if (p && p.state === 'fail') h += '<p class="err">Your last file did not pass: ' + esc(p.note) + '</p>';
-      if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="drop" data-drop="' + ref + '"><p class="big">Drop your file here</p><p class="or">or</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose file</label><input type="file" id="pf-' + ref + '" accept="image/png,image/jpeg,.png,.jpg,.jpeg" data-pf="' + ref + '">' +
-        (s.can_use_submitted ? '<button class="link" type="button" data-use="' + ref + '">Use the image I already sent (' + s.submitted_dpi + ' DPI)</button>' : '') + '</div></div><div class="pf-pick" id="pk-' + ref + '" hidden></div><div class="bar" id="pb-' + ref + '" hidden><i></i></div><p class="muted" id="pm-' + ref + '" role="status"></p><p class="err" id="pe-' + ref + '" role="alert"></p>';
+      if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="drop" data-drop="' + ref + '"><p class="big">Drop your file here</p><p class="or">or</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose file</label><input type="file" id="pf-' + ref + '" accept="image/png,image/jpeg,.png,.jpg,.jpeg" data-pf="' + ref + '"><label class="gold cam" for="cam-' + ref + '">Take a photo</label><input type="file" id="cam-' + ref + '" accept="image/*" capture="environment" data-pf="' + ref + '">' +
+        (s.can_use_submitted ? '<button class="link" type="button" data-use="' + ref + '">Use the image I already sent (' + s.submitted_dpi + ' DPI)</button>' : '') + '</div><p class="cam-tip">For a photo: lay your art flat in even light, and fill the frame.</p></div><div class="pf-pick" id="pk-' + ref + '" hidden></div><div class="bar" id="pb-' + ref + '" hidden><i></i></div><p class="muted" id="pm-' + ref + '" role="status"></p><p class="err" id="pe-' + ref + '" role="alert"></p>';
     }
     return '<div class="step">' + h + '</div>';
   }
@@ -623,6 +641,7 @@
   /* A file dropped outside a box does not open in the tab (which would leave the Studio). */
   ['dragover', 'drop'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0 && !(e.target.closest && e.target.closest('[data-drop]'))) e.preventDefault(); }); });
   $('works').addEventListener('click', function (e) {
+    if (e.target.closest('[data-sgopen]')) { sgOpen(); return; }
     var u = e.target.closest('[data-use]'); if (!u) return; var ref = u.dataset.use; u.disabled = true; pfMsg(ref, 'Checking…');
     call('printUseSubmitted', { token: token, ref: ref }).then(function (r) { if (!r.ok) { u.disabled = false; if (r.code === 'SIGNED_OUT') { signOutHere(); return; } pfMsg(ref, r.error, true); return; } pfDone(r); }, function () { u.disabled = false; pfMsg(ref, 'That did not go through. Try again.', true); });
   });
