@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-Dtnqzl/RM7FeCK5ier3kingsiBpAijhWB164gGzum00='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-cFA7EwoxGX1SadeP2meRrHNvVl9+VP+Rw2Pwk6lSlLo='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
+<!-- TT Studio page 0.10.10 (Claude, Dec 16, 2026; Paul, 4:32 PM): the server forgets an opened agreement after 30 minutes. An artist who read longer and then signed saw the page reset with no reason, and nothing was signed. Now the page asks the server again by itself. If every word is the same, it signs with the same code and the same ticks. If something really changed, it shows the new text and says why. The signed text did not change. -->
 <!-- TT Studio page 0.10.9 (Claude, Dec 16, 2026): the review points of Forge and Gatekeeper on 0.10.4 to 0.10.8, and Paul, 3:40 PM: a work whose print file passed says plainly that one step is left. The boxes-first order now compares the whole standard text of the schedule, not only its labels. An upload no longer clears a half-filled signing box. The signed text did not change. -->
 <!-- TT Studio page 0.10.8 (Claude, Dec 16, 2026; Paul, 3:20 PM): for an artist who already signed, the boxes and buttons come first and the full Design Schedule stands below them. After one work is confirmed, the next one opens by itself and the bar says so. The first agreement keeps its order. The signed text did not change. -->
 <!-- TT Studio page 0.10.7 (Claude, Dec 16, 2026; Paul, 3:19 PM): the closed signing bar is a solid ember orange, used nowhere else but for "Read and sign", so it can't be missed. "Action needed" is large, with a mark. Open, the bar turns dark again. -->
@@ -408,10 +409,11 @@
   /* 0.6.0 (L-155): signing. The server decides everything (what to sign, the text, the works); the page only shows it.
      After Sign the page says "Signed. Thank you." The date comes later, by email, from the console (never from this page). */
   var sg = null, sgWait = 0;
-  function loadSign() {
+  function loadSign(why) {
     $('sign').hidden = true; sgMarks();
-    twice('signInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) drawSign(r); }, function () {});
+    twice('signInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) { drawSign(r); if (why) { sgOpen(); $('sg-err').textContent = why; $('sr-status').textContent = why; } } }, function () {});
   }
+  function sgWhole(r) { return JSON.stringify([r.kind, r.works, r.text, r.email, r.doc, r.needsName, r.version, r.master, r.schedules]); }   // 0.10.10: everything the artist was shown
   /* 0.8.0 (Paul, Dec 10): the agreement reads as formatted text. Display only: the stored text and every hash are unchanged. */
   function sgFmt(h) {
     return h.split('\n').map(function (l) {
@@ -498,20 +500,23 @@
       b.textContent = 'Resend code'; b.disabled = true; clearTimeout(sgWait); sgWait = setTimeout(function () { b.disabled = false; if ($('sg-code-wrap').hidden) $('sg-sent').hidden = true; }, (r.resendAfter || 60) * 1000);
     }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; });
   });
-  $('sg-go').addEventListener('click', function () {
-    var b = $('sg-go'); $('sg-err').textContent = ''; busy(b, true, 'Signing…');
+  $('sg-go').addEventListener('click', function () { sgSend(false); });
+  function sgSend(again) {   // again: the second try, after the server forgot what it had shown (30 minutes)
+    var b = $('sg-go'), whole = sgWhole(sg); $('sg-err').textContent = ''; if (!again) busy(b, true, 'Signing…');
     call('sign', { token: token, k: LINK, code: $('sg-code').value.replace(/\D/g, ''), legalName: sg.needsName ? $('sg-name').value : '', agree: $('sg-agree').checked, doc: sg.doc,
       solo: $('sg-solo').checked, adult: sg.needsName ? $('sg-adult').checked : false, econsent: sg.needsName ? $('sg-econsent').checked : false, birthYear: sg.needsName ? $('sg-by').value.trim() : '',
       listings: $('sg-listings').value, promos: $('sg-promos').value, browser: String(navigator.userAgent || '').slice(0, 300) }).then(function (r) {
+      var moved = function () { busy(b, false); sgKeep = true; loadSign('Something on this page changed, so nothing was signed. Please read it again, then sign.'); };
+      if (!r.ok && r.code === 'CHANGED' && !again) { twice('signInfo', { token: token }).then(function (n) { if (n && n.ok && n.available && sgWhole(n) === whole) sgSend(true); else if (n && n.ok && !n.available) { busy(b, false); openStudio(); } else moved(); }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; sgReady(); }); return; }
       busy(b, false);
-      if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } if (r.code === 'CHANGED') { $('sg-err').textContent = r.error; sgKeep = true; loadSign(); return; } $('sg-err').textContent = r.error; sgReady(); return; }
+      if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } if (r.code === 'CHANGED') { moved(); return; } $('sg-err').textContent = r.error; sgReady(); return; }
       if (sg) sg.works.forEach(function (w) { justSigned[String(w.id).toUpperCase()] = true; }); sgPrev = sg && sg.kind !== 'master' && sgWaiting() ? sg.works.map(function (w) { return w.title; }).join(', ') + (sg.works.length > 1 ? ' are' : ' is') : '';
       if (lastStudio) drawStudio(lastStudio, true);
       $('sign').hidden = true; $('agr-foot').hidden = false; $('sg-done').hidden = false;   // 0.10.2: the thank-you stands above the works, where the next step is; the page then reloads the works
       $('sg-done').textContent = 'Signed. Thank you. Your next step is in the work below.' + (r.dateMailOn ? ' Your date will come by email from artists@temperedtees.com.' : '');
       $('sg-done').focus({ preventScroll: true }); $('works-h').scrollIntoView({ block: 'start' }); openStudio();
     }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; sgReady(); });
-  });
+  }
   /* ---------- 0.10.0: Getting paid ---------- The server sends whole numbers of cents; the page only shows them. */
   function usd(c) { var n = Math.abs(c); return (c < 0 ? '\u2212' : '') + '$' + String(Math.floor(n / 100)).replace(/\B(?=(\d{3})+(?!\d))/g, ',') + '.' + ('0' + n % 100).slice(-2); }
   function many(n, w) { return n + ' ' + w + (n === 1 ? '' : 's'); }
