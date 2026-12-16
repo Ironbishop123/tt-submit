@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-dTVWyGCQRUiK7cYBnPdjF/j1l80CjPpGN3Bg92tb3l0='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-Dtnqzl/RM7FeCK5ier3kingsiBpAijhWB164gGzum00='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
+<!-- TT Studio page 0.10.9 (Claude, Dec 16, 2026): the review points of Forge and Gatekeeper on 0.10.4 to 0.10.8, and Paul, 3:40 PM: a work whose print file passed says plainly that one step is left. The boxes-first order now compares the whole standard text of the schedule, not only its labels. An upload no longer clears a half-filled signing box. The signed text did not change. -->
 <!-- TT Studio page 0.10.8 (Claude, Dec 16, 2026; Paul, 3:20 PM): for an artist who already signed, the boxes and buttons come first and the full Design Schedule stands below them. After one work is confirmed, the next one opens by itself and the bar says so. The first agreement keeps its order. The signed text did not change. -->
 <!-- TT Studio page 0.10.7 (Claude, Dec 16, 2026; Paul, 3:19 PM): the closed signing bar is a solid ember orange, used nowhere else but for "Read and sign", so it can't be missed. "Action needed" is large, with a mark. Open, the bar turns dark again. -->
 <!-- TT Studio page 0.10.6 (Claude, Dec 16, 2026; Paul, 3:10 PM): the sending line is as wide as the print file box, it moves while a part is on its way, and it says which part is going and about how long is left. -->
@@ -90,8 +91,8 @@
   .pf-pick .name { margin: 0 0 4px; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
   .pf-pick .facts { margin: 0; font-size: 14px; color: var(--muted); }
   .pf-pick .row { margin-top: 10px; }
-  .drop label.cam, .cam-tip { display: none; } .drop label.cam { margin: 0; cursor: pointer; color: #1a1408; letter-spacing: .08em; } .cam-tip { margin: 0; font-size: 14px; color: var(--muted); }   /* 0.10.5 (Paul, Dec 16, 3:07 PM): the camera, on phones and tablets */
-  @media (hover: none), (pointer: coarse) { .drop .row label.gold { display: inline-flex; align-items: center; min-height: 44px; } .cam-tip { display: block; } .drop .row { gap: 10px 12px; } }
+  .step input[type=file][capture] { display: none; } .drop label.cam, .cam-tip { display: none; } .drop label.cam { margin: 0; cursor: pointer; color: #1a1408; letter-spacing: .08em; } .cam-tip { margin: 0; font-size: 14px; color: var(--muted); }   /* 0.10.5 (Paul, Dec 16, 3:07 PM): the camera, on phones and tablets */
+  @media (hover: none), (pointer: coarse) { .drop .row label.gold { display: inline-flex; align-items: center; min-height: 44px; } .cam-tip { display: block; } .step input[type=file][capture] { display: block; } .drop .row { gap: 10px 12px; } }
   .drop label:has(+ input:focus-visible) { outline: 2px solid var(--gold2); outline-offset: 2px; }
   @media (hover: none) { .drop .big, .drop .or { display: none; } .drop { border-style: solid; padding: 12px; } }
   @media (prefers-reduced-motion: reduce) { .drop { transition: none; } }
@@ -119,7 +120,7 @@
   .panel.sign { border: 2px solid #f0864a; margin: 18px 0 22px; } .panel.sign.sign #sg-box:not([open]) > #sg-bar { background: #f0864a; color: #1a0f06; padding: 18px 20px; } #sg-box:not([open]) > #sg-bar:hover { background: #f59a64; }
   .sg-need { display: flex; align-items: center; gap: 10px; font-size: 21px; line-height: 1.25; background: none; color: #f0864a; padding: 0; border-radius: 0; } .sg-need::before { content: "!"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #f0864a; color: #1a0f06; display: inline-flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 600; }
   #sg-box:not([open]) .sg-need { color: #1a0f06; } #sg-box:not([open]) .sg-need::before { background: #1a0f06; color: #f59a64; } #sg-box:not([open]) .sg-sub2 { color: #1a0f06; }
-  #sg-box:not([open]) .sg-x { background: #1a0f06; color: #fff3e8; border-color: #1a0f06; } #sg-bar:focus-visible { outline-color: #fff3e8; }
+  #sg-box:not([open]) .sg-x { background: #1a0f06; color: #fff3e8; border-color: #1a0f06; } #sg-bar:focus-visible { outline-color: #fff3e8; } #sg-box:not([open]) > #sg-bar:focus-visible { outline: 3px solid #1a0f06; outline-offset: -7px; }   /* 0.10.9: 7 to 1 on the ember */
   .panel.sign:has(#sg-box:not([open])) { background: #f0864a; }
   .step [data-sgopen] { background: #f0864a; color: #1a0f06; }
   #sg-body { padding: 16px 20px 20px; border-top: 1px solid var(--line); }
@@ -402,13 +403,13 @@
     $('visitor').hidden = !r.visitor_url || r.viewing; if (r.visitor_url) $('visitor').href = r.visitor_url;
     drawProfile(r);
     if (r.viewing || !r.agreement) $('pay').hidden = true; else loadPay();   // 0.10.0: only for the artist, only after signing
-    if (r.viewing) $('sign').hidden = true; else if (!noSign) loadSign();
+    if (r.viewing) $('sign').hidden = true; else if (!noSign) loadSign(); else sgMarks();
   }
   /* 0.6.0 (L-155): signing. The server decides everything (what to sign, the text, the works); the page only shows it.
      After Sign the page says "Signed. Thank you." The date comes later, by email, from the console (never from this page). */
   var sg = null, sgWait = 0;
   function loadSign() {
-    $('sign').hidden = true;
+    $('sign').hidden = true; sgMarks();
     twice('signInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) drawSign(r); }, function () {});
   }
   /* 0.8.0 (Paul, Dec 10): the agreement reads as formatted text. Display only: the stored text and every hash are unchanged. */
@@ -448,22 +449,32 @@
     else { b.insertBefore($('sg-read'), $('sg-l-box')); b.insertBefore($('sg-solo-note'), $('sg-master-only')); b.insertBefore($('sg-agree-w'), $('sg-go')); b.insertBefore($('sg-privacy'), $('sg-go')); b.appendChild($('sg-err')); }
   }
   function sgWaiting() { return ((lastStudio && lastStudio.works) || []).filter(function (w) { return w.step && !w.step.signed && !justSigned[String(w.ref).toUpperCase()]; }).length; }
-  /* 0.10.8 (Paul, 3:23 PM): boxes first only while nothing changed since the artist's agreement: the same agreement version, and a schedule with exactly
-     these lines. If either differs, the page shows the schedule first again. After a change that artists have read, update SG_LINES. */
-  var SG_LINES = 'Agreement|Submission reference|Design title|Image|Products|Co-creators|Existing listings (Section 4.3)|Discount promotions already set up (Section 4.1(c))|Marketplaces|Version for the terms marked "Signed" (Section 13.2)|First showing';
+  /* 0.10.8 (Paul, 3:23 PM): boxes first only while nothing changed since the artist's agreement: the same agreement version, and (0.10.9) exactly this schedule,
+     word for word. Only the work's own reference and title may differ. Anything else, and the page shows the schedule first again. After a change that artists have read, update sgStd. */
+  function sgStd(r, w) {
+    return ['Design Schedule', 'Agreement: Tempered Tees Artist Agreement, version ' + r.version + ' (SHA-256 ' + r.master + ')', 'Submission reference: ' + w.id, 'Design title: ' + (w.title || 'Untitled work'),
+      'Image: the image on file with Tempered Tees for this submission reference', 'Products: apparel, as Section 3.2(a) allows', 'Co-creators: none. The artist confirmed they made this design alone.',
+      'Existing listings (Section 4.3): \n\u0001L', 'Discount promotions already set up (Section 4.1(c)): \n\u0001P', 'Marketplaces: TT site only (Section 3.2(d))',
+      'Version for the terms marked "Signed" (Section 13.2): ' + r.version, 'First showing: TT sets the date at least 14 days ahead and emails it (Section 2.2). The date and the showing\'s start and end time (US Central Time) are added here once locked.'].join('\n') + '\n';
+  }
   function sgSame(r) {
-    var ag = lastStudio && lastStudio.agreement, v = ag && String(ag.version || ''); if (!v || v !== String(r.version || '')) return false;
-    return (r.schedules || []).length > 0 && r.schedules.every(function (t) { var k = String(t).replace(/\n+$/, '').split('\n').slice(1).filter(function (l) { return l.indexOf(': ') > 0; }).map(function (l) { return l.slice(0, l.indexOf(': ')); }); return k.join('|') === SG_LINES; });
+    var ag = lastStudio && lastStudio.agreement, v = ag && String(ag.version || ''), S = r.schedules, W = r.works; if (!v || v !== String(r.version || '')) return false;
+    return Array.isArray(S) && Array.isArray(W) && S.length > 0 && S.length === W.length && S.every(function (t, k) { return String(t) === sgStd(r, W[k]); });
+  }
+  /* 0.10.9: the button on a work shows only while that work is the one waiting at the top, and says what it does. */
+  function sgMarks() {
+    var on = !$('sign').hidden && sg, ids = on ? sg.works.map(function (w) { return String(w.id).toUpperCase(); }) : [];
+    Array.prototype.forEach.call(document.querySelectorAll('[data-sgopen]'), function (b) { b.hidden = ids.indexOf(String(b.dataset.sgopen).toUpperCase()) < 0; b.textContent = on && sg.kind !== 'master' ? 'Read and confirm' : 'Read and sign'; });
   }
   var sgPrev = '';   // 0.10.8: the work just confirmed, while another one waits
   var sgKeep = false;   // 0.10.5: the schedule changed while the artist was signing, so the bar stays open
   function sgOpen() { var b = $('sign').hidden ? null : $('sg-box'); if (b) b.open = true; (b ? $('sign') : $('h-studio')).scrollIntoView({ block: 'start' }); if (b) $('sg-bar').focus({ preventScroll: true }); }
   function drawSign(r) {
-    sg = r; var prev = r.kind === 'master' ? '' : sgPrev; sgPrev = ''; $('sg-box').open = r.kind === 'master' || sgKeep || !!prev; sgKeep = false; sgOrder(r.kind !== 'master' && sgSame(r)); $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = '';
+    sg = r; var prev = r.kind === 'master' ? '' : sgPrev; sgPrev = ''; $('sg-box').open = r.kind === 'master' || sgKeep || !!prev; sgKeep = false; sgOrder(r.kind !== 'master' && sgSame(r)); $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = ''; sgMarks();
     var master = r.kind === 'master';
     $('sg-h').textContent = master ? 'Your agreement, version ' + (r.version || '') : 'Your Design Schedule';
     $('sg-sub2').textContent = (master ? 'Read and sign to show ' : r.works.length === 1 ? 'Read and confirm this work: ' : 'Read and confirm ' + r.works.length + ' works: ') + r.works.map(function (w) { return w.title; }).join(', ');   // 0.10.5
-    if (!master) { var more = sgWaiting() - r.works.length; if (prev) $('sg-sub2').textContent = prev + ' is confirmed. Next: ' + r.works.map(function (w) { return w.title; }).join(', '); if (more > 0) $('sg-sub2').textContent += '. ' + more + ' more after this.'; }   // 0.10.8
+    if (!master) { var more = sgWaiting() - r.works.length; if (prev) $('sg-sub2').textContent = prev + ' confirmed. Next: ' + r.works.map(function (w) { return w.title; }).join(', '); if (more > 0) $('sg-sub2').textContent += '. ' + more + ' more after this.'; }   // 0.10.8
     $('sg-works').hidden = !master && r.works.length === 1;
     $('sg-intro').textContent = master ? 'Please read the Tempered Tees Artist Agreement, version ' + (r.version || '') + '. It covers these works:' : 'Confirm the Design Schedule for this work. It adds the work to the agreement you signed:';
     $('sg-master-only').hidden = !master; ['sg-adult', 'sg-econsent', 'sg-solo'].forEach(function (id) { $(id).checked = false; }); $('sg-by').value = ''; $('sg-listings').value = 'None'; $('sg-promos').value = 'None'; $('sg-l-box').open = false; $('sg-p-box').open = false;   /* 0.8.0: most artists have none, so the boxes start with None. 0.9.0: closed, with a plus to open */
@@ -471,7 +482,7 @@
     $('sg-go').textContent = master ? 'Sign agreement' : 'Confirm Design Schedule';
     $('sg-works').innerHTML = r.works.map(function (w) { return '<li>' + esc(w.title) + '</li>'; }).join('');
     $('sg-name-wrap').hidden = !r.needsName; $('sg-name').value = ''; $('sg-code').value = ''; $('sg-agree').checked = false;
-    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-getcode').hidden = !!LINK; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); $('sg-sched-h').hidden = (r.schedules || []).length > 0 && r.schedules.every(function (t) { return /^\s*Design Schedule/i.test(String(t)); }); if (!master) { $('sg-sched-h').hidden = false; } $('sg-sched-h').textContent = master ? 'Design Schedule' : 'The full Design Schedule'; sgReady(); if (!LINK && $('sg-getcode').disabled) { $('sg-sent').hidden = false; $('sg-sent').textContent = 'Each work needs its own code. You can ask for the next one in about a minute.'; } if ($('sg-getcode').textContent === 'Resend code') $('sg-getcode').textContent = 'Get signing code'; if (prev) { sgOpen(); $('sr-status').textContent = $('sg-sub2').textContent; }   // 0.9.4 (fix list 10): each table already says Design Schedule
+    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-getcode').hidden = !!LINK; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); $('sg-sched-h').hidden = (r.schedules || []).length > 0 && r.schedules.every(function (t) { return /^\s*Design Schedule/i.test(String(t)); }); if (!master) { $('sg-sched-h').hidden = false; } $('sg-sched-h').textContent = master ? 'Design Schedule' : 'The full Design Schedule'; sgReady(); if (!LINK && $('sg-getcode').disabled) { $('sg-sent').hidden = false; $('sg-sent').textContent = 'Each work needs its own signing code. You can get the code for this work in about a minute.'; } if ($('sg-getcode').textContent === 'Resend code') $('sg-getcode').textContent = 'Get signing code'; if (prev) { sgOpen(); $('sr-status').textContent = $('sg-sub2').textContent; }   // 0.9.4 (fix list 10): each table already says Design Schedule
   }
   function sgReady() { $('sg-go').disabled = !(sg && $('sg-agree').checked && $('sg-solo').checked && (!!LINK || /^\d{6}$/.test($('sg-code').value.replace(/\D/g, ''))) && (!sg.needsName || ($('sg-name').value.trim().length >= 2 && $('sg-adult').checked && $('sg-econsent').checked && /^\d{4}$/.test($('sg-by').value.trim())))); }   // 0.7.0: the v1.23 boxes
   ['sg-solo', 'sg-adult', 'sg-econsent'].forEach(function (id) { $(id).addEventListener('change', sgReady); }); $('sg-by').addEventListener('input', sgReady);
@@ -494,7 +505,7 @@
       listings: $('sg-listings').value, promos: $('sg-promos').value, browser: String(navigator.userAgent || '').slice(0, 300) }).then(function (r) {
       busy(b, false);
       if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } if (r.code === 'CHANGED') { $('sg-err').textContent = r.error; sgKeep = true; loadSign(); return; } $('sg-err').textContent = r.error; sgReady(); return; }
-      if (sg) sg.works.forEach(function (w) { justSigned[String(w.id).toUpperCase()] = true; }); sgPrev = sg && sg.kind !== 'master' && sgWaiting() ? sg.works.map(function (w) { return w.title; }).join(', ') : '';
+      if (sg) sg.works.forEach(function (w) { justSigned[String(w.id).toUpperCase()] = true; }); sgPrev = sg && sg.kind !== 'master' && sgWaiting() ? sg.works.map(function (w) { return w.title; }).join(', ') + (sg.works.length > 1 ? ' are' : ' is') : '';
       if (lastStudio) drawStudio(lastStudio, true);
       $('sign').hidden = true; $('agr-foot').hidden = false; $('sg-done').hidden = false;   // 0.10.2: the thank-you stands above the works, where the next step is; the page then reloads the works
       $('sg-done').textContent = 'Signed. Thank you. Your next step is in the work below.' + (r.dateMailOn ? ' Your date will come by email from artists@temperedtees.com.' : '');
@@ -578,14 +589,15 @@
     if (!s.signed && justSigned[String(w.ref).toUpperCase()]) { s = Object.assign({}, s); s.signed = true; }
     if (s.date) return '<div class="step">Day on show: ' + esc(longDay(s.date)) + ', 12:00 AM to 11:59 PM Central Time.</div>';
     var p = s.print, h = '', ref = esc(w.ref);
-    var sgB = !s.signed && $('viewing').hidden ? '<button class="gold" type="button" data-sgopen style="margin:0 0 14px">Read and sign</button>' : '';   // 0.10.5
+    var DS = lastStudio && lastStudio.agreement ? 'confirm' : 'sign';   // 0.10.9
+    var sgB = !s.signed && $('viewing').hidden ? '<button class="gold" type="button" hidden data-sgopen="' + esc(w.ref) + '" style="margin:0 0 14px">Read and sign</button>' : '';   // 0.10.5
     if (p && p.state === 'pass') h += '<p class="ok">Print file: ' + esc(p.note) + '</p>';
-    if (p && p.state === 'pass') h += '<p>' + (s.signed ? 'Next: your day comes once our launch date is final. We\'ll email it to you.' : 'Next: sign the Design Schedule for this work at the top of this page. Your day comes once our launch date is final.') + '</p>' + sgB;
+    if (p && p.state === 'pass') h += '<p>' + (s.signed ? 'Next: your day comes once our launch date is final. We\'ll email it to you.' : 'One step left: ' + DS + ' the Design Schedule for this work at the top of this page. It is separate from the print file. Your day comes once our launch date is final.') + '</p>' + sgB;
     else {
-      h += '<p>' + (s.signed ? 'Next: send your print file. Your day comes once our launch date is final.' : 'Next: sign the Design Schedule for this work at the top of this page, and send your print file. Your day comes once our launch date is final.') + '</p>';
+      h += '<p>' + (s.signed ? 'Next: send your print file. Your day comes once our launch date is final.' : 'Two steps left: ' + DS + ' the Design Schedule for this work at the top of this page, and send your print file. Your day comes once our launch date is final.') + '</p>';
       h += sgB;
       if (p && p.state === 'fail') h += '<p class="err">Your last file did not pass: ' + esc(p.note) + '</p>';
-      if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="drop" data-drop="' + ref + '"><p class="big">Drop your file here</p><p class="or">or</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose file</label><input type="file" id="pf-' + ref + '" accept="image/png,image/jpeg,.png,.jpg,.jpeg" data-pf="' + ref + '"><label class="gold cam" for="cam-' + ref + '">Take a photo</label><input type="file" id="cam-' + ref + '" accept="image/*" capture="environment" data-pf="' + ref + '">' +
+      if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="drop" data-drop="' + ref + '"><p class="big">Drop your file here</p><p class="or">or</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose file</label><input type="file" id="pf-' + ref + '" accept="image/png,image/jpeg,.png,.jpg,.jpeg" data-pf="' + ref + '"><label class="gold cam" for="cam-' + ref + '">Take a photo</label><input type="file" id="cam-' + ref + '" accept="image/jpeg" capture="environment" data-pf="' + ref + '">' +
         (s.can_use_submitted ? '<button class="link" type="button" data-use="' + ref + '">Use the image I already sent (' + s.submitted_dpi + ' DPI)</button>' : '') + '</div><p class="cam-tip">For a photo: lay your art flat in even light, and fill the frame.</p></div><div class="pf-pick" id="pk-' + ref + '" hidden></div><div class="bar" id="pb-' + ref + '" hidden><i></i></div><p class="muted" id="pm-' + ref + '" role="status"></p><p class="err" id="pe-' + ref + '" role="alert"></p>';
     }
     return '<div class="step">' + h + '</div>';
@@ -596,23 +608,24 @@
   function pngSize(buf) { var b = new Uint8Array(buf), sig = [137, 80, 78, 71, 13, 10, 26, 10]; if (b.length < 24) return null; for (var i = 0; i < 8; i++) if (b[i] !== sig[i]) return null; if (String.fromCharCode(b[12], b[13], b[14], b[15]) !== 'IHDR') return null; var v = new DataView(buf); return { w: v.getUint32(16), h: v.getUint32(20) }; }
   function b64(buf) { var b = new Uint8Array(buf), out = '', n = 0x8000; for (var i = 0; i < b.length; i += n) out += String.fromCharCode.apply(null, b.subarray(i, i + n)); return btoa(out); }
   function pfMsg(ref, m, err) { var a = $('pm-' + ref), e = $('pe-' + ref); if (a) a.textContent = err ? '' : m; if (e) e.textContent = err ? m : ''; }
-  function pfDone(r) { if (!r.ok) throw r; drawStudio(r); if (r.print_done) { var ok = r.print_done.state === 'pass'; $('sr-status').textContent = ok ? 'Print file passed.' : 'Print file did not pass.'; } }
+  function pfDone(r) { if (!r.ok) throw r; drawStudio(r, !$('sign').hidden);   /* 0.10.9: what the artist ticked or typed above stays */ if (r.print_done) { var ok = r.print_done.state === 'pass'; $('sr-status').textContent = ok ? 'Print file passed.' : 'Print file did not pass.'; } }
   function leftFor(ms) { var s = Math.ceil(ms / 1000); return s > 90 ? 'about ' + Math.round(s / 60) + ' minutes left' : s > 50 ? 'about a minute left' : 'about ' + Math.max(5, Math.ceil(s / 5) * 5) + ' seconds left'; }   // 0.10.6: from the time the parts so far took
   function sendPrint(ref, file) {
     var bar = $('pb-' + ref), fill = bar ? bar.firstChild : null, dead = function (m) { if (bar) { bar.hidden = true; bar.classList.remove('go'); } pfMsg(ref, m, true); };
-    if (!file) return; if (file.size > 200 * 1024 * 1024) return dead('This file is over 200 MB. Please save a smaller PNG (3600 x 4800 px is plenty).');
+    if (!file) return; if (file.size > 200 * 1024 * 1024) return dead('This file is over 200 MB. Please save a smaller PNG or JPG (3600 x 4800 px is plenty).');
     pfMsg(ref, 'Checking your file…');
     file.slice(0, 24).arrayBuffer().then(function (head) {
       var sz = pngSize(head); if (!sz) return dead(NOT_IMG);
       var dpi = Math.floor(Math.max(sz.w / 12, sz.h / 16)); if (dpi < 150) return dead('This file is ' + sz.w + ' \u00d7 ' + sz.h + ' px, so it prints at about ' + dpi + ' DPI. We need at least 150 DPI: at least 1800 x 2400 px. 3600 x 4800 px (300 DPI) prints sharpest.');
       return call('printStart', { token: token, ref: ref, name: file.name, type: file.type, size: file.size, width: sz.w, height: sz.h }).then(function (r) {
         if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } return dead(r.error); }
-        if (bar) { bar.hidden = false; bar.classList.add('go'); } var part = r.chunk, off = 0, t0 = Date.now(), all = Math.ceil(file.size / part);
+        if (!(r.chunk > 0)) return dead('That did not go through. Please choose your file again.');   // 0.10.9
+        if (bar) { bar.hidden = false; bar.classList.add('go'); } var part = r.chunk, off = 0, stuck = 0, t0 = Date.now(), all = Math.ceil(file.size / part);
         var next = function () {
           var end = Math.min(off + part, file.size); pfMsg(ref, 'Sending… ' + Math.round(off / file.size * 100) + '%' + (all > 1 ? ' · part ' + (Math.floor(off / part) + 1) + ' of ' + all : '') + (off ? ' · ' + leftFor((Date.now() - t0) / off * (file.size - off)) : '')); if (fill) fill.style.width = Math.round(off / file.size * 100) + '%';
           return file.slice(off, end).arrayBuffer().then(function (buf) { return call('printChunk', { token: token, upload: r.upload, offset: off, data: b64(buf) }, 120000); }).then(function (c) {
             if (!c.ok) { if (c.code === 'SIGNED_OUT') { signOutHere(); return; } return dead(c.error); }
-            if (c.got != null && c.got < file.size) { off = c.got; return next(); }
+            if (c.got != null && c.got < file.size) { if (c.got > off) stuck = 0; else if (++stuck > 4) return dead('That did not go through. Please choose your file again.'); off = c.got; return next(); }
             if (fill) fill.style.width = '100%'; if (bar) bar.classList.remove('go'); pfDone(c);
           });
         };
@@ -624,6 +637,7 @@
      Some phones can't draw a picture that large, so a second, slightly smaller try follows. */
   var NOT_IMG = 'We can take a PNG or a JPG. Please choose one of those.';
   function isJpg(buf) { var b = new Uint8Array(buf); return b.length > 2 && b[0] === 255 && b[1] === 216 && b[2] === 255; }
+  function isHeic(buf) { var b = new Uint8Array(buf); return b.length > 11 && /^ftyp(heic|heix|hevc|heim|heis|mif1|msf1)$/.test(String.fromCharCode.apply(null, b.subarray(4, 12))); }
   function jpgToPng(file) {
     return Promise.resolve().then(function () { return createImageBitmap(file); }).then(function (im) {
       var fit = Math.min(1, 3600 / im.width, 4800 / im.height);
@@ -636,7 +650,7 @@
       };
       return go(fit).then(function (b) { return b || go(fit * 0.9); }).then(function (b) {
         if (im.close) im.close(); if (!b) throw new Error('NO_PNG');
-        return new File([b], file.name.replace(/\.jpe?g$/i, '') + '.png', { type: 'image/png' });
+        return new File([b], file.name.replace(/\.(jpe?g|hei[cf])$/i, '') + '.png', { type: 'image/png' });
       });
     });
   }
@@ -644,13 +658,13 @@
   var PICK = Object.create(null), PTURN = Object.create(null);
   function pfPick(ref, file, from) {
     var box = $('pk-' + ref); if (!file || !box) return; pfMsg(ref, ''); PICK[ref] = null; box.hidden = true;
-    if (file.size > 200 * 1024 * 1024) return pfMsg(ref, 'This file is over 200 MB. Please save a smaller PNG (3600 x 4800 px is plenty).', true);
+    if (file.size > 200 * 1024 * 1024) return pfMsg(ref, 'This file is over 200 MB. Please save a smaller PNG or JPG (3600 x 4800 px is plenty).', true);
     var turn = PTURN[ref] = (PTURN[ref] || 0) + 1;   // a newer choice wins over a slow conversion
     file.slice(0, 24).arrayBuffer().then(function (head) {
       if (PTURN[ref] !== turn) return;
-      if (isJpg(head)) {
-        pfMsg(ref, 'Getting your photo ready…');
-        return jpgToPng(file).then(function (png) { if (PTURN[ref] === turn) pfPick(ref, png, file.name); }, function () { if (PTURN[ref] === turn) pfMsg(ref, 'We could not read this photo. Please try another copy of it.', true); });
+      if (isJpg(head) || isHeic(head)) {   // 0.10.9: an iPhone can hand over HEIC; its own browser can open it
+        pfMsg(ref, isJpg(head) ? 'Getting your JPG ready…' : 'Getting your photo ready…');
+        return jpgToPng(file).then(function (png) { if (PTURN[ref] === turn) pfPick(ref, png, file.name); }, function () { if (PTURN[ref] === turn) pfMsg(ref, isJpg(head) ? 'We could not read this JPG. Please try another copy of it.' : 'We could not open this photo. Please save it as a JPG and choose it again.', true); });
       }
       var sz = pngSize(head); if (!sz) return pfMsg(ref, NOT_IMG, true);
       var dpi = Math.floor(Math.max(sz.w / 12, sz.h / 16)), low = dpi < 150, mb = file.size / 1048576;
