@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-cFA7EwoxGX1SadeP2meRrHNvVl9+VP+Rw2Pwk6lSlLo='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-mMW+qpBTUhBW3svGdjk+HOsfPUm0VfRV1iyy47MC/e0='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
+<!-- TT Studio page 0.10.11 (Claude, Dec 16, 2026): review points of Forge and Gatekeeper on 0.10.10. The "something changed" line says confirm or sign, as the box does. The page never hides the signing box without a reason. Before a first agreement, a work says to sign the agreement. The signed text did not change. -->
 <!-- TT Studio page 0.10.10 (Claude, Dec 16, 2026; Paul, 4:32 PM): the server forgets an opened agreement after 30 minutes. An artist who read longer and then signed saw the page reset with no reason, and nothing was signed. Now the page asks the server again by itself. If every word is the same, it signs with the same code and the same ticks. If something really changed, it shows the new text and says why. The signed text did not change. -->
 <!-- TT Studio page 0.10.9 (Claude, Dec 16, 2026): the review points of Forge and Gatekeeper on 0.10.4 to 0.10.8, and Paul, 3:40 PM: a work whose print file passed says plainly that one step is left. The boxes-first order now compares the whole standard text of the schedule, not only its labels. An upload no longer clears a half-filled signing box. The signed text did not change. -->
 <!-- TT Studio page 0.10.8 (Claude, Dec 16, 2026; Paul, 3:20 PM): for an artist who already signed, the boxes and buttons come first and the full Design Schedule stands below them. After one work is confirmed, the next one opens by itself and the bar says so. The first agreement keeps its order. The signed text did not change. -->
@@ -411,7 +412,12 @@
   var sg = null, sgWait = 0;
   function loadSign(why) {
     $('sign').hidden = true; sgMarks();
-    twice('signInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) { drawSign(r); if (why) { sgOpen(); $('sg-err').textContent = why; $('sr-status').textContent = why; } } }, function () {});
+    twice('signInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) { drawSign(r); if (why) { sgOpen(); $('sg-err').textContent = why; $('sr-status').textContent = why; } } else if (why) sgStop(r); }, function () { if (why) sgStop(null); });
+  }
+  function sgStop(r) {   // 0.10.11: the box never goes away without a reason
+    if (r && r.code === 'SIGNED_OUT') { signOutHere(); return; }
+    if (r && r.ok) { $('sign').hidden = true; $('sg-done').hidden = false; $('sg-done').textContent = 'Nothing is left to sign here. Your works are below.'; openStudio(); return; }
+    $('sign').hidden = false; $('sg-err').textContent = 'That did not go through. Try again.'; sgReady();
   }
   function sgWhole(r) { return JSON.stringify([r.kind, r.works, r.text, r.email, r.doc, r.needsName, r.version, r.master, r.schedules]); }   // 0.10.10: everything the artist was shown
   /* 0.8.0 (Paul, Dec 10): the agreement reads as formatted text. Display only: the stored text and every hash are unchanged. */
@@ -472,6 +478,7 @@
   var sgKeep = false;   // 0.10.5: the schedule changed while the artist was signing, so the bar stays open
   function sgOpen() { var b = $('sign').hidden ? null : $('sg-box'); if (b) b.open = true; (b ? $('sign') : $('h-studio')).scrollIntoView({ block: 'start' }); if (b) $('sg-bar').focus({ preventScroll: true }); }
   function drawSign(r) {
+    if (!Array.isArray(r.schedules) || !Array.isArray(r.works) || !r.works.length) return;   // 0.10.11: never a box without its schedule
     sg = r; var prev = r.kind === 'master' ? '' : sgPrev; sgPrev = ''; $('sg-box').open = r.kind === 'master' || sgKeep || !!prev; sgKeep = false; sgOrder(r.kind !== 'master' && sgSame(r)); $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = ''; sgMarks();
     var master = r.kind === 'master';
     $('sg-h').textContent = master ? 'Your agreement, version ' + (r.version || '') : 'Your Design Schedule';
@@ -506,8 +513,8 @@
     call('sign', { token: token, k: LINK, code: $('sg-code').value.replace(/\D/g, ''), legalName: sg.needsName ? $('sg-name').value : '', agree: $('sg-agree').checked, doc: sg.doc,
       solo: $('sg-solo').checked, adult: sg.needsName ? $('sg-adult').checked : false, econsent: sg.needsName ? $('sg-econsent').checked : false, birthYear: sg.needsName ? $('sg-by').value.trim() : '',
       listings: $('sg-listings').value, promos: $('sg-promos').value, browser: String(navigator.userAgent || '').slice(0, 300) }).then(function (r) {
-      var moved = function () { busy(b, false); sgKeep = true; loadSign('Something on this page changed, so nothing was signed. Please read it again, then sign.'); };
-      if (!r.ok && r.code === 'CHANGED' && !again) { twice('signInfo', { token: token }).then(function (n) { if (n && n.ok && n.available && sgWhole(n) === whole) sgSend(true); else if (n && n.ok && !n.available) { busy(b, false); openStudio(); } else moved(); }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; sgReady(); }); return; }
+      var moved = function () { busy(b, false); sgKeep = true; loadSign(sg.kind === 'master' ? 'Something on this page changed, so nothing was signed. The page now shows the new text. Please read it again, tick the boxes again, and sign.' : 'Something on this page changed, so nothing was confirmed. The page now shows the new text. Please read it again, tick the boxes again, and confirm.'); };
+      if (!r.ok && r.code === 'CHANGED' && !again) { twice('signInfo', { token: token }).then(function (n) { if (n && n.ok && n.available && sgWhole(n) === whole) sgSend(true); else if (n && n.ok && n.available) moved(); else { busy(b, false); sgStop(n); } }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; sgReady(); }); return; }
       busy(b, false);
       if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } if (r.code === 'CHANGED') { moved(); return; } $('sg-err').textContent = r.error; sgReady(); return; }
       if (sg) sg.works.forEach(function (w) { justSigned[String(w.id).toUpperCase()] = true; }); sgPrev = sg && sg.kind !== 'master' && sgWaiting() ? sg.works.map(function (w) { return w.title; }).join(', ') + (sg.works.length > 1 ? ' are' : ' is') : '';
@@ -594,12 +601,12 @@
     if (!s.signed && justSigned[String(w.ref).toUpperCase()]) { s = Object.assign({}, s); s.signed = true; }
     if (s.date) return '<div class="step">Day on show: ' + esc(longDay(s.date)) + ', 12:00 AM to 11:59 PM Central Time.</div>';
     var p = s.print, h = '', ref = esc(w.ref);
-    var DS = lastStudio && lastStudio.agreement ? 'confirm' : 'sign';   // 0.10.9
+    var DS = lastStudio && lastStudio.agreement ? 'confirm the Design Schedule for this work' : 'sign your agreement, with the Design Schedule for this work,';   // 0.10.9
     var sgB = !s.signed && $('viewing').hidden ? '<button class="gold" type="button" hidden data-sgopen="' + esc(w.ref) + '" style="margin:0 0 14px">Read and sign</button>' : '';   // 0.10.5
     if (p && p.state === 'pass') h += '<p class="ok">Print file: ' + esc(p.note) + '</p>';
-    if (p && p.state === 'pass') h += '<p>' + (s.signed ? 'Next: your day comes once our launch date is final. We\'ll email it to you.' : 'One step left: ' + DS + ' the Design Schedule for this work at the top of this page. It is separate from the print file. Your day comes once our launch date is final.') + '</p>' + sgB;
+    if (p && p.state === 'pass') h += '<p>' + (s.signed ? 'Next: your day comes once our launch date is final. We\'ll email it to you.' : 'One step left: ' + DS + ' at the top of this page. It is separate from the print file. Your day comes once our launch date is final.') + '</p>' + sgB;
     else {
-      h += '<p>' + (s.signed ? 'Next: send your print file. Your day comes once our launch date is final.' : 'Two steps left: ' + DS + ' the Design Schedule for this work at the top of this page, and send your print file. Your day comes once our launch date is final.') + '</p>';
+      h += '<p>' + (s.signed ? 'Next: send your print file. Your day comes once our launch date is final.' : 'Two steps left: ' + DS + ' at the top of this page, and send your print file. Your day comes once our launch date is final.') + '</p>';
       h += sgB;
       if (p && p.state === 'fail') h += '<p class="err">Your last file did not pass: ' + esc(p.note) + '</p>';
       if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="drop" data-drop="' + ref + '"><p class="big">Drop your file here</p><p class="or">or</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose file</label><input type="file" id="pf-' + ref + '" accept="image/png,image/jpeg,.png,.jpg,.jpeg" data-pf="' + ref + '"><label class="gold cam" for="cam-' + ref + '">Take a photo</label><input type="file" id="cam-' + ref + '" accept="image/jpeg" capture="environment" data-pf="' + ref + '">' +
