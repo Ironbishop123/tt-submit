@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-mMW+qpBTUhBW3svGdjk+HOsfPUm0VfRV1iyy47MC/e0='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-InuxFsVDVh2pKxCoswAbjpTjcLTQzFr7STSRBGFICXY='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
@@ -510,7 +510,7 @@
   $('sg-go').addEventListener('click', function () { sgSend(false); });
   function sgSend(again) {   // again: the second try, after the server forgot what it had shown (30 minutes)
     var b = $('sg-go'), whole = sgWhole(sg); $('sg-err').textContent = ''; if (!again) busy(b, true, 'Signing…');
-    call('sign', { token: token, k: LINK, code: $('sg-code').value.replace(/\D/g, ''), legalName: sg.needsName ? $('sg-name').value : '', agree: $('sg-agree').checked, doc: sg.doc,
+    call('sign', { token: token, k: LINK, code: $('sg-code').value.replace(/\D/g, ''), legalName: sg.needsName ? $('sg-name').value : '', agree: $('sg-agree').checked, doc: sg.doc, sched: sg.sched,
       solo: $('sg-solo').checked, adult: sg.needsName ? $('sg-adult').checked : false, econsent: sg.needsName ? $('sg-econsent').checked : false, birthYear: sg.needsName ? $('sg-by').value.trim() : '',
       listings: $('sg-listings').value, promos: $('sg-promos').value, browser: String(navigator.userAgent || '').slice(0, 300) }).then(function (r) {
       var moved = function () { busy(b, false); sgKeep = true; loadSign(sg.kind === 'master' ? 'Something on this page changed, so nothing was signed. The page now shows the new text. Please read it again, tick the boxes again, and sign.' : 'Something on this page changed, so nothing was confirmed. The page now shows the new text. Please read it again, tick the boxes again, and confirm.'); };
