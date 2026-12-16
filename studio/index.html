@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-XPEOteEODF8mtCcOjxQ6loOxk6xzhbukX+hVwL7cE6k='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-i7oRhopnK1Hk1TCgPuWK5y0wxION/6y8Ei91z4wlehg='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
+<!-- TT Studio page 0.10.4 (Claude, Dec 16, 2026): the print file box takes a JPG as well as a PNG. A JPG is turned into a PNG in the browser, at 300 DPI at most, so the server still gets a PNG. -->
 <!-- TT Studio page 0.10.3 (Claude, Dec 15, 2026; Paul, 11:33 AM): "Getting paid" shows after an artist signs: the next payment, what is still clearing, the PayPal address, the tax form line and the monthly statements. Every number comes from the server. Pay and signing try a second time when the first call fails. After signing, the page goes to the works, where the next step is. Before that: 0.9.8 (Claude, Dec 15, 2026; Paul, 1:36 AM): a "Send more work" button under Your works opens the submit page with the name, artist name and email filled in. They pass through this tab's own storage, never the address bar, and the submit page clears them as it reads them. 0.9.7 (Claude, Dec 14, 2026; Paul, 11:39 PM): right after signing, each work says what comes next at once (before, the old "sign" line stayed while the page reloaded); the waiting lines say the day comes once our launch date is final. 0.9.5 and 0.9.6 (Dec 14): site fonts; a personal email link signs in this tab only. Before that: 0.9.4 (Claude, Dec 14, 2026; fix list 10, 11 and 13 from Paul's Dec 13 test): the "Design Schedule" heading shows once (each table already names it); schedule rows line up at the top; the print file box takes a drag and drop and shows the file's name, pixel size and print quality before it sends. Before that: 0.9.3 (Claude, Dec 11, 2026; Paul 1:01 AM): the waiting line reads "Next: your day comes once our launch date is final. We'll email it to you." Before that: 0.9.0 (Claude, Dec 10, 2026): the print file, a picture and a next step for each work, the Design Schedule as a table, boxes that open with a plus, the signed agreement line at the foot of the page. Edited from page 0.8.0 (md5 20007d0a); the Apps Script fallback TT_Studio.html stays 0.8.0. -->
 <script>window.TT_STUDIO_API = "https://script.google.com/macros/s/AKfycbzzKMnsSZaSFnUsMBfD2JsD8XEjaZRFeUb0P5RRES01-gyGd5bg6hGFKsjIPZdI7miZiw/exec";</script>
 <style>
@@ -523,7 +524,7 @@
   });
   /* ---------- 0.9.0: the next step and the print file for each selected work (Paul, Dec 10, 7:53 to 8:05 PM) ----------
      The server decides every state; the page only shows it. The date comes from the review console once the Design Schedule is signed AND the file passed. */
-  var SPEC = 'A PNG, 3600 x 4800 px (12 x 16 in) at 300 DPI. Never under 1800 x 2400 px (150 DPI). Up to 200 MB.';
+  var SPEC = 'A PNG or a JPG, 3600 x 4800 px (12 x 16 in) at 300 DPI. Never under 1800 x 2400 px (150 DPI). Up to 200 MB.';
   /* 0.9.7 (fix list 12): the works signed in this visit. The card changes the moment the server accepts the signature, before the page reloads. */
   var justSigned = {}, lastStudio = null;
   function stepHtml(w) {
@@ -536,7 +537,7 @@
     else {
       h += '<p>' + (s.signed ? 'Next: send your print file. Your day comes once our launch date is final.' : 'Next: sign the Design Schedule for this work at the top of this page, and send your print file. Your day comes once our launch date is final.') + '</p>';
       if (p && p.state === 'fail') h += '<p class="err">Your last file did not pass: ' + esc(p.note) + '</p>';
-      if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="drop" data-drop="' + ref + '"><p class="big">Drop your PNG here</p><p class="or">or</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose PNG</label><input type="file" id="pf-' + ref + '" accept="image/png,.png" data-pf="' + ref + '">' +
+      if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="drop" data-drop="' + ref + '"><p class="big">Drop your file here</p><p class="or">or</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose file</label><input type="file" id="pf-' + ref + '" accept="image/png,image/jpeg,.png,.jpg,.jpeg" data-pf="' + ref + '">' +
         (s.can_use_submitted ? '<button class="link" type="button" data-use="' + ref + '">Use the image I already sent (' + s.submitted_dpi + ' DPI)</button>' : '') + '</div></div><div class="pf-pick" id="pk-' + ref + '" hidden></div><div class="bar" id="pb-' + ref + '" hidden><i></i></div><p class="muted" id="pm-' + ref + '" role="status"></p><p class="err" id="pe-' + ref + '" role="alert"></p>';
     }
     return '<div class="step">' + h + '</div>';
@@ -553,7 +554,7 @@
     if (!file) return; if (file.size > 200 * 1024 * 1024) return dead('This file is over 200 MB. Please save a smaller PNG (3600 x 4800 px is plenty).');
     pfMsg(ref, 'Checking your file…');
     file.slice(0, 24).arrayBuffer().then(function (head) {
-      var sz = pngSize(head); if (!sz) return dead('This file is not a PNG. Please save your original as a PNG and send that.');
+      var sz = pngSize(head); if (!sz) return dead(NOT_IMG);
       var dpi = Math.floor(Math.max(sz.w / 12, sz.h / 16)); if (dpi < 150) return dead('This file is ' + sz.w + ' \u00d7 ' + sz.h + ' px, so it prints at about ' + dpi + ' DPI. We need at least 150 DPI: at least 1800 x 2400 px. 3600 x 4800 px (300 DPI) prints sharpest.');
       return call('printStart', { token: token, ref: ref, name: file.name, type: file.type, size: file.size, width: sz.w, height: sz.h }).then(function (r) {
         if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } return dead(r.error); }
@@ -570,16 +571,42 @@
       });
     }).catch(function () { dead('That did not go through. Please choose your file again.'); });
   }
+  /* 0.10.4: a JPG (phone photos are JPGs) becomes a PNG here, before the checks. It is made smaller only when it is sharper than 300 DPI (3600 x 4800 px).
+     Some phones can't draw a picture that large, so a second, slightly smaller try follows. */
+  var NOT_IMG = 'We can take a PNG or a JPG. Please choose one of those.';
+  function isJpg(buf) { var b = new Uint8Array(buf); return b.length > 2 && b[0] === 255 && b[1] === 216 && b[2] === 255; }
+  function jpgToPng(file) {
+    return createImageBitmap(file).then(function (im) {
+      var fit = Math.min(1, 3600 / im.width, 4800 / im.height);
+      var go = function (k) {
+        var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(im.width * k)); c.height = Math.max(1, Math.round(im.height * k));
+        var x = c.getContext('2d'); if (!x) return Promise.resolve(null);
+        x.imageSmoothingQuality = 'high'; x.drawImage(im, 0, 0, c.width, c.height);
+        var a = 0; try { a = x.getImageData(c.width >> 1, c.height >> 1, 1, 1).data[3]; } catch (e) {}
+        return a !== 255 ? Promise.resolve(null) : new Promise(function (ok) { c.toBlob(ok, 'image/png'); });
+      };
+      return go(fit).then(function (b) { return b || go(fit * 0.9); }).then(function (b) {
+        if (im.close) im.close(); if (!b) throw new Error('NO_PNG');
+        return new File([b], file.name.replace(/\.jpe?g$/i, '') + '.png', { type: 'image/png' });
+      });
+    });
+  }
   /* 0.9.4 (fix list 13): a chosen or dropped file is checked in the page first. The artist sees its name, pixel size and print quality, then presses Send. */
-  var PICK = Object.create(null);
-  function pfPick(ref, file) {
+  var PICK = Object.create(null), PTURN = Object.create(null);
+  function pfPick(ref, file, from) {
     var box = $('pk-' + ref); if (!file || !box) return; pfMsg(ref, ''); PICK[ref] = null; box.hidden = true;
     if (file.size > 200 * 1024 * 1024) return pfMsg(ref, 'This file is over 200 MB. Please save a smaller PNG (3600 x 4800 px is plenty).', true);
+    var turn = PTURN[ref] = (PTURN[ref] || 0) + 1;   // a newer choice wins over a slow conversion
     file.slice(0, 24).arrayBuffer().then(function (head) {
-      var sz = pngSize(head); if (!sz) return pfMsg(ref, 'This file is not a PNG. Please save your original as a PNG and send that.', true);
+      if (PTURN[ref] !== turn) return;
+      if (isJpg(head)) {
+        pfMsg(ref, 'Getting your photo ready…');
+        return jpgToPng(file).then(function (png) { if (PTURN[ref] === turn) pfPick(ref, png, file.name); }, function () { if (PTURN[ref] === turn) pfMsg(ref, 'We could not read this photo. Please try another copy of it.', true); });
+      }
+      var sz = pngSize(head); if (!sz) return pfMsg(ref, NOT_IMG, true);
       var dpi = Math.floor(Math.max(sz.w / 12, sz.h / 16)), low = dpi < 150, mb = file.size / 1048576;
       var note = low ? '<p class="err">It prints at about ' + dpi + ' DPI. We need at least 150 DPI: at least 1800 \u00d7 2400 px.</p>' : dpi < 300 ? '<p class="facts">Prints at about ' + dpi + ' DPI. That works; 3600 \u00d7 4800 px (300 DPI) prints sharpest.</p>' : '<p class="facts">Prints at about ' + Math.min(dpi, 300) + ' DPI or better. Sharp.</p>';
-      box.innerHTML = '<p class="name">' + esc(file.name) + '</p><p class="facts">' + sz.w + ' \u00d7 ' + sz.h + ' px · ' + (mb < 1 ? Math.max(1, Math.round(file.size / 1024)) + ' KB' : mb.toFixed(1) + ' MB') + '</p>' + note +
+      box.innerHTML = '<p class="name">' + esc(from || file.name) + '</p><p class="facts">' + sz.w + ' \u00d7 ' + sz.h + ' px · ' + (mb < 1 ? Math.max(1, Math.round(file.size / 1024)) + ' KB' : mb.toFixed(1) + ' MB') + '</p>' + note + (low ? '' : '<p class="facts"><b>Not sent yet.</b> Press Send this file.</p>') +
         '<div class="row">' + (low ? '' : '<button class="gold" type="button" style="margin:0" data-pfgo="' + esc(ref) + '">Send this file</button>') + '<button class="link" type="button" data-pfno="' + esc(ref) + '">' + (low ? 'Choose another file' : 'Choose another') + '</button></div>';
       box.hidden = false; if (!low) PICK[ref] = file;
     }, function () { pfMsg(ref, 'That file could not be read. Please choose it again.', true); });
