@@ -7,6 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
+<!-- TT Studio page 0.10.7 (Claude, Dec 16, 2026; Paul, 3:19 PM): the closed signing bar is a solid ember orange, used nowhere else but for "Read and sign", so it can't be missed. "Action needed" is large, with a mark. Open, the bar turns dark again. -->
 <!-- TT Studio page 0.10.6 (Claude, Dec 16, 2026; Paul, 3:10 PM): the sending line is as wide as the print file box, it moves while a part is on its way, and it says which part is going and about how long is left. -->
 <!-- TT Studio page 0.10.5 (Claude, Dec 16, 2026; Paul, 3:05 PM): the signing box is a bar that opens. For a Design Schedule it starts closed, says "Action needed" and names the works, so the artist's works are in view at once. A first agreement still starts open. Each work that waits for a signature has a button that opens the bar. On a phone or tablet the print file box also has a "Take a photo" button. No agreement words and no server calls changed. -->
 <!-- TT Studio page 0.10.4 (Claude, Dec 16, 2026): the print file box takes a JPG as well as a PNG. A JPG is turned into a PNG in the browser, at 300 DPI at most, so the server still gets a PNG. -->
@@ -113,6 +114,13 @@
   .sg-need { font-size: 13px; font-weight: 600; background: var(--gold2); color: #1a1408; border-radius: 99px; padding: 2px 10px; }
   .sg-h { font-family: "Cormorant Garamond", Georgia, serif; font-size: 24px; line-height: 1.25; } .sg-sub2 { font-size: 15px; color: var(--muted); overflow-wrap: anywhere; }
   .sg-x { flex: none; display: inline-flex; align-items: center; min-height: 44px; border: 1px solid var(--gold); border-radius: 8px; padding: 0 14px; color: var(--gold2); font-size: 15px; font-weight: 600; } .sg-x::before { content: "Open"; } #sg-box[open] .sg-x::before { content: "Close"; }
+  /* 0.10.7 (Paul, Dec 16, 3:19 PM): ember means "this needs you" */
+  .panel.sign { border: 2px solid #f0864a; margin: 18px 0 22px; } .panel.sign.sign #sg-box:not([open]) > #sg-bar { background: #f0864a; color: #1a0f06; padding: 18px 20px; } #sg-box:not([open]) > #sg-bar:hover { background: #f59a64; }
+  .sg-need { display: flex; align-items: center; gap: 10px; font-size: 21px; line-height: 1.25; background: none; color: #f0864a; padding: 0; border-radius: 0; } .sg-need::before { content: "!"; flex: none; width: 28px; height: 28px; border-radius: 50%; background: #f0864a; color: #1a0f06; display: inline-flex; align-items: center; justify-content: center; font-size: 19px; font-weight: 600; }
+  #sg-box:not([open]) .sg-need { color: #1a0f06; } #sg-box:not([open]) .sg-need::before { background: #1a0f06; color: #f59a64; } #sg-box:not([open]) .sg-sub2 { color: #1a0f06; }
+  #sg-box:not([open]) .sg-x { background: #1a0f06; color: #fff3e8; border-color: #1a0f06; } #sg-bar:focus-visible { outline-color: #fff3e8; }
+  .panel.sign:has(#sg-box:not([open])) { background: #f0864a; }
+  .step [data-sgopen] { background: #f0864a; color: #1a0f06; }
   #sg-body { padding: 16px 20px 20px; border-top: 1px solid var(--line); }
   #sg-privacy a, #agr-foot a { color: var(--gold2); }
   /* 0.9.0 (Paul, 10:45 PM): the 18+ box and the year of birth are one item, on one line */
