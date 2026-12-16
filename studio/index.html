@@ -3,10 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-+tEaiFrPCkARElyTojQKsby3n+dESfF7aFLjUtuI/04='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-dTVWyGCQRUiK7cYBnPdjF/j1l80CjPpGN3Bg92tb3l0='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
+<!-- TT Studio page 0.10.8 (Claude, Dec 16, 2026; Paul, 3:20 PM): for an artist who already signed, the boxes and buttons come first and the full Design Schedule stands below them. After one work is confirmed, the next one opens by itself and the bar says so. The first agreement keeps its order. The signed text did not change. -->
 <!-- TT Studio page 0.10.7 (Claude, Dec 16, 2026; Paul, 3:19 PM): the closed signing bar is a solid ember orange, used nowhere else but for "Read and sign", so it can't be missed. "Action needed" is large, with a mark. Open, the bar turns dark again. -->
 <!-- TT Studio page 0.10.6 (Claude, Dec 16, 2026; Paul, 3:10 PM): the sending line is as wide as the print file box, it moves while a part is on its way, and it says which part is going and about how long is left. -->
 <!-- TT Studio page 0.10.5 (Claude, Dec 16, 2026; Paul, 3:05 PM): the signing box is a bar that opens. For a Design Schedule it starts closed, says "Action needed" and names the works, so the artist's works are in view at once. A first agreement still starts open. Each work that waits for a signature has a button that opens the bar. On a phone or tablet the print file box also has a "Take a photo" button. No agreement words and no server calls changed. -->
@@ -122,6 +123,7 @@
   .panel.sign:has(#sg-box:not([open])) { background: #f0864a; }
   .step [data-sgopen] { background: #f0864a; color: #1a0f06; }
   #sg-body { padding: 16px 20px 20px; border-top: 1px solid var(--line); }
+  #sg-body.quick .doc { max-height: 118px; padding: 10px 14px; } #sg-body.quick #sg-doc { margin-bottom: 12px; } #sg-body.quick #sg-solo-note { margin-top: 12px; } #sg-body .keep { align-items: flex-start; } #sg-body .keep input { flex: none; margin: 2px 3px 0; } #sg-body.quick #sg-read { margin-top: 26px; border-top: 1px solid var(--line); padding-top: 6px; } #sg-body.quick #sg-go { margin-bottom: 4px; }   /* 0.10.8 */
   #sg-privacy a, #agr-foot a { color: var(--gold2); }
   /* 0.9.0 (Paul, 10:45 PM): the 18+ box and the year of birth are one item, on one line */
   .age { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; margin: 12px 0 8px; }
@@ -191,8 +193,8 @@
         <ul id="sg-works"></ul>
         <div class="doc" id="sg-doc" tabindex="0" role="document" aria-label="Agreement text"></div>
         <!-- 0.7.0 (L-202; v1.23 2.1, 4.3, 4.1(c)): the Design Schedule for each work, with the artist's answers filled in as they type -->
-        <h3 class="sg-sub" id="sg-sched-h">Design Schedule</h3>
-        <div class="sg-sched" id="sg-sched"></div>
+        <div id="sg-read"><h3 class="sg-sub" id="sg-sched-h">Design Schedule</h3>
+        <div class="sg-sched" id="sg-sched"></div></div>
         <details class="plus" id="sg-l-box"><summary>Existing listings <span class="have" id="sg-l-have">None</span></summary><div class="field"><label for="sg-listings">Existing listings of these works for sale anywhere else (shop and link for each). Leave blank if none.</label><textarea id="sg-listings" rows="3" maxlength="1000"></textarea></div></details>
         <details class="plus" id="sg-p-box"><summary>Discount promotions <span class="have" id="sg-p-have">None</span></summary><div class="field"><label for="sg-promos">Discount promotions you already set up for these works (sale prices, coupon codes, bundles). Leave blank if none.</label><textarea id="sg-promos" rows="2" maxlength="600"></textarea></div></details>
         <label class="keep" for="sg-solo"><input type="checkbox" id="sg-solo"> I made each work listed here alone.</label>
@@ -205,7 +207,7 @@
         <button class="gold" id="sg-getcode" type="button">Get signing code</button>
         <p class="muted" id="sg-sent" hidden></p>
         <div class="field" id="sg-code-wrap" hidden><label for="sg-code">Signing code</label><input type="text" id="sg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
-        <label class="keep" for="sg-agree"><input type="checkbox" id="sg-agree"> <span id="sg-agree-l">I agree</span></label>
+        <label class="keep" id="sg-agree-w" for="sg-agree"><input type="checkbox" id="sg-agree"> <span id="sg-agree-l">I agree</span></label>
         <p class="muted" id="sg-privacy">How we handle your personal data: <a href="https://submit.temperedtees.com/privacy-artists/" target="_blank" rel="noopener">Tempered Tees Onboarding Privacy Notice, v1.0</a> (Section 10.3).</p>
         <button class="gold" id="sg-go" type="button" disabled>Sign agreement</button>
         <p class="err" id="sg-err" role="alert"></p>
@@ -439,20 +441,37 @@
       return '<table class="sched"><caption>' + cap + '</caption>' + rows.map(function (r) { return r[0] ? '<tr><th scope="row">' + r[0] + '</th><td>' + r[1] + '</td></tr>' : '<tr><td colspan="2">' + r[1] + '</td></tr>'; }).join('') + '</table>';
     }).join('');
   }
+  /* 0.10.8 (Paul, Dec 16, 3:20 PM): boxes first for a later work; the first agreement reads top to bottom as before. */
+  function sgOrder(quick) {
+    $('sg-body').classList.toggle('quick', quick); var b = $('sg-body');
+    if (quick) { b.insertBefore($('sg-agree-w'), $('sg-getcode')); b.insertBefore($('sg-solo-note'), $('sg-privacy')); b.appendChild($('sg-privacy')); b.appendChild($('sg-read')); b.insertBefore($('sg-err'), $('sg-go').nextSibling); }
+    else { b.insertBefore($('sg-read'), $('sg-l-box')); b.insertBefore($('sg-solo-note'), $('sg-master-only')); b.insertBefore($('sg-agree-w'), $('sg-go')); b.insertBefore($('sg-privacy'), $('sg-go')); b.appendChild($('sg-err')); }
+  }
+  function sgWaiting() { return ((lastStudio && lastStudio.works) || []).filter(function (w) { return w.step && !w.step.signed && !justSigned[String(w.ref).toUpperCase()]; }).length; }
+  /* 0.10.8 (Paul, 3:23 PM): boxes first only while nothing changed since the artist's agreement: the same agreement version, and a schedule with exactly
+     these lines. If either differs, the page shows the schedule first again. After a change that artists have read, update SG_LINES. */
+  var SG_LINES = 'Agreement|Submission reference|Design title|Image|Products|Co-creators|Existing listings (Section 4.3)|Discount promotions already set up (Section 4.1(c))|Marketplaces|Version for the terms marked "Signed" (Section 13.2)|First showing';
+  function sgSame(r) {
+    var ag = lastStudio && lastStudio.agreement, v = ag && String(ag.version || ''); if (!v || v !== String(r.version || '')) return false;
+    return (r.schedules || []).length > 0 && r.schedules.every(function (t) { var k = String(t).replace(/\n+$/, '').split('\n').slice(1).filter(function (l) { return l.indexOf(': ') > 0; }).map(function (l) { return l.slice(0, l.indexOf(': ')); }); return k.join('|') === SG_LINES; });
+  }
+  var sgPrev = '';   // 0.10.8: the work just confirmed, while another one waits
   var sgKeep = false;   // 0.10.5: the schedule changed while the artist was signing, so the bar stays open
   function sgOpen() { var b = $('sign').hidden ? null : $('sg-box'); if (b) b.open = true; (b ? $('sign') : $('h-studio')).scrollIntoView({ block: 'start' }); if (b) $('sg-bar').focus({ preventScroll: true }); }
   function drawSign(r) {
-    sg = r; $('sg-box').open = r.kind === 'master' || sgKeep; sgKeep = false; $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = '';
+    sg = r; var prev = r.kind === 'master' ? '' : sgPrev; sgPrev = ''; $('sg-box').open = r.kind === 'master' || sgKeep || !!prev; sgKeep = false; sgOrder(r.kind !== 'master' && sgSame(r)); $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = '';
     var master = r.kind === 'master';
     $('sg-h').textContent = master ? 'Your agreement, version ' + (r.version || '') : 'Your Design Schedule';
     $('sg-sub2').textContent = (master ? 'Read and sign to show ' : r.works.length === 1 ? 'Read and confirm this work: ' : 'Read and confirm ' + r.works.length + ' works: ') + r.works.map(function (w) { return w.title; }).join(', ');   // 0.10.5
+    if (!master) { var more = sgWaiting() - r.works.length; if (prev) $('sg-sub2').textContent = prev + ' is confirmed. Next: ' + r.works.map(function (w) { return w.title; }).join(', '); if (more > 0) $('sg-sub2').textContent += '. ' + more + ' more after this.'; }   // 0.10.8
+    $('sg-works').hidden = !master && r.works.length === 1;
     $('sg-intro').textContent = master ? 'Please read the Tempered Tees Artist Agreement, version ' + (r.version || '') + '. It covers these works:' : 'Confirm the Design Schedule for this work. It adds the work to the agreement you signed:';
     $('sg-master-only').hidden = !master; ['sg-adult', 'sg-econsent', 'sg-solo'].forEach(function (id) { $(id).checked = false; }); $('sg-by').value = ''; $('sg-listings').value = 'None'; $('sg-promos').value = 'None'; $('sg-l-box').open = false; $('sg-p-box').open = false;   /* 0.8.0: most artists have none, so the boxes start with None. 0.9.0: closed, with a plus to open */
-    $('sg-agree-l').textContent = master ? 'I agree to the Tempered Tees Artist Agreement, version ' + (r.version || '') + ', and to the Design Schedules above.' : 'I confirm the Design Schedule above under the agreement I signed.';
+    $('sg-agree-l').textContent = master ? 'I agree to the Tempered Tees Artist Agreement, version ' + (r.version || '') + ', and to the Design Schedules above.' : 'I confirm the Design Schedule on this page under the agreement I signed.';
     $('sg-go').textContent = master ? 'Sign agreement' : 'Confirm Design Schedule';
     $('sg-works').innerHTML = r.works.map(function (w) { return '<li>' + esc(w.title) + '</li>'; }).join('');
     $('sg-name-wrap').hidden = !r.needsName; $('sg-name').value = ''; $('sg-code').value = ''; $('sg-agree').checked = false;
-    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-getcode').hidden = !!LINK; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); $('sg-sched-h').hidden = (r.schedules || []).length > 0 && r.schedules.every(function (t) { return /^\s*Design Schedule/i.test(String(t)); }); sgReady();   // 0.9.4 (fix list 10): each table already says Design Schedule
+    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-getcode').hidden = !!LINK; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); $('sg-sched-h').hidden = (r.schedules || []).length > 0 && r.schedules.every(function (t) { return /^\s*Design Schedule/i.test(String(t)); }); if (!master) { $('sg-sched-h').hidden = false; } $('sg-sched-h').textContent = master ? 'Design Schedule' : 'The full Design Schedule'; sgReady(); if (!LINK && $('sg-getcode').disabled) { $('sg-sent').hidden = false; $('sg-sent').textContent = 'Each work needs its own code. You can ask for the next one in about a minute.'; } if ($('sg-getcode').textContent === 'Resend code') $('sg-getcode').textContent = 'Get signing code'; if (prev) { sgOpen(); $('sr-status').textContent = $('sg-sub2').textContent; }   // 0.9.4 (fix list 10): each table already says Design Schedule
   }
   function sgReady() { $('sg-go').disabled = !(sg && $('sg-agree').checked && $('sg-solo').checked && (!!LINK || /^\d{6}$/.test($('sg-code').value.replace(/\D/g, ''))) && (!sg.needsName || ($('sg-name').value.trim().length >= 2 && $('sg-adult').checked && $('sg-econsent').checked && /^\d{4}$/.test($('sg-by').value.trim())))); }   // 0.7.0: the v1.23 boxes
   ['sg-solo', 'sg-adult', 'sg-econsent'].forEach(function (id) { $(id).addEventListener('change', sgReady); }); $('sg-by').addEventListener('input', sgReady);
@@ -465,7 +484,7 @@
       busy(b, false); if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } $('sg-err').textContent = r.error; return; }
       $('sg-sent').hidden = false; $('sg-sent').textContent = r.mailOn ? 'A signing code is on its way to your email. It works once, for 10 minutes.' : 'Test mode: no email is sent. Tempered Tees can read the code from the script log.';
       $('sg-code-wrap').hidden = false; $('sg-code').focus();
-      b.textContent = 'Resend code'; b.disabled = true; clearTimeout(sgWait); sgWait = setTimeout(function () { b.disabled = false; }, (r.resendAfter || 60) * 1000);
+      b.textContent = 'Resend code'; b.disabled = true; clearTimeout(sgWait); sgWait = setTimeout(function () { b.disabled = false; if ($('sg-code-wrap').hidden) $('sg-sent').hidden = true; }, (r.resendAfter || 60) * 1000);
     }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; });
   });
   $('sg-go').addEventListener('click', function () {
@@ -475,7 +494,7 @@
       listings: $('sg-listings').value, promos: $('sg-promos').value, browser: String(navigator.userAgent || '').slice(0, 300) }).then(function (r) {
       busy(b, false);
       if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } if (r.code === 'CHANGED') { $('sg-err').textContent = r.error; sgKeep = true; loadSign(); return; } $('sg-err').textContent = r.error; sgReady(); return; }
-      if (sg) sg.works.forEach(function (w) { justSigned[String(w.id).toUpperCase()] = true; });
+      if (sg) sg.works.forEach(function (w) { justSigned[String(w.id).toUpperCase()] = true; }); sgPrev = sg && sg.kind !== 'master' && sgWaiting() ? sg.works.map(function (w) { return w.title; }).join(', ') : '';
       if (lastStudio) drawStudio(lastStudio, true);
       $('sign').hidden = true; $('agr-foot').hidden = false; $('sg-done').hidden = false;   // 0.10.2: the thank-you stands above the works, where the next step is; the page then reloads the works
       $('sg-done').textContent = 'Signed. Thank you. Your next step is in the work below.' + (r.dateMailOn ? ' Your date will come by email from artists@temperedtees.com.' : '');
