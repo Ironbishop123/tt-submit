@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-5fRJgzzM+GOPqDGdQiXU+egs7kQjBof2h3H7bOEBiTk='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-6h1UJTcwLpxuvG0eu1xvxsxd7lacfddx29hyoSMpLjM='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.10.11 (Claude, Dec 16, 2026): review points of Forge and Gatekeeper on 0.10.10. The "something changed" line says confirm or sign, as the box does. The page never hides the signing box without a reason. Before a first agreement, a work says to sign the agreement. The signed text did not change. -->
+<!-- TT Studio page 0.10.14 (Claude, Dec 22, 2026): an artist with a selected work and no public name is asked for it on that work. Also (0.10.13): when the picture an artist already sent is big enough to print, using it is the first choice. The button names the exact picture, so an old page can never use another one (needs Studio script 0.11.2). Before: 0.10.11 (Claude, Dec 16, 2026): review points of Forge and Gatekeeper on 0.10.10. The "something changed" line says confirm or sign, as the box does. The page never hides the signing box without a reason. Before a first agreement, a work says to sign the agreement. The signed text did not change. -->
 <!-- TT Studio page 0.10.10 (Claude, Dec 16, 2026; Paul, 4:32 PM): the server forgets an opened agreement after 30 minutes. An artist who read longer and then signed saw the page reset with no reason, and nothing was signed. Now the page asks the server again by itself. If every word is the same, it signs with the same code and the same ticks. If something really changed, it shows the new text and says why. The signed text did not change. -->
 <!-- TT Studio page 0.10.9 (Claude, Dec 16, 2026): the review points of Forge and Gatekeeper on 0.10.4 to 0.10.8, and Paul, 3:40 PM: a work whose print file passed says plainly that one step is left. The boxes-first order now compares the whole standard text of the schedule, not only its labels. An upload no longer clears a half-filled signing box. The signed text did not change. -->
 <!-- TT Studio page 0.10.8 (Claude, Dec 16, 2026; Paul, 3:20 PM): for an artist who already signed, the boxes and buttons come first and the full Design Schedule stands below them. After one work is confirmed, the next one opens by itself and the bar says so. The first agreement keeps its order. The signed text did not change. -->
@@ -97,6 +97,8 @@
   @media (hover: none), (pointer: coarse) { .drop .row label.gold { display: inline-flex; align-items: center; min-height: 44px; } .cam-tip { display: block; } .step input[type=file][capture] { display: block; } .drop .row { gap: 10px 12px; } }
   .drop label:has(+ input:focus-visible) { outline: 2px solid var(--gold2); outline-offset: 2px; }
   @media (hover: none) { .drop .big, .drop .or { display: none; } .drop { border-style: solid; padding: 12px; } }
+  .nameask .link { min-height: 44px; }   /* 0.10.14 */
+  .drop.has { border-style: solid; border-color: var(--gold2); margin-bottom: 12px; } .drop.has .big { display: block; } .drop.has .gold { min-height: 44px; } .has-n { margin: 0; font-size: 15px; color: var(--muted); }   /* 0.10.12 */
   @media (prefers-reduced-motion: reduce) { .drop { transition: none; } }
   .bar { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; margin-top: 10px; position: relative; } .bar i { display: block; height: 100%; width: 0; background: var(--gold); transition: width .4s; }
   .bar { height: 6px; } .bar.go::after { content: ""; position: absolute; top: 0; left: -30%; width: 30%; height: 100%; background: linear-gradient(90deg, transparent, var(--gold2), transparent); animation: tt-sweep 1.6s ease-in-out infinite; }   /* 0.10.6 */
@@ -395,7 +397,7 @@
     $('n-shown').textContent = r.numbers.works_shown; $('n-sent').textContent = r.numbers.works_sent;
     $('works').innerHTML = r.works.length ? r.works.map(function (w) {
       var act = r.viewing ? '' : w.withdraw === 'requested' ? '<span class="tag">Withdrawal requested</span>' : w.withdraw === 'can' && !r.all_requested ? '<button class="link" type="button" data-wd="' + esc(w.ref) + '" data-t="' + esc(w.title) + '">Withdraw</button>' : '';
-      return '<div class="work"><div class="main"><div class="pic" data-pic="' + esc(w.ref) + '" role="img" aria-label="' + esc(w.title) + '"></div><div><div class="t">' + esc(w.title) + '</div><div class="s">' + esc(w.status) + (w.shown_on ? ' · ' + esc(longDay(w.shown_on)) : '') + (w.sent ? ' · sent ' + esc(w.sent) : '') + '</div>' + (r.viewing ? '' : stepHtml(w)) + '</div></div><div>' + act + '</div></div>';
+      return '<div class="work"><div class="main"><div class="pic" data-pic="' + esc(w.ref) + '" role="img" aria-label="' + esc(w.title) + '"></div><div><div class="t">' + esc(w.title) + '</div><div class="s">' + esc(w.status) + (w.shown_on ? ' · ' + esc(longDay(w.shown_on)) : '') + (w.sent ? ' · sent ' + esc(w.sent) : '') + '</div>' + (r.viewing ? '' : stepHtml(w) + nameAsk(r, w)) + '</div></div><div>' + act + '</div></div>';
     }).join('') : '<p class="muted">No works yet.</p>';
     pics(r.works);
     /* 0.9.0 (Paul, 10:30 PM): the signed agreement line lives at the foot of the page, out of the way */
@@ -588,7 +590,8 @@
     if (!$('p-dn-field').hidden) body.display_name = $('p-dn').value;   /* 0.6.3 (L-166): sent only while the box shows */
     call('saveProfile', body).then(function (r) {
       busy(b, false); if (!r.ok) { if (r.code === 'SIGNED_OUT') { signOutHere(); return; } $('e-prof').textContent = r.error; return; }
-      drawProfile(r); $('ok-prof').textContent = r.unchanged ? 'No changes to save.' : 'Saved. Tempered Tees checks changes before they show on your page.';
+      drawProfile(r); if (lastStudio) { lastStudio.profile = r.profile || lastStudio.profile; lastStudio.name_shown = r.name_shown || lastStudio.name_shown; } if ((r.profile || {}).display_name) Array.prototype.forEach.call(document.querySelectorAll('[data-nameask]'), function (x) { x.remove(); });
+      $('ok-prof').textContent = r.unchanged ? 'No changes to save.' : 'Saved. Tempered Tees checks changes before they show on your page.';
     }, function () { busy(b, false); $('e-prof').textContent = 'That did not go through. Try again.'; });
   });
   /* ---------- 0.9.0: the next step and the print file for each selected work (Paul, Dec 10, 7:53 to 8:05 PM) ----------
@@ -596,6 +599,12 @@
   var SPEC = 'A PNG or a JPG, 3600 x 4800 px (12 x 16 in) at 300 DPI. Never under 1800 x 2400 px (150 DPI). Up to 200 MB.';
   /* 0.9.7 (fix list 12): the works signed in this visit. The card changes the moment the server accepts the signature, before the page reloads. */
   var justSigned = {}, lastStudio = null;
+  /* 0.10.14: the shop needs a public name. An artist with a selected work and no name yet is asked once, on the first such work, not only in the form at the bottom of the page. */
+  function nameAsk(r, w) {
+    var f = (r.works || []).filter(function (x) { return x.step; })[0];
+    if (!f || f.ref !== w.ref || !(Number((r.name_shown || {}).missing) > 0) || (r.profile || {}).display_name) return '';
+    return '<div class="step nameask" data-nameask><p>Which name should we show with your work? It can be your artist name.</p><button class="link" type="button" data-toname>Add the name</button></div>';
+  }
   function stepHtml(w) {
     var s = w.step; if (!s) return '';
     if (!s.signed && justSigned[String(w.ref).toUpperCase()]) { s = Object.assign({}, s); s.signed = true; }
@@ -609,8 +618,10 @@
       h += '<p>' + (s.signed ? 'Next: send your print file. Your day comes once our launch date is final.' : 'Two steps left: ' + DS + ' at the top of this page, and send your print file. Your day comes once our launch date is final.') + '</p>';
       h += sgB;
       if (p && p.state === 'fail') h += '<p class="err">Your last file did not pass: ' + esc(p.note) + '</p>';
+      /* 0.10.12: when the picture they already sent is big enough to print, that is the first choice, not a small link under the upload */
+      if (s.can_upload && s.can_use_submitted) h += '<div class="drop has"><p class="big">The picture you already sent is big enough to print</p><p class="has-n">It prints at about ' + esc(s.submitted_dpi) + ' DPI.' + (Number(s.submitted_dpi) < 300 ? ' 300 DPI prints sharpest, so send a larger file if you have one.' : '') + '</p><div class="row"><button class="gold" type="button" data-use="' + ref + '" data-code="' + esc(s.submitted_code || '') + '">Use the picture I already sent</button></div></div><p class="muted">Or send another file.</p>';
       if (s.can_upload) h += '<p class="muted">' + SPEC + '</p><div class="drop" data-drop="' + ref + '"><p class="big">Drop your file here</p><p class="or">or</p><div class="row"><label class="gold" style="margin:0;cursor:pointer;color:#1a1408;letter-spacing:.08em" for="pf-' + ref + '">Choose file</label><input type="file" id="pf-' + ref + '" accept="image/png,image/jpeg,.png,.jpg,.jpeg" data-pf="' + ref + '"><label class="gold cam" for="cam-' + ref + '">Take a photo</label><input type="file" id="cam-' + ref + '" accept="image/jpeg" capture="environment" data-pf="' + ref + '">' +
-        (s.can_use_submitted ? '<button class="link" type="button" data-use="' + ref + '">Use the image I already sent (' + s.submitted_dpi + ' DPI)</button>' : '') + '</div><p class="cam-tip">For a photo: lay your art flat in even light, and fill the frame.</p></div><div class="pf-pick" id="pk-' + ref + '" hidden></div><div class="bar" id="pb-' + ref + '" hidden><i></i></div><p class="muted" id="pm-' + ref + '" role="status"></p><p class="err" id="pe-' + ref + '" role="alert"></p>';
+        '</div><p class="cam-tip">For a photo: lay your art flat in even light, and fill the frame.</p></div><div class="pf-pick" id="pk-' + ref + '" hidden></div><div class="bar" id="pb-' + ref + '" hidden><i></i></div><p class="muted" id="pm-' + ref + '" role="status"></p><p class="err" id="pe-' + ref + '" role="alert"></p>';
     }
     return '<div class="step">' + h + '</div>';
   }
@@ -699,8 +710,9 @@
   ['dragover', 'drop'].forEach(function (ev) { window.addEventListener(ev, function (e) { if (e.dataTransfer && Array.prototype.indexOf.call(e.dataTransfer.types || [], 'Files') >= 0 && !(e.target.closest && e.target.closest('[data-drop]'))) e.preventDefault(); }); });
   $('works').addEventListener('click', function (e) {
     if (e.target.closest('[data-sgopen]')) { sgOpen(); return; }
+    if (e.target.closest('[data-toname]')) { $('p-dn-field').scrollIntoView({ block: 'center' }); $('p-dn').focus({ preventScroll: true }); return; }   // 0.10.14
     var u = e.target.closest('[data-use]'); if (!u) return; var ref = u.dataset.use; u.disabled = true; pfMsg(ref, 'Checking…');
-    call('printUseSubmitted', { token: token, ref: ref }).then(function (r) { if (!r.ok) { u.disabled = false; if (r.code === 'SIGNED_OUT') { signOutHere(); return; } pfMsg(ref, r.error, true); return; } pfDone(r); }, function () { u.disabled = false; pfMsg(ref, 'That did not go through. Try again.', true); });
+    call('printUseSubmitted', { token: token, ref: ref, code: u.dataset.code || '' }).then(function (r) { if (!r.ok) { u.disabled = false; if (r.code === 'SIGNED_OUT') { signOutHere(); return; } pfMsg(ref, r.error, true); return; } pfDone(r); }, function () { u.disabled = false; pfMsg(ref, 'That did not go through. Try again.', true); });
   });
   $('works').addEventListener('click', function (e) { var b = e.target.closest('[data-wd]'); if (b) ask({ scope: 'one', ref: b.dataset.wd }, 'Ask Tempered Tees to withdraw "' + b.dataset.t + '"?'); });
   /* 0.9.8 (Paul, Dec 15, 1:37 AM): hand the known details to the submit page (same site, this tab only). It reads them once and removes them. */
