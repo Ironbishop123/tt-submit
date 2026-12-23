@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-PwWrOZVbIKO32FAQq1/HaxLXhQ5mtyo5aai91+uIgLI='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-SFt/V5aP2IrCsJH45GXyU2kngUjUiMp5fcAFMNMyN/E='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.10.15 (Claude and ChatGPT, Dec 22, 2026; Paul, 7:07 PM: the studio must be complete and work for artists). A slow or lost connection no longer loses the artist: the email link, the studio, the signature and the file are each looked up again before the page says that something failed. A short server error no longer signs anyone out. A finished work says that the artist's part is complete. A work with an open background question says so (needs Studio script file 6, 0.11.3). A help line. The pay words follow agreement v1.24, 5.5 and 5.6. -->
+<!-- TT Studio page 0.10.16 (Claude, Dec 22, 2026): a new email link pasted into a tab that already shows a studio hides that studio at once and starts fresh. Before:
+     TT Studio page 0.10.15 (Claude and ChatGPT, Dec 22, 2026; Paul, 7:07 PM: the studio must be complete and work for artists). A slow or lost connection no longer loses the artist: the email link, the studio, the signature and the file are each looked up again before the page says that something failed. A short server error no longer signs anyone out. A finished work says that the artist's part is complete. A work with an open background question says so (needs Studio script file 6, 0.11.3). A help line. The pay words follow agreement v1.24, 5.5 and 5.6. -->
 <!-- TT Studio page 0.10.14 (Claude, Dec 22, 2026): an artist with a selected work and no public name is asked for it on that work. Also (0.10.13): when the picture an artist already sent is big enough to print, using it is the first choice. The button names the exact picture, so an old page can never use another one (needs Studio script 0.11.2). Before: 0.10.11 (Claude, Dec 16, 2026): review points of Forge and Gatekeeper on 0.10.10. The "something changed" line says confirm or sign, as the box does. The page never hides the signing box without a reason. Before a first agreement, a work says to sign the agreement. The signed text did not change. -->
 <!-- TT Studio page 0.10.10 (Claude, Dec 16, 2026; Paul, 4:32 PM): the server forgets an opened agreement after 30 minutes. An artist who read longer and then signed saw the page reset with no reason, and nothing was signed. Now the page asks the server again by itself. If every word is the same, it signs with the same code and the same ticks. If something really changed, it shows the new text and says why. The signed text did not change. -->
 <!-- TT Studio page 0.10.9 (Claude, Dec 16, 2026): the review points of Forge and Gatekeeper on 0.10.4 to 0.10.8, and Paul, 3:40 PM: a work whose print file passed says plainly that one step is left. The boxes-first order now compares the whole standard text of the schedule, not only its labels. An upload no longer clears a half-filled signing box. The signed text did not change. -->
@@ -634,6 +635,7 @@
     var p = s.print, h = '', ref = esc(w.ref);
     var DS = lastStudio && lastStudio.agreement ? 'confirm the Design Schedule for this work' : 'sign your agreement, with the Design Schedule for this work,';   // 0.10.9
     var sgB = !s.signed && $('viewing').hidden ? '<button class="gold" type="button" hidden data-sgopen="' + esc(w.ref) + '" style="margin:0 0 14px">Read and sign</button>' : '';   // 0.10.5
+    if (p && p.state === 'checking') return '<div class="step"><p>' + esc(p.note) + '</p>' + (s.bg === 'asked' ? '<p>We asked you by email how the background or frame of this work should print. Please reply to that email.</p>' : '') + (s.signed ? '' : '<p>One step for you: ' + DS + ' at the top of this page. It is separate from the print file.</p>') + sgB + '</div>';   // 0.10.16 (ChatGPT): two files, or one that needs a look. Ours to do: no upload, not "passed", nothing about a date
     if (p && p.state === 'pass') h += '<p class="ok">Print file: ' + esc(p.note) + '</p>';
     var ask = s.bg === 'asked' ? '<p>We asked you by email how the background or frame of this work should print. ' + (p && p.state === 'pass' ? 'Please reply to that email.' : 'Please reply to that email first, so the right file gets printed.') + '</p>' : '';   // 0.10.15 (needs script 0.11.3)
     if (p && p.state === 'pass') h += (s.signed && !ask ? '<p>' + (nameAsk(lastStudio || {}, w) ? 'One thing left: the name, just below.' : 'Your part is complete.') + ' We\'ll email you your Spotlight date at least 14 days ahead.</p>' : '') + ask + (s.signed ? '' : '<p>One step left: ' + DS + ' at the top of this page. It is separate from the print file.</p>') + sgB + '<p class="muted">Need to change the file? Email artists@temperedtees.com.</p>';
@@ -656,8 +658,8 @@
   function pngSize(buf) { var b = new Uint8Array(buf), sig = [137, 80, 78, 71, 13, 10, 26, 10]; if (b.length < 24) return null; for (var i = 0; i < 8; i++) if (b[i] !== sig[i]) return null; if (String.fromCharCode(b[12], b[13], b[14], b[15]) !== 'IHDR') return null; var v = new DataView(buf); return { w: v.getUint32(16), h: v.getUint32(20) }; }
   function b64(buf) { var b = new Uint8Array(buf), out = '', n = 0x8000; for (var i = 0; i < b.length; i += n) out += String.fromCharCode.apply(null, b.subarray(i, i + n)); return btoa(out); }
   function pfMsg(ref, m, err) { var a = $('pm-' + ref), e = $('pe-' + ref); if (a) a.textContent = err ? '' : m; if (e) e.textContent = err ? m : ''; }
-  function fileLeft() { return ((lastStudio && lastStudio.works) || []).some(function (w) { return w.step && !w.step.date && !(w.step.print && w.step.print.state === 'pass'); }); }
-  function pfDone(r) { if (!r.ok) throw r; drawStudio(r, !$('sign').hidden); if (!$('sg-done').hidden && !fileLeft()) $('sg-done').textContent = 'Signed. Thank you.';   /* 0.10.9: what the artist ticked or typed above stays */ if (r.print_done) { var ok = r.print_done.state === 'pass'; $('sr-status').textContent = ok ? 'Print file passed.' : 'Print file did not pass.'; } }
+  function fileLeft() { return ((lastStudio && lastStudio.works) || []).some(function (w) { return w.step && !w.step.date && !(w.step.print && (w.step.print.state === 'pass' || w.step.print.state === 'checking')); }); }
+  function pfDone(r) { if (!r.ok) throw r; drawStudio(r, !$('sign').hidden); if (!$('sg-done').hidden && !fileLeft()) $('sg-done').textContent = 'Signed. Thank you.';   /* 0.10.9: what the artist ticked or typed above stays */ if (r.print_done) { var st = r.print_done.state; $('sr-status').textContent = st === 'pass' ? 'Print file passed.' : st === 'checking' ? r.print_done.note : 'Print file did not pass.'; } }
   function leftFor(ms) { var s = Math.ceil(ms / 1000); return s > 90 ? 'about ' + Math.round(s / 60) + ' minutes left' : s > 50 ? 'about a minute left' : 'about ' + Math.max(5, Math.ceil(s / 5) * 5) + ' seconds left'; }   // 0.10.6: from the time the parts so far took
   /* 0.10.15: an answer got lost on the way. Look at the work first: if its file arrived and passed, show that; if not, say so. */
   function pfLook(ref, no) {
@@ -666,7 +668,7 @@
     return twice('me', { token: token }).then(function (r) {
       if (!r.ok && r.code === 'SIGNED_OUT') { ended(); return; }
       var p = r.ok ? one(r) : null;
-      if (p && p.state === 'pass') { r.print_done = { ref: ref, state: 'pass' }; pfDone(r); return; }
+      if (p && (p.state === 'pass' || p.state === 'checking')) { r.print_done = { ref: ref, state: p.state, note: p.note }; pfDone(r); return; }
       if (p && JSON.stringify(p) !== JSON.stringify(was)) { drawStudio(r, !$('sign').hidden); $('sr-status').textContent = 'Print file did not pass.'; return; }   // it arrived and was refused: the work shows the reason
       if (r.ok) no('Your file did not arrive. Please choose it again.', true); else no(LOOK, false);
     }, function () { no(LOOK, false); });
@@ -806,6 +808,13 @@
       token = r.token; admin = !!r.admin; store('tt_st', token, false);   /* 0.9.6 (Claude, Dec 14): this tab only, so a shared computer does not stay signed in; the email link opens the studio again */ openStudio();
     }, function () { stuck(openLink); });
   }
+  /* 0.10.16 (ChatGPT): only the part after # changes when a new link is pasted into this tab, so the browser does not load the page again. The studio on the screen can belong to another artist.
+     So it is hidden at once, the older sign-in ends in this browser, and the page loads again with the new link. Answers that are still on their way end with the old page. */
+  window.addEventListener('hashchange', function () {
+    if (!/^#k=L1\.[A-Za-z0-9_.-]+$/.test(location.hash || '')) return;
+    document.documentElement.style.display = 'none'; token = ''; lastStudio = null; store('tt_st', null); try { sessionStorage.removeItem('tt_lk'); } catch (e) {}
+    location.reload();
+  });
   var hk = /^#k=(L1\.[A-Za-z0-9_.-]+)$/.exec(location.hash || '');
   try { LINK = hk ? hk[1] : (sessionStorage.getItem('tt_lk') || ''); } catch (e) { LINK = hk ? hk[1] : ''; }
   if (hk) {
