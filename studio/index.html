@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-IRlqxEFEGmAHJ2VkE2Go1DPwQWZp+lVHnzaY3illMRU='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-xj4SAodmSG+lDEAUTqDKs8tmwNlpo8bWi2IoVzMHlqk='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.10.18 (Claude, Dec 26, 2026; needs script 0.11.5): a work with a locked day also shows the line that is added to its signed Design Schedule: when it was signed, when the day was added. The signed text never changes. Before:
+<!-- TT Studio page 0.10.19 (Claude, Dec 27, 2026; an artist pressed Sign with one item open and nothing happened): the Sign button always answers. It names what is still needed, marks each item and goes to the first one. Nothing is sent before all of them are done. The words that are signed did not change. No script change. Before:
+     TT Studio page 0.10.18 (Claude, Dec 26, 2026; needs script 0.11.5): a work with a locked day also shows the line that is added to its signed Design Schedule: when it was signed, when the day was added. The signed text never changes. Before:
      TT Studio page 0.10.17 (Claude, Dec 26, 2026; found by ChatGPT and Arthur): a statement shows its own month. A last payment that also holds later sales or refunds shows them on their own line, so the total is what we pay. When our records cannot say which works were on hold in a past month, it says that. Needs console 2.2.88; with an older console nothing changes.
      TT Studio page 0.10.16 (Claude, Dec 22, 2026): a new email link pasted into a tab that already shows a studio hides that studio at once and starts fresh. Before:
      TT Studio page 0.10.15 (Claude and ChatGPT, Dec 22, 2026; Paul, 7:07 PM: the studio must be complete and work for artists). A slow or lost connection no longer loses the artist: the email link, the studio, the signature and the file are each looked up again before the page says that something failed. A short server error no longer signs anyone out. A finished work says that the artist's part is complete. A work with an open background question says so (needs Studio script file 6, 0.11.3). A help line. The pay words follow agreement v1.24, 5.5 and 5.6. -->
@@ -46,6 +47,7 @@
   .ro p { white-space: pre-wrap; }
   a.more { display: inline-flex; align-items: center; min-height: 44px; box-sizing: border-box; text-decoration: none; margin-top: 0; }   /* 0.9.8 */
   .gold:disabled { opacity: .5; cursor: default; }
+  .sg-need-it { outline: 2px solid #f0864a; outline-offset: 1px; border-radius: 6px; } .sg-need-it::after { content: "Needed"; color: #f0864a; font-weight: 600; margin-left: auto; padding-left: 8px; }   /* 0.10.19 */
   .link { background: none; border: 0; color: var(--muted); text-decoration: underline; padding: 0 2px; font-size: 14px; min-height: 44px; display: inline-flex; align-items: center; vertical-align: middle; cursor: pointer; }   /* 0.9.4 (Claude, Dec 14; Proving Ground): every text button is at least 44 px tall to tap (was 22 px) */
   .nums { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; }
   .num { border: 1px solid var(--line); border-radius: 10px; padding: 14px; } .num b { display: block; font-size: 28px; font-family: Georgia, serif; font-weight: 500; color: var(--gold2); } .num span { font-size: 13px; color: var(--muted); }
@@ -222,7 +224,7 @@
         <div class="field" id="sg-code-wrap" hidden><label for="sg-code">Signing code</label><input type="text" id="sg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
         <label class="keep" id="sg-agree-w" for="sg-agree"><input type="checkbox" id="sg-agree"> <span id="sg-agree-l">I agree</span></label>
         <p class="muted" id="sg-privacy">How we handle your personal data: <a href="https://submit.temperedtees.com/privacy-artists/" target="_blank" rel="noopener">Tempered Tees Onboarding Privacy Notice, v1.0</a> (Section 10.3).</p>
-        <button class="gold" id="sg-go" type="button" disabled>Sign agreement</button>
+        <button class="gold" id="sg-go" type="button">Sign agreement</button>
         <p class="err" id="sg-err" role="alert"></p>
       </div></details>
     </section>
@@ -499,7 +501,7 @@
   function sgOpen() { var b = $('sign').hidden ? null : $('sg-box'); if (b) b.open = true; (b ? $('sign') : $('h-studio')).scrollIntoView({ block: 'start' }); if (b) $('sg-bar').focus({ preventScroll: true }); }
   function drawSign(r) {
     if (!Array.isArray(r.schedules) || !Array.isArray(r.works) || !r.works.length) return;   // 0.10.11: never a box without its schedule
-    sg = r; var prev = r.kind === 'master' ? '' : sgPrev; sgPrev = ''; $('sg-box').open = r.kind === 'master' || sgKeep || !!prev; sgKeep = false; sgOrder(r.kind !== 'master' && sgSame(r)); $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; $('sg-err').textContent = ''; sgMarks();
+    sg = r; var prev = r.kind === 'master' ? '' : sgPrev; sgPrev = ''; $('sg-box').open = r.kind === 'master' || sgKeep || !!prev; sgKeep = false; sgOrder(r.kind !== 'master' && sgSame(r)); $('sign').hidden = false; $('sg-body').hidden = false; $('sg-done').hidden = true; sgAsked = false; sgShow([]); $('sg-err').textContent = ''; sgMarks();
     var master = r.kind === 'master';
     $('sg-h').textContent = master ? 'Your agreement, version ' + (r.version || '') : 'Your Design Schedule';
     $('sg-sub2').textContent = (master ? 'Read and sign to show ' : r.works.length === 1 ? 'Read and confirm this work: ' : 'Read and confirm ' + r.works.length + ' works: ') + r.works.map(function (w) { return w.title; }).join(', ');   // 0.10.5
@@ -513,11 +515,34 @@
     $('sg-name-wrap').hidden = !r.needsName; $('sg-name').value = ''; $('sg-code').value = ''; $('sg-agree').checked = false;
     $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-getcode').hidden = !!LINK; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); $('sg-sched-h').hidden = (r.schedules || []).length > 0 && r.schedules.every(function (t) { return /^\s*Design Schedule/i.test(String(t)); }); if (!master) { $('sg-sched-h').hidden = false; } $('sg-sched-h').textContent = master ? 'Design Schedule' : 'The full Design Schedule'; sgReady(); if (!LINK && $('sg-getcode').disabled) { $('sg-sent').hidden = false; $('sg-sent').textContent = 'Each work needs its own signing code. You can get the code for this work in about a minute.'; } if ($('sg-getcode').textContent === 'Resend code') $('sg-getcode').textContent = 'Get signing code'; if (prev) { sgOpen(); $('sr-status').textContent = $('sg-sub2').textContent; }   // 0.9.4 (fix list 10): each table already says Design Schedule
   }
-  function sgReady() { $('sg-go').disabled = !(sg && $('sg-agree').checked && $('sg-solo').checked && (!!LINK || /^\d{6}$/.test($('sg-code').value.replace(/\D/g, ''))) && (!sg.needsName || ($('sg-name').value.trim().length >= 2 && $('sg-adult').checked && $('sg-econsent').checked && /^\d{4}$/.test($('sg-by').value.trim())))); }   // 0.7.0: the v1.23 boxes
-  ['sg-solo', 'sg-adult', 'sg-econsent'].forEach(function (id) { $(id).addEventListener('change', sgReady); }); $('sg-by').addEventListener('input', sgReady);
+  /* 0.10.19: what is still needed, in the order of the page. Empty = it can be sent. The server checks all of it again. */
+  function sgNeeds() {
+    if (!sg) return [];
+    var n = [], add = function (ok, id, say) { if (!ok) n.push([id, say]); }, asked = !$('sg-code-wrap').hidden;
+    add($('sg-solo').checked, 'sg-solo', 'check "I made each work listed here alone"');
+    if (sg.needsName) {
+      add($('sg-name').value.trim().length >= 2, 'sg-name', 'type your full legal name');
+      add($('sg-adult').checked, 'sg-adult', 'check "I am 18 or older today"');
+      add(/^\d{4}$/.test($('sg-by').value.trim()), 'sg-by', 'type the year you were born, all 4 digits');
+      add($('sg-econsent').checked, 'sg-econsent', 'check the box about signing electronically');
+    }
+    add(!!LINK || /^\d{6}$/.test($('sg-code').value.replace(/\D/g, '')), asked ? 'sg-code' : 'sg-getcode', asked ? 'type the 6-digit signing code from your email' : 'press "Get signing code", then type the code from your email');
+    add($('sg-agree').checked, 'sg-agree', sg.kind === 'master' ? 'check "I agree to the Tempered Tees Artist Agreement"' : 'check "I confirm the Design Schedule"');
+    return n;
+  }
+  var sgAsked = false, SG_ITEMS = ['sg-solo', 'sg-name', 'sg-adult', 'sg-by', 'sg-econsent', 'sg-code', 'sg-agree'];
+  function sgShow(n) {   // marks the open items and names them next to the button
+    var ids = n.map(function (x) { return x[0]; }), master = sg && sg.kind === 'master', first = master ? 'Not signed yet. ' : 'Not confirmed yet. ';
+    SG_ITEMS.forEach(function (id) { var on = ids.indexOf(id) >= 0; document.querySelector('label[for="' + id + '"]').classList.toggle('sg-need-it', on); if (on) $(id).setAttribute('aria-invalid', 'true'); else $(id).removeAttribute('aria-invalid'); });
+    var say = n.length ? first + 'Still needed: ' + n.map(function (x) { return x[1]; }).join('; ') + '.' : sgAsked ? first + 'Everything is filled in. Press "' + $('sg-go').textContent + '".' : '';
+    if ($('sg-err').textContent !== say) $('sg-err').textContent = say;
+  }
+  function sgReady() { if (!$('sg-go').dataset.label) $('sg-go').disabled = false; }   // off only while a signature is on its way
+  function sgEdit() { sgReady(); if (sgAsked) sgShow(sgNeeds()); }   // after a first press, the list gets shorter as the artist fills it in
+  ['sg-solo', 'sg-adult', 'sg-econsent'].forEach(function (id) { $(id).addEventListener('change', sgEdit); }); $('sg-by').addEventListener('input', sgEdit);
   ['sg-listings', 'sg-promos'].forEach(function (id) { $(id).addEventListener('input', function () { if (sg) $('sg-sched').innerHTML = sgSched(); }); });
-  $('sg-name').addEventListener('input', function () { if (sg) $('sg-doc').innerHTML = sgText(); sgReady(); });
-  $('sg-code').addEventListener('input', sgReady); $('sg-agree').addEventListener('change', sgReady);
+  $('sg-name').addEventListener('input', function () { if (sg) $('sg-doc').innerHTML = sgText(); sgEdit(); });
+  $('sg-code').addEventListener('input', sgEdit); $('sg-agree').addEventListener('change', sgEdit);
   $('sg-getcode').addEventListener('click', function () {
     var b = $('sg-getcode'); $('sg-err').textContent = ''; busy(b, true, 'Sending…');
     call('signCode', { token: token }).then(function (r) {
@@ -527,7 +552,11 @@
       b.textContent = 'Resend code'; b.disabled = true; clearTimeout(sgWait); sgWait = setTimeout(function () { b.disabled = false; if ($('sg-code-wrap').hidden) $('sg-sent').hidden = true; }, (r.resendAfter || 60) * 1000);
     }, function () { busy(b, false); $('sg-err').textContent = 'That did not go through. Try again.'; });
   });
-  $('sg-go').addEventListener('click', function () { sgSend(false); });
+  $('sg-go').addEventListener('click', function () {
+    var n = sgNeeds(); if (!sg) return;
+    if (n.length) { sgAsked = true; sgShow(n); var f = $(n[0][0]); f.focus({ preventScroll: true }); f.scrollIntoView({ block: 'center' }); return; }
+    sgAsked = false; sgShow([]); sgSend(false);
+  });
   function sgSend(again) {   // again: the second try, after the server forgot what it had shown (30 minutes)
     var b = $('sg-go'), whole = sgWhole(sg); $('sg-err').textContent = ''; if (!again) busy(b, true, 'Signing…');
     call('sign', { token: token, k: LINK, code: $('sg-code').value.replace(/\D/g, ''), legalName: sg.needsName ? $('sg-name').value : '', agree: $('sg-agree').checked, doc: sg.doc, sched: sg.sched,
