@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-1ATbQj0hT3+Bnok9QcUzR/JS30Ju/hQeg5zVYcXycx8='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-PcYoD+5G/tWbBWm24CsCPAfT017fdk8voXtTCOGe/SI='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.10.20 (Claude, Dec 27, 2026; Paul, 12:53 PM: every possible fail path is told to the artist): signing never ends without a clear answer. A bad name, year or answer is named before anything is sent. An email link that ran out leads to a signing code. An unclear answer is looked up before the page says what happened. A slow answer, a lost connection and a fault in the page each have their own words. If the page does not start at all, a line says so. The words that are signed did not change. No script change. Before:
+<!-- TT Studio page 0.10.21 (Claude, Dec 27, 2026; Paul, 1:55 PM: the studio showed first and the agreement came in later): the page asks for the works and the agreement at the same time, and opens the studio with the agreement in place. When the agreement is slow, a line holds its place. The words that are signed did not change. No script change. Before:
+     TT Studio page 0.10.20 (Claude, Dec 27, 2026; Paul, 12:53 PM: every possible fail path is told to the artist): signing never ends without a clear answer. A bad name, year or answer is named before anything is sent. An email link that ran out leads to a signing code. An unclear answer is looked up before the page says what happened. A slow answer, a lost connection and a fault in the page each have their own words. If the page does not start at all, a line says so. The words that are signed did not change. No script change. Before:
      TT Studio page 0.10.19 (Claude, Dec 27, 2026; an artist pressed Sign with one item open and nothing happened): the Sign button always answers. It names what is still needed, marks each item and goes to the first one. Nothing is sent before all of them are done. The words that are signed did not change. No script change. Before:
      TT Studio page 0.10.18 (Claude, Dec 26, 2026; needs script 0.11.5): a work with a locked day also shows the line that is added to its signed Design Schedule: when it was signed, when the day was added. The signed text never changes. Before:
      TT Studio page 0.10.17 (Claude, Dec 26, 2026; found by ChatGPT and Arthur): a statement shows its own month. A last payment that also holds later sales or refunds shows them on their own line, so the total is what we pay. When our records cannot say which works were on hold in a past month, it says that. Needs console 2.2.88; with an older console nothing changes.
@@ -203,6 +204,7 @@
     <p class="muted" id="viewing" hidden>Tempered Tees view of this artist's studio. <button class="link" id="b-admin-back" type="button">Back to all artists</button></p>
     <h1 id="h-studio">Your studio</h1>
     <p id="who"></p>
+    <div class="panel" id="sg-wait" role="status" hidden><p style="margin:0">Loading what you need to sign. One moment, please wait here.</p><div class="load-bar" aria-hidden="true"><i></i></div></div>   <!-- 0.10.21 -->
     <p class="err" id="sg-miss" role="alert" hidden>Your agreement did not load. <button class="link" id="sg-again" type="button">Try again</button> If it keeps happening, email artists@temperedtees.com.</p>
     <!-- 0.6.0 (L-155): the agreement panel. Hidden unless the server says there is something to sign. -->
     <section class="panel sign" id="sign" hidden aria-labelledby="sg-h">
@@ -404,14 +406,19 @@
 
   // 0.5.3 (Forge 0.5.2 N1): for an admin with no works the loading card (and its 6 s "Still working" line) stays up until the admin page is ready.
   function notNow(noAdmin) { if (lastStudio && !$('v-studio').hidden) { if (!$('sg-done').hidden) $('sg-done').textContent += ' Reload the page to see everything.'; return; } stuck(function () { loading(); openStudio(noAdmin); }); }   // 0.10.15: a studio that is already open stays open
+  /* 0.10.21: asks what there is to sign. now = the answer, once it is here; job = the promise of it. Never fails: no answer is an empty one. */
+  function sgStart() { var g = { now: null }; g.job = twice('signInfo', { token: token }).then(function (r) { return { r: r }; }, function () { return { r: null }; }).then(function (x) { g.now = x; return x; }); return g; }
   function openStudio(noAdmin) {
+    var tk = token, got = $('v-studio').hidden ? sgStart() : null;   // the first opening asks for both at once
     call('me', { token: token }).then(function (r) {
       if (!r.ok) { if (r.code === 'SIGNED_OUT') { loaded(); ended(); } else notNow(noAdmin); return; }   // 0.10.15: only a sign-in that really ended signs out
       admin = !!r.admin; if (admin && !r.works.length && !noAdmin) { openAdmin(true); return; }
-      loaded(); drawStudio(r);
+      var open = false, draw = function () { if (open || tk !== token) return; open = true; clearTimeout(late); loaded(); drawStudio(r, false, got); }, late = 0;
+      if (!got || got.now || r.viewing || !sgOpenIn(r.works)) { draw(); return; }
+      $('load-line').textContent = 'Opening your agreement.'; late = setTimeout(draw, 8000); got.job.then(draw).catch(function () { notNow(noAdmin); });   // at most 8 seconds more, then the studio opens with a line in the place of the agreement
     }, function () { notNow(noAdmin); });   // 0.4.1 (Forge N3): a slow network keeps the saved sign-in
   }
-  function drawStudio(r, noSign) {   // noSign: redraw what is here without asking the server what is left to sign
+  function drawStudio(r, noSign, got) {   // noSign: redraw what is here without asking the server what is left to sign
     if (!r.viewing) lastStudio = r;
     show('v-studio'); $('viewing').hidden = !r.viewing; $('b-to-admin').hidden = !admin || r.viewing;
     $('h-studio').textContent = r.viewing ? (r.name || 'Artist') : 'Your studio';
@@ -429,15 +436,21 @@
     $('visitor').hidden = !r.visitor_url || r.viewing; if (r.visitor_url) $('visitor').href = r.visitor_url;
     drawProfile(r);
     if (r.viewing || !r.agreement) $('pay').hidden = true; else loadPay();   // 0.10.0: only for the artist, only after signing
-    if (r.viewing) { $('sign').hidden = true; $('sg-miss').hidden = true; } else if (!noSign) loadSign(); else sgMarks();
+    if (r.viewing) { $('sign').hidden = true; $('sg-miss').hidden = true; } else if (!noSign) loadSign('', got); else sgMarks();
   }
   /* 0.6.0 (L-155): signing. The server decides everything (what to sign, the text, the works); the page only shows it.
      After Sign the page says "Signed. Thank you." The date comes later, by email, from the console (never from this page). */
   var sg = null, sgWait = 0;
-  function loadSign(why) {
+  function loadSign(why, got) {
     $('sign').hidden = true; $('sg-miss').hidden = true; sgMarks(); var tk = token;
     var miss = function (r) { if (tk !== token || $('v-studio').hidden) return; if (r && r.code === 'SIGNED_OUT') { ended(); return; } $('sg-miss').hidden = !sgWaiting(); };   // 0.10.15: a work that says "sign at the top" always finds something at the top
-    twice('signInfo', { token: token }).then(function (r) { if (r && r.ok && r.available) { drawSign(r); if (why) { sgOpen(); $('sg-err').textContent = why; $('sr-status').textContent = why; } } else if (why) sgStop(r); else miss(r); }, function () { if (why) sgStop(null); else miss(null); });
+    var use = function (x) {
+      if (tk !== token) return; var r = x.r; $('sg-wait').hidden = true;
+      if (r && r.ok && r.available) { drawSign(r); if ($('sign').hidden) { if (why) sgStop(null); else miss(null); return; } if (why) { sgOpen(); $('sg-err').textContent = why; $('sr-status').textContent = why; } }
+      else if (why) sgStop(r); else miss(r);
+    };
+    if (got && got.now) { use(got.now); return; }   // 0.10.21: drawn together with the works
+    $('sg-wait').hidden = !(why || sgWaiting()); (got || sgStart()).job.then(use);
   }
   $('sg-again').addEventListener('click', function () { loadSign(); });
   function sgStop(r) {   // 0.10.11: the box never goes away without a reason
@@ -482,7 +495,8 @@
     if (quick) { b.insertBefore($('sg-agree-w'), $('sg-getcode')); b.insertBefore($('sg-solo-note'), $('sg-privacy')); b.appendChild($('sg-privacy')); b.appendChild($('sg-read')); b.insertBefore($('sg-err'), $('sg-go').nextSibling); }
     else { b.insertBefore($('sg-read'), $('sg-l-box')); b.insertBefore($('sg-solo-note'), $('sg-master-only')); b.insertBefore($('sg-agree-w'), $('sg-go')); b.insertBefore($('sg-privacy'), $('sg-go')); b.appendChild($('sg-err')); }
   }
-  function sgWaiting() { return ((lastStudio && lastStudio.works) || []).filter(function (w) { return w.step && !w.step.date && !w.step.signed && !justSigned[String(w.ref).toUpperCase()]; }).length; }
+  function sgWaiting() { return sgOpenIn((lastStudio && lastStudio.works) || []); }
+  function sgOpenIn(list) { return list.filter(function (w) { return w.step && !w.step.date && !w.step.signed && !justSigned[String(w.ref).toUpperCase()]; }).length; }
   /* 0.10.8 (Paul, 3:23 PM): boxes first only while nothing changed since the artist's agreement: the same agreement version, and (0.10.9) exactly this schedule,
      word for word. Only the work's own reference and title may differ. Anything else, and the page shows the schedule first again. After a change that artists have read, update sgStd. */
   function sgStd(r, w) {
