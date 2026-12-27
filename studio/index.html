@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-5O34dKilGP43qrtt8vgNEgJ2rAgsEa8XTuQqrkYCrFI='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-IRlqxEFEGmAHJ2VkE2Go1DPwQWZp+lVHnzaY3illMRU='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.10.17 (Claude, Dec 26, 2026; found by ChatGPT and Arthur): a statement shows its own month. A last payment that also holds later sales or refunds shows them on their own line, so the total is what we pay. When our records cannot say which works were on hold in a past month, it says that. Needs console 2.2.88; with an older console nothing changes.
+<!-- TT Studio page 0.10.18 (Claude, Dec 26, 2026; needs script 0.11.5): a work with a locked day also shows the line that is added to its signed Design Schedule: when it was signed, when the day was added. The signed text never changes. Before:
+     TT Studio page 0.10.17 (Claude, Dec 26, 2026; found by ChatGPT and Arthur): a statement shows its own month. A last payment that also holds later sales or refunds shows them on their own line, so the total is what we pay. When our records cannot say which works were on hold in a past month, it says that. Needs console 2.2.88; with an older console nothing changes.
      TT Studio page 0.10.16 (Claude, Dec 22, 2026): a new email link pasted into a tab that already shows a studio hides that studio at once and starts fresh. Before:
      TT Studio page 0.10.15 (Claude and ChatGPT, Dec 22, 2026; Paul, 7:07 PM: the studio must be complete and work for artists). A slow or lost connection no longer loses the artist: the email link, the studio, the signature and the file are each looked up again before the page says that something failed. A short server error no longer signs anyone out. A finished work says that the artist's part is complete. A work with an open background question says so (needs Studio script file 6, 0.11.3). A help line. The pay words follow agreement v1.24, 5.5 and 5.6. -->
 <!-- TT Studio page 0.10.14 (Claude, Dec 22, 2026): an artist with a selected work and no public name is asked for it on that work. Also (0.10.13): when the picture an artist already sent is big enough to print, using it is the first choice. The button names the exact picture, so an old page can never use another one (needs Studio script 0.11.2). Before: 0.10.11 (Claude, Dec 16, 2026): review points of Forge and Gatekeeper on 0.10.10. The "something changed" line says confirm or sign, as the box does. The page never hides the signing box without a reason. Before a first agreement, a work says to sign the agreement. The signed text did not change. -->
@@ -633,7 +634,7 @@
   function stepHtml(w) {
     var s = w.step; if (!s) return '';
     if (!s.signed && justSigned[String(w.ref).toUpperCase()]) { s = Object.assign({}, s); s.signed = true; }
-    if (s.date) return '<div class="step">Day on show: ' + esc(longDay(s.date)) + ', 12:00 AM to 11:59 PM Central Time.</div>';
+    if (s.date) return '<div class="step"><p>Day on show: ' + esc(longDay(s.date)) + ', 12:00 AM to 11:59 PM Central Time.</p>' + (s.added ? '<p class="muted">Design Schedule for this work, signed ' + esc(longDay(s.added.signed)) + '. Added ' + esc(longDay(s.added.added)) + ': the day on show above. The text you signed stays the same.</p>' : '') + '</div>';
     var p = s.print, h = '', ref = esc(w.ref);
     var DS = lastStudio && lastStudio.agreement ? 'confirm the Design Schedule for this work' : 'sign your agreement, with the Design Schedule for this work,';   // 0.10.9
     var sgB = !s.signed && $('viewing').hidden ? '<button class="gold" type="button" hidden data-sgopen="' + esc(w.ref) + '" style="margin:0 0 14px">Read and sign</button>' : '';   // 0.10.5
