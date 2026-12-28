@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-PcYoD+5G/tWbBWm24CsCPAfT017fdk8voXtTCOGe/SI='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-yG3YZkeXJHUHXFq5gBz6zKQnMUIyQ0g7Zl0RmnkDOtk='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.10.21 (Claude, Dec 27, 2026; Paul, 1:55 PM: the studio showed first and the agreement came in later): the page asks for the works and the agreement at the same time, and opens the studio with the agreement in place. When the agreement is slow, a line holds its place. The words that are signed did not change. No script change. Before:
+<!-- TT Studio page 0.11.0 (Claude, Dec 28, 2026; Paul, 1:11 AM: "link in their studio would become available 14 days before that day"): share cards in each work's box. The server decides which card is open. Nothing shows while it answers with none. Before that: 0.10.21 (Claude, Dec 27, 2026; Paul, 1:55 PM: the studio showed first and the agreement came in later): the page asks for the works and the agreement at the same time, and opens the studio with the agreement in place. When the agreement is slow, a line holds its place. The words that are signed did not change. No script change. Before:
      TT Studio page 0.10.20 (Claude, Dec 27, 2026; Paul, 12:53 PM: every possible fail path is told to the artist): signing never ends without a clear answer. A bad name, year or answer is named before anything is sent. An email link that ran out leads to a signing code. An unclear answer is looked up before the page says what happened. A slow answer, a lost connection and a fault in the page each have their own words. If the page does not start at all, a line says so. The words that are signed did not change. No script change. Before:
      TT Studio page 0.10.19 (Claude, Dec 27, 2026; an artist pressed Sign with one item open and nothing happened): the Sign button always answers. It names what is still needed, marks each item and goes to the first one. Nothing is sent before all of them are done. The words that are signed did not change. No script change. Before:
      TT Studio page 0.10.18 (Claude, Dec 26, 2026; needs script 0.11.5): a work with a locked day also shows the line that is added to its signed Design Schedule: when it was signed, when the day was added. The signed text never changes. Before:
@@ -89,6 +89,9 @@
   .work { align-items: flex-start; } .work .main { display: flex; gap: 14px; min-width: 0; flex: 1; }
   .work .pic { width: 72px; height: 72px; flex: none; border: 1px solid var(--line); border-radius: 8px; background: #0f0e0c center / contain no-repeat; }
   .step { margin-top: 8px; font-size: 14px; border-left: 2px solid var(--gold); padding: 2px 0 2px 10px; }
+  .cards { margin-top: 12px; font-size: 14px; border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; } .cards:empty { display: none; }   /* 0.11.0 */
+  .cards h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; } .cards .cr { padding: 8px 0 0; } .cards .cr + .cr { margin-top: 8px; border-top: 1px solid var(--line); } .cards .cr p { margin: 0 0 6px; } .cards .row { display: flex; flex-wrap: wrap; gap: 8px; } .cards .gold { margin: 0; padding: 8px 14px; font-size: 12px; min-height: 44px; } .cards .err { margin: 6px 0 0; min-height: 0; }
+  #dlg-card { max-width: min(460px, 94vw); } #dlg-card img { display: block; margin: 0 auto 12px; max-width: 100%; max-height: 56vh; border-radius: 6px; } #dlg-card .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; } #dlg-card a.gold { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
   .step .err { margin: 4px 0 0; min-height: 0; }
   .step .ok { margin: 4px 0 0; min-height: 0; }
   .step .row { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: center; margin-top: 6px; }
@@ -149,7 +152,7 @@
   #pay .num b { font-variant-numeric: tabular-nums; } #f-pay .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0 16px; }
   @media (max-width: 560px) {   /* 0.10.3: on a phone the next step runs the full width, under the picture and the title */
     .work { display: grid; grid-template-columns: 72px minmax(0, 1fr) auto; grid-template-rows: auto 1fr; gap: 0 14px; } .work .main, .work .main > div:last-child { display: contents; }
-    .work .pic { grid-column: 1; grid-row: 1 / span 2; } .work .t { grid-column: 2; grid-row: 1; } .work .s { grid-column: 2 / -1; grid-row: 2; } .work > div:last-child { grid-column: 3; grid-row: 1; } .step { grid-column: 1 / -1; margin-top: 12px; }
+    .work .pic { grid-column: 1; grid-row: 1 / span 2; } .work .t { grid-column: 2; grid-row: 1; } .work .s { grid-column: 2 / -1; grid-row: 2; } .work > div:last-child { grid-column: 3; grid-row: 1; } .step, .cards { grid-column: 1 / -1; margin-top: 12px; }
   }
   #pay .err:empty, #pay .ok:empty { display: none; }
   .psl { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; } .psl span { grid-column: 1; color: var(--muted); font-size: 14px; } .psl i { font-style: normal; font-variant-numeric: tabular-nums; text-align: right; } .psl.tot { font-weight: 600; border-top-color: var(--gold); }
@@ -312,6 +315,12 @@
     <button class="link" id="o-no" type="button">Stay signed in</button>
   </dialog>
 
+  <dialog id="dlg-card" aria-labelledby="c-h">
+    <h2 id="c-h"></h2>
+    <img id="c-img" alt="">
+    <div class="row"><a class="gold" id="c-save">Save picture</a><button class="gold" id="c-share" type="button" hidden>Share</button><button class="link" id="c-no" type="button">Close</button></div>
+    <p class="muted" id="c-tip">Sharing is up to you.</p>
+  </dialog>
   <dialog id="dlg" aria-labelledby="d-h">
     <h2 id="d-h">Withdraw</h2>
     <p id="d-text"></p>
@@ -426,9 +435,9 @@
     $('n-shown').textContent = r.numbers.works_shown; $('n-sent').textContent = r.numbers.works_sent;
     $('works').innerHTML = r.works.length ? r.works.map(function (w) {
       var act = r.viewing ? '' : w.withdraw === 'requested' ? '<span class="tag">Withdrawal requested</span>' : w.withdraw === 'can' && !r.all_requested ? '<button class="link" type="button" data-wd="' + esc(w.ref) + '" data-t="' + esc(w.title) + '">Withdraw</button>' : '';
-      return '<div class="work"><div class="main"><div class="pic" data-pic="' + esc(w.ref) + '" role="img" aria-label="' + esc(w.title) + '"></div><div><div class="t">' + esc(w.title) + '</div><div class="s">' + esc(w.status) + (w.shown_on ? ' · ' + esc(longDay(w.shown_on)) : '') + (w.sent ? ' · sent ' + esc(w.sent) : '') + '</div>' + (r.viewing ? '' : stepHtml(w) + nameAsk(r, w)) + '</div></div><div>' + act + '</div></div>';
+      return '<div class="work"><div class="main"><div class="pic" data-pic="' + esc(w.ref) + '" role="img" aria-label="' + esc(w.title) + '"></div><div><div class="t">' + esc(w.title) + '</div><div class="s">' + esc(w.status) + (w.shown_on ? ' · ' + esc(longDay(w.shown_on)) : '') + (w.sent ? ' · sent ' + esc(w.sent) : '') + '</div>' + (r.viewing ? '' : stepHtml(w) + nameAsk(r, w) + '<div class="cards" data-cards="' + esc(String(w.ref).toUpperCase()) + '"></div>') + '</div></div><div>' + act + '</div></div>';
     }).join('') : '<p class="muted">No works yet.</p>';
-    pics(r.works);
+    pics(r.works); if (!r.viewing) { cdDraw(); cdLoad(); }   // 0.11.0
     /* 0.9.0 (Paul, 10:30 PM): the signed agreement line lives at the foot of the page, out of the way */
     var ag = r.agreement; $('agr-foot').hidden = r.viewing || !ag; $('agr-line').textContent = ag ? 'Tempered Tees Artist Agreement' + (ag.version ? ', version ' + ag.version : '') + ', signed ' + ag.signed_at + '.' : '';
     $('more-wrap').hidden = !!r.viewing;   // 0.9.8: not on an admin's view of an artist
@@ -756,6 +765,36 @@
   /* The small picture of each work (Paul, 10:30 PM). One request per work, after the list shows. */
   function pics(works) { (works || []).forEach(function (w) { if (!w.has_pic) return; call('thumb', { token: token, ref: w.ref }).then(function (r) { var el = document.querySelector('[data-pic="' + CSS.escape(w.ref) + '"]'); if (el && r && r.ok && /^data:image\/(png|jpeg|gif|webp);base64,[A-Za-z0-9+/=]+$/.test(r.src || '')) el.style.backgroundImage = 'url("' + r.src + '")'; }, function () {}); }); }
   /* Reads the PNG's width and height from its first 24 bytes. null = not a PNG. */
+  /* ---------- 0.11.0: share cards ----------
+     The server says which cards are open now and which ones open later. The page keeps no picture: each press asks again, so a closed card never opens from here. */
+  var cdList = [], cdN = 0, cdUrl = '', cdTk = '', CD_EV = { open: 'Opening Weekend', spot: 'Spotlight day' }, CD_SZ = { post: 'post', story: 'story' };
+  function cdLoad(say) {   // no answer, or an older server: nothing shows. The studio works without the cards
+    var tk = token, n = ++cdN; return call('cards', { token: tk }).then(function (r) { if (tk !== token || n !== cdN) return; cdTk = tk; cdList = r && r.ok && Array.isArray(r.works) ? r.works : []; cdDraw(); if (say) cdSay(say[0], say[1]); }, function () { if (say && tk === token) cdSay(say[0], say[1]); });
+  }
+  function cdSay(ref, words) { var e = document.querySelector('[data-cards="' + CSS.escape(ref) + '"]'); if (!e) return; var p = e.querySelector('.err'); if (!p) { p = document.createElement('p'); p.className = 'err'; p.setAttribute('role', 'alert'); e.appendChild(p); } p.textContent = words; }
+  function cdDraw() {
+    if (cdTk !== token) cdList = [];   // another sign-in: never the cards of the one before
+    document.querySelectorAll('[data-cards]').forEach(function (el) {
+      var ref = el.dataset.cards, w = cdList.filter(function (x) { return String(x.ref).toUpperCase() === ref; })[0], h = ''; if (!w || !Array.isArray(w.cards)) { el.innerHTML = ''; return; }
+      ['open', 'spot'].forEach(function (e) {
+        var c = w.cards.filter(function (x) { return x.event === e && CD_SZ[x.size]; }), now = c.filter(function (x) { return x.open === true; }), later = c.filter(function (x) { return x.open !== true && x.from; })[0];
+        if (now.length) h += '<div class="cr"><p>' + CD_EV[e] + '. Open until the end of ' + esc(longDay(now[0].last)) + '.</p><div class="row">' + now.map(function (x) { return '<button class="gold" type="button" data-cd="' + esc(ref) + '" data-ev="' + e + '" data-sz="' + esc(x.size) + '">Open the ' + CD_SZ[x.size] + '</button>'; }).join('') + '</div></div>';
+        else if (later) h += '<div class="cr"><p class="muted">' + CD_EV[e] + '. Opens on ' + esc(longDay(later.from)) + '.</p></div>';
+      }); el.innerHTML = h ? '<h3>Share cards</h3>' + h : '';
+    });
+  }
+  function cdOpen(b) {
+    var ref = b.dataset.cd, e = b.dataset.ev, z = b.dataset.sz, tk = token; if (b.disabled) return; busy(b, true, 'Opening\u2026'); cdSay(ref, '');
+    call('card', { token: tk, ref: ref, event: e, size: z }, 60000).then(function (r) {
+      if (tk !== token) return; busy(b, false); if (r.code === 'SIGNED_OUT') { ended(); return; } if (!r.ok) { if (r.code === 'CARD_CLOSED') cdLoad([ref, 'This card is not open now.']); else cdSay(ref, r.error || 'That did not go through. Try again.'); return; }
+      if (!/^\/9j\/[A-Za-z0-9+/]+=*$/.test(r.data || '') || !/^[\w.-]+\.jpg$/.test(r.name || '')) { cdSay(ref, 'That did not go through. Try again.'); return; } var s = atob(r.data), a = new Uint8Array(s.length); for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i);
+      var blob = new Blob([a], { type: 'image/jpeg' }), file = null, w = cdList.filter(function (x) { return String(x.ref).toUpperCase() === ref; })[0], t = CD_EV[e] + ', ' + CD_SZ[z]; try { file = new File([blob], r.name, { type: 'image/jpeg' }); } catch (x) {}
+      if (cdUrl) URL.revokeObjectURL(cdUrl); cdUrl = URL.createObjectURL(blob); $('c-h').textContent = t; $('c-img').src = 'data:image/jpeg;base64,' + r.data; $('c-img').alt = 'Share card of ' + (w ? w.title : 'your work') + ', ' + t; $('c-save').href = cdUrl; $('c-save').download = r.name; $('c-tip').textContent = 'Sharing is up to you.' + (matchMedia('(hover: none)').matches ? ' If Save does not work, press and hold the picture.' : '');
+      var can = false; try { can = !!(file && navigator.canShare && navigator.canShare({ files: [file] })); } catch (x) {} $('c-share').hidden = !can; $('c-share').onclick = function () { navigator.share({ files: [file] }).catch(function () {}); }; $('dlg-card').showModal(); $('c-save').focus();
+    }, function () { if (tk !== token) return; busy(b, false); cdSay(ref, 'That did not go through. Check your connection and try again.'); });
+  }
+  document.addEventListener('click', function (e) { var b = e.target.closest && e.target.closest('[data-cd]'); if (b) cdOpen(b); });
+  $('c-no').addEventListener('click', function () { $('dlg-card').close(); }); $('dlg-card').addEventListener('close', function () { $('c-img').removeAttribute('src'); $('c-save').removeAttribute('href'); if (cdUrl) { URL.revokeObjectURL(cdUrl); cdUrl = ''; } });
   function pngSize(buf) { var b = new Uint8Array(buf), sig = [137, 80, 78, 71, 13, 10, 26, 10]; if (b.length < 24) return null; for (var i = 0; i < 8; i++) if (b[i] !== sig[i]) return null; if (String.fromCharCode(b[12], b[13], b[14], b[15]) !== 'IHDR') return null; var v = new DataView(buf); return { w: v.getUint32(16), h: v.getUint32(20) }; }
   function b64(buf) { var b = new Uint8Array(buf), out = '', n = 0x8000; for (var i = 0; i < b.length; i += n) out += String.fromCharCode.apply(null, b.subarray(i, i + n)); return btoa(out); }
   function pfMsg(ref, m, err) { var a = $('pm-' + ref), e = $('pe-' + ref); if (a) a.textContent = err ? '' : m; if (e) e.textContent = err ? m : ''; }
