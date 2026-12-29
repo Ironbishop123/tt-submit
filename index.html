@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-oiW1eJ+RFcFEuqvfpR8HlxSjleJ9lM0M09xSbtfL1aw=' 'sha256-R20ql6vh2udqt7OqpTyRG705z2gKxgUJ8OBSEjl21fQ=' 'sha256-8MQut3Ox2EGLCHjfbryuYA7hjiMhiTlTtQ2ACl246+Y=' 'sha256-CPIrY1IFvqAjcyBa+Yz2w0atPUJBV1iVuhPR8sEzA10='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'sha256-bqISH/y5tMhVa0wEqJedLEqPprNMUv2eT/8aimwvBUQ=' 'sha256-R20ql6vh2udqt7OqpTyRG705z2gKxgUJ8OBSEjl21fQ=' 'sha256-8MQut3Ox2EGLCHjfbryuYA7hjiMhiTlTtQ2ACl246+Y=' 'sha256-7hzKUUAwQ3+AJqarUy4YS1n/QpH9PyjUe8/1AqIlDdY='; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob:; connect-src https://script.google.com https://script.googleusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <title>Call for Artists: Submit Your Art for Review · Tempered Tees</title>
@@ -96,7 +96,7 @@
 #cta-top:focus-visible,#ok-again:focus-visible,#fail-retry:focus-visible{box-shadow:var(--tt-focus)} /* v1.7.7: keep the focus ring on these 3 primary buttons even while the mouse rests on them (the page-level .tt-btn--primary:hover rule would hide it) */
 @media (prefers-reduced-motion:reduce){.sub-spin{animation:none}}
 </style>
-<style>html{scrollbar-gutter:stable}</style>
+<style>html{scrollbar-gutter:stable}.sub-hero .sub-studio{margin:14px auto 0;font-size:16px}.sub-studio a{display:inline-flex;align-items:center;min-height:44px}#fail-unsure p{margin:12px auto 0;max-width:54ch;line-height:1.55}#f-stop{justify-self:start;min-height:44px}#sub>[inert]{opacity:.65}#f-again-field .pt-check{margin:0}</style>
 <style>
 /* r2.3 r2 (L-115): the artist story. Don'ts: don't hide the form behind the story (the Skip link, the hero button and the last step's button jump straight to it); don't play an effect by itself or when the visitor asks for less motion; don't change the art (effects are layers on top); don't show a sample work without its "Sample" mark. */
 .st{position:relative;margin:0;padding:0 0 0 22px;list-style:none}
@@ -174,7 +174,8 @@
 </head>
 <body class="tt-body tt-lava">
 <div class="tt-room" aria-hidden="true"><i class="tt-glow"></i><i class="tt-glow"></i><i class="tt-smoke"></i></div>
-<!-- TT-SUB v1.7.10-r2.6 r4 (Claude 2026-12-08): ZWJ and ZWNJ allowed inside a title, as in intake a8 (assets/review.js only).
+<!-- TT-SUB 2.14 r2 (Claude 2026-12-29, night test and its check of the artist side): a lost answer is never called "not sent"; artist name and titles always show; HEIC and JFIF photos; old errors go away; a warning before a half-filled form closes; agreement links open in a new tab; time shown, a Stop button and a 15-minute limit while sending (15 MB on a slow line needs about 6 minutes at 0.5 Mbit/s); a link to the Studio; no fan art; people can still buy a work in The Archive. Why no upload percent: watching the upload makes the browser ask Google first (a preflight), and Apps Script does not answer that, so every send would fail.
+     TT-SUB v1.7.10-r2.6 r4 (Claude 2026-12-08): ZWJ and ZWNJ allowed inside a title, as in intake a8 (assets/review.js only).
      TT-SUB v1.7.10-r2.6 r3 (Claude 2026-12-08; Gatekeeper SHOULD 1): its own message for a title with no letter or number (assets/review.js only).
      TT-SUB v1.7.10-r2.6 r2 (Claude 2026-12-08; Forge delta L2 f8e2e770): the title check matches intake a7 for filler and invisible characters (assets/review.js only).
      TT-SUB v1.7.10-r2.6 r1 (Claude 2026-12-08; Forge L2 Med 1): the Title box on its own line at every width; the row wraps only when titles show.
@@ -188,8 +189,9 @@
 <main class="tt-wrap pt-main sub-main" id="main">
 <section class="sub-hero pt-sec" aria-labelledby="h-hero">
   <h1 id="h-hero">Send us your work.</h1>
-  <p id="hero-line">Wearable art by real artists. Selected works go on show on our site. Then they join The Archive. First works coming soon. If you make art you'd want on a shirt, send it in for review. A person looks at every submission.</p>
+  <p id="hero-line">Wearable art by real artists. Selected works go on show on our site. Then they join The Archive, where people can still buy them. First works coming soon. If you make art you'd want on a shirt, send it in for review. A person looks at every submission.</p>
   <p class="sub-cta"><a class="tt-btn tt-btn--primary" id="cta-top" href="#sub">Send your work</a><span class="tt-muted" id="limits-line"></span></p>
+  <p class="sub-studio" id="studio-line">Did we accept your work? <a href="studio/">Open your Artist Studio</a></p>
 </section>
 
 <section class="pt-sec" aria-labelledby="h-story" id="story">
@@ -198,7 +200,7 @@
   <ol class="st">
     <li class="st-step" id="st-1" data-fx="pencil">
       <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="The Great Wave by Hokusai, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st1-great-wave-700.webp 700w, assets/story/st1-great-wave.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st1-great-wave.jpg" srcset="assets/story/st1-great-wave-700.jpg 700w, assets/story/st1-great-wave.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="821" loading="lazy" decoding="async"></picture><svg class="fx fx-pencil" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="fx-line" d="M60 90 L64 86 L67 92 L71 86 L74 92 L78 86 L81 92 L85 86 L88 91 L92 88 L86 94 L64 94" pathLength="1"/></svg><svg class="fx fx-pencil-tool" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21l3.5-1 12-12-2.5-2.5-12 12L3 21z" fill="#E9DCC0" stroke="#14110c" stroke-width="1"/><path d="M16 5.5l2.5 2.5 1.8-1.8a1 1 0 000-1.4l-1.1-1.1a1 1 0 00-1.4 0L16 5.5z" fill="#b58c43"/></svg><span class="st-sample">Sample</span></span></figure>
-      <div><h3>Make it.</h3><p>Make something you'd want on a shirt. It has to be your own original work.</p><p>We encourage you to sign your work. Your signature tells everyone a real artist made this, and we love to see it on the shirt.</p><p class="st-credit">Sample: Katsushika Hokusai, <i>The Great Wave</i>, about 1830 to 1832. The Metropolitan Museum of Art. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-2" data-next="st-2">Next step</a></p></div>
+      <div><h3>Make it.</h3><p>Make something you'd want on a shirt. It has to be your own original work.</p><p>Please leave out fan art, known characters, logos, brand or team names, and real people other than you. Fonts, brushes and textures are fine if your license allows use on products made for sale. So is material whose owner gave you written permission. We may ask for a copy.</p><p>We encourage you to sign your work. Your signature tells everyone a real artist made this, and we love to see it on the shirt.</p><p class="st-credit">Sample: Katsushika Hokusai, <i>The Great Wave</i>, about 1830 to 1832. The Metropolitan Museum of Art. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-2" data-next="st-2">Next step</a></p></div>
     </li>
     <li class="st-step" id="st-2" data-fx="send">
       <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="A Van Gogh self-portrait, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st2-self-portrait-700.webp 549w, assets/story/st2-self-portrait.webp 941w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st2-self-portrait.jpg" srcset="assets/story/st2-self-portrait-700.jpg 549w, assets/story/st2-self-portrait.jpg 941w" sizes="(min-width:720px) 360px, 92vw" alt="" width="941" height="1200" loading="lazy" decoding="async"></picture><span class="fx fx-card" aria-hidden="true"></span><span class="fx fx-box" aria-hidden="true"><b>Send for review</b></span><span class="st-sample">Sample</span></span></figure>
@@ -210,11 +212,11 @@
     </li>
     <li class="st-step" id="st-4" data-fx="spot">
       <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="Water Lily Pond by Monet, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st4-water-lily-pond-700.webp 700w, assets/story/st4-water-lily-pond.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st4-water-lily-pond.jpg" srcset="assets/story/st4-water-lily-pond-700.jpg 700w, assets/story/st4-water-lily-pond.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="1067" loading="lazy" decoding="async"></picture><span class="fx fx-dim" aria-hidden="true"></span><span class="fx fx-beam fx-beam-l" aria-hidden="true"></span><span class="fx fx-beam fx-beam-r" aria-hidden="true"></span><span class="fx fx-pool" aria-hidden="true"></span><span class="st-sample">Sample</span></span></figure>
-      <div><h3>Your spotlight.</h3><p>If your work is selected, you read and sign our <a href="agreement/">Artist Agreement</a> first. Then your work goes on show, where visitors can get it on a shirt. After that, it joins The Archive.</p><p class="st-credit">Sample: Claude Monet, <i>Water Lily Pond</i>, 1900. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-5" data-next="st-5">Next step</a></p></div>
+      <div><h3>Your spotlight.</h3><p>If your work is selected, you read and sign our <a href="agreement/" target="_blank" rel="noopener">Artist Agreement (opens in a new tab)</a> first. Then your work goes on show, where visitors can get it on a shirt. After that, it joins The Archive, where people can still buy it.</p><p class="st-credit">Sample: Claude Monet, <i>Water Lily Pond</i>, 1900. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--secondary st-next" href="#st-5" data-next="st-5">Next step</a></p></div>
     </li>
     <li class="st-step" id="st-5" data-fx="sold">
       <figure class="st-fig"><span class="st-art" tabindex="0" role="img" aria-label="A Sunday on La Grande Jatte by Seurat, shown as a sample"><picture><source type="image/webp" srcset="assets/story/st5-grande-jatte-700.webp 700w, assets/story/st5-grande-jatte.webp 1200w" sizes="(min-width:720px) 360px, 92vw"><img src="assets/story/st5-grande-jatte.jpg" srcset="assets/story/st5-grande-jatte-700.jpg 700w, assets/story/st5-grande-jatte.jpg 1200w" sizes="(min-width:720px) 360px, 92vw" alt="" width="1200" height="803" loading="lazy" decoding="async"></picture><svg class="fx fx-sold" viewBox="0 0 120 120" aria-hidden="true"><path class="fx-shirt" d="M40 22l-22 12 8 18 10-5v51h48V47l10 5 8-18-22-12c-3 8-10 12-19 12s-16-4-19-12z" fill="#0d0c0be6" stroke="#b58c43" stroke-width="3" stroke-linejoin="round"/><g class="fx-tag"><rect x="34" y="56" width="52" height="22" rx="6" fill="#b58c43"/><text x="60" y="72" text-anchor="middle" font-family="Hanken Grotesk, system-ui, sans-serif" font-size="13" font-weight="700" fill="#14110c">SOLD</text></g><path class="fx-check" d="M44 92l10 9 22-22" fill="none" stroke="#E9DCC0" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/></svg><span class="st-sample">Sample</span></span></figure>
-      <div><h3>You earn.</h3><p>You earn 15% of every sale, never less than $2 a shirt, rising to 20% as your sales grow. The full terms are in the <a href="agreement/">agreement</a>.</p><p class="st-credit">Sample: Georges Seurat, <i>A Sunday on La Grande Jatte</i>, 1884 to 1886. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--primary st-next" href="#sub" data-next="sub">Send us your work</a></p></div>
+      <div><h3>You earn.</h3><p>You earn 15% of every sale, never less than $2 a shirt, rising to 20% as your sales grow. The full terms are in the <a href="agreement/" target="_blank" rel="noopener">agreement (opens in a new tab)</a>.</p><p class="st-credit">Sample: Georges Seurat, <i>A Sunday on La Grande Jatte</i>, 1884 to 1886. Art Institute of Chicago. Public domain.</p><p class="st-nav"><a class="tt-btn tt-btn--primary st-next" href="#sub" data-next="sub">Send us your work</a></p></div>
     </li>
   </ol>
   <p class="st-end"><a class="tt-btn tt-btn--primary" id="st-go" href="#sub">Ready? Send us your work.</a></p>
@@ -223,7 +225,7 @@
 <section class="pt-sec" aria-labelledby="h-need">
   <h2 class="tt-h2" id="h-need">What happens next</h2>
   <p><span id="reply-line">We reply to every submission within 14 days, whether or not we select it.</span> Sending your work is only a request for review. Nothing is posted, printed or sold.</p>
-  <p id="norelease-line">If we select a work and you sign for it, you agree not to start a new merchandise release of that work, or anything close to it, anywhere else, and not to run your own discounts on another listing, until 7 days after its spotlight day. You can keep posting it on your portfolio and social accounts. Details are in the <a href="agreement/">Artist Agreement</a>.</p>
+  <p id="norelease-line">If we select a work and you sign for it, you agree not to start a new merchandise release of that work, or anything close to it, anywhere else, and not to run your own discounts on another listing, until 7 days after its spotlight day. You can keep posting it on your portfolio and social accounts. Details are in the <a href="agreement/" target="_blank" rel="noopener">Artist Agreement (opens in a new tab)</a>.</p>
 </section>
 
 <section class="pt-sec" aria-label="Submission form">
@@ -233,9 +235,9 @@
     <input class="tt-input" id="f-name" name="name" autocomplete="name" required maxlength="80" aria-describedby="f-name-err">
     <p class="sub-err" id="f-name-err"></p>
   </div>
-  <div class="sub-field" id="f-display-field" hidden>
+  <div class="sub-field" id="f-display-field">
     <label class="tt-label" for="f-display">Your artist name (shown with your work) <span aria-hidden="true">*</span></label>
-    <input class="tt-input" id="f-display" name="display_name" autocomplete="off" maxlength="60" aria-describedby="f-display-hint f-display-err">
+    <input class="tt-input" id="f-display" name="display_name" autocomplete="off" required maxlength="60" aria-describedby="f-display-hint f-display-err">
     <p class="sub-hint" id="f-display-hint">If we select your work, this is the name shown with it on our site and on a card you can share.</p>
     <p class="sub-err" id="f-display-err"></p>
   </div>
@@ -266,8 +268,9 @@
   </div>
   <div class="sub-field">
     <p class="tt-label" id="f-files-lbl">Your work <span aria-hidden="true">*</span></p>
+    <p class="sub-hint" id="f-rules">Your own art only. No fan art, known characters or logos.</p>
     <label class="sub-drop" id="f-drop" for="f-files"><b><span class="drop-fine">Drag images here or tap to choose</span><span class="drop-touch">Tap to choose images</span></b><br><span class="sub-hint" id="f-files-hint"></span></label>
-    <input id="f-files" class="sr-only" type="file" name="files" multiple accept=".png,.jpg,.jpeg,.webp,image/png,image/jpeg,image/webp" aria-labelledby="f-files-lbl" aria-describedby="f-files-hint f-files-err">
+    <input id="f-files" class="sr-only" type="file" name="files" multiple accept=".png,.jpg,.jpeg,.jfif,.webp,image/png,image/jpeg,image/webp" aria-labelledby="f-files-lbl" aria-describedby="f-rules f-files-hint f-files-err">
     <ul class="sub-files" id="f-list"></ul>
     <p class="sub-err" id="f-files-err"></p>
   </div>
@@ -290,11 +293,17 @@
     <p class="sub-err" id="f-terms-err"></p>
   </div>
   <div class="sub-hp" aria-hidden="true"><label for="f-website">Website</label><input id="f-website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+  <div class="sub-field" id="f-again-field" hidden>
+    <p class="sub-hint" id="f-again-hint">We may already have this work. Please check your email before you send it again.</p>
+    <label class="pt-check"><input type="checkbox" id="f-again" aria-describedby="f-again-hint f-again-err"> <span>I checked my email and spam folder. No confirmation from Tempered Tees came.</span></label>
+    <p class="sub-err" id="f-again-err"></p>
+  </div>
   <p class="sub-err" id="f-form-err" role="alert"></p>
   <div><button class="tt-btn tt-btn--primary tt-btn--lg sub-submit" id="f-submit" type="submit">Send for review</button></div>
   <p class="sub-fine">Sending your work doesn't guarantee an offer. <a href="#privacy" data-dlg="privacy">Privacy Notice</a></p>
   <p class="sr-only" id="f-status" role="status" aria-live="polite"></p>
   <div class="sub-wait" id="f-wait" hidden><span class="sub-spin" aria-hidden="true"></span><span id="f-wait-text">Sending your work. Large images can take up to a minute. Please keep this page open.</span></div>
+  <button class="tt-btn tt-btn--secondary" id="f-stop" type="button" hidden>Stop waiting</button>
 </form>
 
 <div id="ok" class="tt-card tt-card--pad sub-state" hidden>
@@ -315,6 +324,11 @@
 <div id="fail" class="tt-card tt-card--pad sub-state" hidden>
   <h2 class="tt-h2" id="fail-h" tabindex="-1">That didn't send.</h2>
   <p id="fail-msg">Your work wasn't sent. Nothing is lost on this page; try again.</p>
+  <div id="fail-unsure" hidden>
+    <p>Look for an email from Tempered Tees with your reference number. Check spam or junk too. If it came, you're done.</p>
+    <p>No email after 10 minutes? Go back to the form and send your work again. Keep this page open, and everything you added stays here.</p>
+    <p>Not sure? Write to <a href="mailto:artists@temperedtees.com">artists@temperedtees.com</a> and a person will check.</p>
+  </div>
   <button class="tt-btn tt-btn--primary" id="fail-retry" type="button">Back to the form</button>
 </div>
 </section>
@@ -336,7 +350,7 @@
 <footer class="tt-footer"><div class="tt-wrap"><p style="margin:0" id="foot-c">© 2026 Tempered Tees LLC</p><p style="margin:6px 0 0" class="tt-muted"><a href="mailto:artists@temperedtees.com">artists@temperedtees.com</a> · <a href="#privacy" data-dlg="privacy">Privacy</a></p></div></footer>
 
 <script src="assets/config.js"></script>
-<script src="assets/review.js"></script>
+<script src="assets/review-2.14.js"></script>
 <script>
 /* TT-SUB v1.7.7-sendanother: after a send, "Send a design" (#cta-top) and the new "Send another design" button reset the form and bring it back.
    Runs after review.js and does not touch it: submit/validation/payload code is unchanged. Normal #cta-top behaviour (form visible) is untouched. */
@@ -360,7 +374,11 @@
     if (typeof ttEmailCheck === 'function') ttEmailCheck();
     form.scrollIntoView({ block: 'start' }); (keep === true ? $('f-files') || $('f-name') : $('f-name')).focus({ preventScroll: true });
   }
-  cta.addEventListener('click', function (e) { if (cardShowing()) { e.preventDefault(); resetForm(); } });
+  /* 2.14 r2: every "Send your work" link on this page. After a success it starts a clean form. After a failed or lost send it goes back to the form as the artist left it; it must never empty that one. */
+  Array.prototype.forEach.call(document.querySelectorAll('a[href="#sub"]'), function (a) { a.addEventListener('click', function (e) {
+    if (!cardShowing()) return; e.preventDefault(); if (!$('ok').hidden) return resetForm();
+    $($('fail').hidden ? 'testmode-back' : 'fail-retry').click(); form.scrollIntoView({ block: 'start' }); $('f-name').focus({ preventScroll: true });
+  }); });
   again.addEventListener('click', function () { resetForm(true); });
   /* 2.13 (Paul, Dec 15, 1:37 AM): "Send more work" in the artist studio leaves the name, artist name and email in this tab's storage. Read once, removed at once, used only within 10 minutes and only in empty boxes.
      The artist can change any of them. The check boxes always start empty: the artist confirms them for every submission. */
@@ -451,8 +469,12 @@ var ttEmailCheck = (function () {
   var b = document.getElementById('f-submit'), w = document.getElementById('f-wait'), t = document.getElementById('f-wait-text'), label = b ? b.textContent : '', later = 0;
   if (!b || !w || !t || typeof MutationObserver !== 'function') return;
   var first = t.textContent;
-  function on() { w.hidden = false; t.textContent = first; b.textContent = 'Sending\u2026'; clearTimeout(later); later = setTimeout(function () { t.textContent = 'Still working. Please keep this page open.'; }, 20000); }
-  function off() { w.hidden = true; b.textContent = label; clearTimeout(later); }
+  /* 2.14: the time so far, so a wait never looks stuck. After 1 minute the Stop button shows (review.js acts on it). */
+  var stop = document.getElementById('f-stop');
+  function on() { var t0 = Date.now(), size = w.getAttribute('data-size'); w.hidden = false; t.textContent = first; b.textContent = 'Sending\u2026'; clearInterval(later);
+    later = setInterval(function () { var s = Math.floor((Date.now() - t0) / 1000); stop.hidden = s < 60;
+      t.textContent = 'Sending your work' + (size ? ' (' + size + ')' : '') + '. Time so far: ' + Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2) + '. ' + (s < 60 ? 'Large images can take a few minutes. Please keep this page open.' : 'This is slower than usual. You can keep waiting, or stop.'); }, 1000); }
+  function off() { w.hidden = true; stop.hidden = true; b.textContent = label; clearInterval(later); }
   new MutationObserver(function () { if (b.disabled) on(); else off(); }).observe(b, { attributes: true, attributeFilter: ['disabled'] });
 })();
 </script>
