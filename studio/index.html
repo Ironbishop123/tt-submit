@@ -3,11 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-yG3YZkeXJHUHXFq5gBz6zKQnMUIyQ0g7Zl0RmnkDOtk='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-KLJTBWxk/c+MhhuBoYW6fasBCQLTOszs9faT8QqMjM4=' 'sha256-q26igLUyw8KdugqRFXPooiBBq/PkalgEDEiMyKQi0kg='; style-src 'unsafe-inline'; connect-src https://script.google.com https://script.googleusercontent.com; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex, nofollow">
 <title>Your studio · Tempered Tees</title>
-<!-- TT Studio page 0.11.0 (Claude, Dec 28, 2026; Paul, 1:11 AM: "link in their studio would become available 14 days before that day"): share cards in each work's box. The server decides which card is open. Nothing shows while it answers with none. Before that: 0.10.21 (Claude, Dec 27, 2026; Paul, 1:55 PM: the studio showed first and the agreement came in later): the page asks for the works and the agreement at the same time, and opens the studio with the agreement in place. When the agreement is slow, a line holds its place. The words that are signed did not change. No script change. Before:
+<!-- TT Studio page 0.11.2 (Claude, Dec 29, 2026; the signing test at phone sizes; r2: the Withdraw words as ChatGPT corrected them): on a phone the agreement no longer catches the swipe. A short part shows, with "Read the full agreement" and "Go to the form". A signing code that already came can be typed after a reload. The name, year and answers stay after a reload of this tab, the ticks do not. A link that ran out fills in the email, and never ends a good sign-in of the same artist. A failed upload keeps the file. A pasted code keeps its last digit. Withdraw on a signed work says what the agreement says about notice. The words that are signed did not change. No script change. Before:
+     TT Studio page 0.11.0 (Claude, Dec 28, 2026; Paul, 1:11 AM: "link in their studio would become available 14 days before that day"): share cards in each work's box. The server decides which card is open. Nothing shows while it answers with none. Before that: 0.10.21 (Claude, Dec 27, 2026; Paul, 1:55 PM: the studio showed first and the agreement came in later): the page asks for the works and the agreement at the same time, and opens the studio with the agreement in place. When the agreement is slow, a line holds its place. The words that are signed did not change. No script change. Before:
      TT Studio page 0.10.20 (Claude, Dec 27, 2026; Paul, 12:53 PM: every possible fail path is told to the artist): signing never ends without a clear answer. A bad name, year or answer is named before anything is sent. An email link that ran out leads to a signing code. An unclear answer is looked up before the page says what happened. A slow answer, a lost connection and a fault in the page each have their own words. If the page does not start at all, a line says so. The words that are signed did not change. No script change. Before:
      TT Studio page 0.10.19 (Claude, Dec 27, 2026; an artist pressed Sign with one item open and nothing happened): the Sign button always answers. It names what is still needed, marks each item and goes to the first one. Nothing is sent before all of them are done. The words that are signed did not change. No script change. Before:
      TT Studio page 0.10.18 (Claude, Dec 26, 2026; needs script 0.11.5): a work with a locked day also shows the line that is added to its signed Design Schedule: when it was signed, when the day was added. The signed text never changes. Before:
@@ -157,6 +158,13 @@
   #pay .err:empty, #pay .ok:empty { display: none; }
   .psl { display: grid; grid-template-columns: 1fr auto; gap: 2px 16px; padding: 10px 0; border-top: 1px solid var(--line); font-size: 15px; } .psl span { grid-column: 1; color: var(--muted); font-size: 14px; } .psl i { font-style: normal; font-variant-numeric: tabular-nums; text-align: right; } .psl.tot { font-weight: 600; border-top-color: var(--gold); }
   #pay details.plus { padding: 0 16px; } #pay details.plus > summary { min-height: 44px; text-transform: none; letter-spacing: 0; font-size: 16px; color: var(--text); } #pay details.plus > summary .have { margin-left: auto; font-size: 15px; color: var(--gold2); font-variant-numeric: tabular-nums; } #pay details.plus .in { padding-bottom: 12px; }
+  /* 0.11.1: phones and tablets */
+  #sg-tools { display: none; } #sg-one { font-weight: 600; } .step .gold { min-height: 44px; }
+  @media (hover: none), (pointer: coarse) {
+    .sign .doc { font-size: 16px; } #sg-doc.peek { max-height: 150px; overflow: hidden; -webkit-mask-image: linear-gradient(#000 55%, transparent); mask-image: linear-gradient(#000 55%, transparent); } #sg-doc.full { max-height: none; overflow: visible; }
+    .panel.sign { overflow: clip; } #sg-tools:not([hidden]) { display: flex; flex-wrap: wrap; gap: 8px; position: sticky; bottom: 0; background: var(--panel); padding: 10px 0; z-index: 1; } #sg-tools button { flex: 1 1 130px; margin: 0; min-height: 48px; padding: 8px 10px; font-size: 15px; letter-spacing: 0; text-transform: none; border-radius: 8px; } #sg-full { background: none; border: 1px solid var(--gold); color: var(--gold2); }
+    #sg-body .keep { min-height: 44px; align-items: center; font-size: 16px; } #sg-body .keep input { width: 24px; height: 24px; } .age input[type=text] { min-height: 44px; } details.plus > summary { min-height: 44px; }
+  }
   #agr-foot { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 14px; }
 </style>
 </head>
@@ -181,7 +189,7 @@
       <form id="f-code" novalidate hidden>
         <p id="sent-line">If that email has works with us, a code is on its way. It works for 10 minutes. No email after 2 minutes? Look in spam, or go back and use the email you sent your work from.</p>
         <label for="i-code">Code</label>
-        <input type="text" id="i-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+        <input type="text" id="i-code" inputmode="numeric" autocomplete="one-time-code" required>
         <label class="keep" for="i-keep"><input type="checkbox" id="i-keep" checked> Keep me signed in on this device</label>
         <p class="muted" id="keep-note">Up to 30 days. Leave this unticked on a shared computer.</p>
         <button class="gold" id="b-code" type="submit">Sign in</button>
@@ -215,7 +223,9 @@
       <div id="sg-body">
         <p id="sg-intro"></p>
         <ul id="sg-works"></ul>
+        <p id="sg-one"></p>
         <div class="doc" id="sg-doc" tabindex="0" role="document" aria-label="Agreement text"></div>
+        <div id="sg-tools" hidden><button id="sg-full" type="button" aria-expanded="false" aria-controls="sg-doc">Read the full agreement</button><button class="gold" id="sg-jump" type="button">Go to the form</button></div>
         <!-- 0.7.0 (L-202; v1.23 2.1, 4.3, 4.1(c)): the Design Schedule for each work, with the artist's answers filled in as they type -->
         <div id="sg-read"><h3 class="sg-sub" id="sg-sched-h">Design Schedule</h3>
         <div class="sg-sched" id="sg-sched"></div></div>
@@ -229,8 +239,9 @@
           <label class="keep" for="sg-econsent"><input type="checkbox" id="sg-econsent"> I agree to sign this agreement and to get notices, statements and copies electronically (Section 15.1).</label>
         </div>
         <button class="gold" id="sg-getcode" type="button">Get signing code</button>
+        <button class="link" id="sg-havecode" type="button" hidden>I already have a signing code</button>
         <p class="muted" id="sg-sent" hidden></p>
-        <div class="field" id="sg-code-wrap" hidden><label for="sg-code">Signing code</label><input type="text" id="sg-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}"></div>
+        <div class="field" id="sg-code-wrap" hidden><label for="sg-code">Signing code</label><input type="text" id="sg-code" inputmode="numeric" autocomplete="one-time-code"></div>
         <label class="keep" id="sg-agree-w" for="sg-agree"><input type="checkbox" id="sg-agree"> <span id="sg-agree-l">I agree</span></label>
         <p class="muted" id="sg-privacy">How we handle your personal data: <a href="https://submit.temperedtees.com/privacy-artists/" target="_blank" rel="noopener">Tempered Tees Onboarding Privacy Notice, v1.0</a> (Section 10.3).</p>
         <button class="gold" id="sg-go" type="button">Sign agreement</button>
@@ -324,6 +335,7 @@
   <dialog id="dlg" aria-labelledby="d-h">
     <h2 id="d-h">Withdraw</h2>
     <p id="d-text"></p>
+    <div id="d-note" hidden><p id="d-n1"></p><p id="d-n2"></p><p id="d-n3"></p></div>
     <p class="muted">This sends a request. Nothing is removed on this click. This page shows "Withdrawal requested" until it's done.</p>
     <label style="text-transform:none;letter-spacing:0;color:var(--text);font-size:15px"><input type="checkbox" id="d-ok"> I understand</label>
     <p class="err" id="d-err" role="alert"></p>
@@ -380,7 +392,7 @@
      The email box comes back filled in (only when "Keep me signed in" was ticked), so returning is: Send my code, then the 6 digits. */
   function askSignOut() { $('o-all').checked = admin;   /* 0.5.2 (Forge 0.5.1 N1): for an admin, the box starts ticked */ $('dlg-out').showModal(); $('o-no').focus(); }
   function signOut(all) { if (token) call('signOut', { token: token, all: !!all }).then(function () {}, function () {}); signOutHere(); }   // 0.5.3 (Forge 0.5.2 N4): this device only now ends this sign-in on the server too
-  function signOutHere() { token = ''; LINK = ''; store('tt_lk', null); admin = false; store('tt_st', null); $('f-code').hidden = true; $('f-email').hidden = false; $('i-code').value = ''; $('e-email').textContent = ''; $('i-email').value = load('tt_em'); show('v-in'); $('i-email').focus(); }
+  function signOutHere() { store('tt_dr', null); token = ''; LINK = ''; store('tt_lk', null); admin = false; store('tt_st', null); $('f-code').hidden = true; $('f-email').hidden = false; $('i-code').value = ''; $('e-email').textContent = ''; $('i-email').value = load('tt_em'); show('v-in'); $('i-email').focus(); }
   function ended(first) { signOutHere(); $('e-email').textContent = (typeof first === 'string' ? first : '') + 'Your sign-in has ended. Type your email and we\'ll send you a new code.'; }   // 0.10.15: never the empty form without a reason
   $('o-no').addEventListener('click', function () { $('dlg-out').close(); });
   $('o-go').addEventListener('click', function () { var all = $('o-all').checked; $('dlg-out').close(); signOut(all); });
@@ -538,10 +550,23 @@
     $('sg-master-only').hidden = !master; ['sg-adult', 'sg-econsent', 'sg-solo'].forEach(function (id) { $(id).checked = false; }); $('sg-by').value = ''; $('sg-listings').value = 'None'; $('sg-promos').value = 'None'; $('sg-l-box').open = false; $('sg-p-box').open = false;   /* 0.8.0: most artists have none, so the boxes start with None. 0.9.0: closed, with a plus to open */
     $('sg-agree-l').textContent = master ? 'I agree to the Tempered Tees Artist Agreement, version ' + (r.version || '') + ', and to the Design Schedules above.' : 'I confirm the Design Schedule on this page under the agreement I signed.';
     $('sg-go').textContent = master ? 'Sign agreement' : 'Confirm Design Schedule';
+    sgFull(false); $('sg-tools').hidden = !master; $('sg-one').hidden = !master; $('sg-one').textContent = (r.works.length > 1 ? 'One signature covers all ' + r.works.length + ' works. ' : '') + 'You can sign before you send a print file.';   // 0.11.1
     $('sg-works').innerHTML = r.works.map(function (w) { return '<li>' + esc(w.title) + '</li>'; }).join('');
-    $('sg-name-wrap').hidden = !r.needsName; $('sg-name').value = ''; $('sg-code').value = ''; $('sg-agree').checked = false;
-    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-getcode').hidden = !!LINK; $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); $('sg-sched-h').hidden = (r.schedules || []).length > 0 && r.schedules.every(function (t) { return /^\s*Design Schedule/i.test(String(t)); }); if (!master) { $('sg-sched-h').hidden = false; } $('sg-sched-h').textContent = master ? 'Design Schedule' : 'The full Design Schedule'; sgReady(); if (!LINK && $('sg-getcode').disabled) { $('sg-sent').hidden = false; $('sg-sent').textContent = 'Each work needs its own signing code. You can get the code for this work in about a minute.'; } if ($('sg-getcode').textContent === 'Resend code') $('sg-getcode').textContent = 'Get signing code'; if (prev) { sgOpen(); $('sr-status').textContent = $('sg-sub2').textContent; }   // 0.9.4 (fix list 10): each table already says Design Schedule
+    $('sg-name-wrap').hidden = !r.needsName; $('sg-name').value = ''; $('sg-code').value = ''; $('sg-agree').checked = false; sgBack();
+    $('sg-code-wrap').hidden = true; $('sg-sent').hidden = true; $('sg-getcode').hidden = !!LINK; sgHave(); $('sg-doc').innerHTML = sgText(); $('sg-sched').innerHTML = sgSched(); $('sg-sched-h').hidden = (r.schedules || []).length > 0 && r.schedules.every(function (t) { return /^\s*Design Schedule/i.test(String(t)); }); if (!master) { $('sg-sched-h').hidden = false; } $('sg-sched-h').textContent = master ? 'Design Schedule' : 'The full Design Schedule'; sgReady(); if (!LINK && $('sg-getcode').disabled) { $('sg-sent').hidden = false; $('sg-sent').textContent = 'Each work needs its own signing code. You can get the code for this work in about a minute.'; } if ($('sg-getcode').textContent === 'Resend code') $('sg-getcode').textContent = 'Get signing code'; if (prev) { sgOpen(); $('sr-status').textContent = $('sg-sub2').textContent; }   // 0.9.4 (fix list 10): each table already says Design Schedule
   }
+  /* 0.11.1: on a phone a short part of the agreement shows first, so a swipe moves the page. One press shows every word. */
+  function sgFull(on) { var m = !!sg && sg.kind === 'master'; $('sg-doc').classList.toggle('peek', m && !on); $('sg-doc').classList.toggle('full', m && on); $('sg-full').textContent = on ? 'Show less' : 'Read the full agreement'; $('sg-full').setAttribute('aria-expanded', String(!!on)); }
+  $('sg-full').addEventListener('click', function () { var on = $('sg-doc').classList.contains('peek'); sgFull(on); $('sg-doc').scrollIntoView({ block: 'start' }); });
+  $('sg-jump').addEventListener('click', function () { $('sg-l-box').scrollIntoView({ block: 'start' }); $('sg-l-box').querySelector('summary').focus({ preventScroll: true }); });
+  /* 0.11.1: a code that already came can be typed, also after a reload */
+  function sgHave() { $('sg-havecode').hidden = $('sg-getcode').hidden || !$('sg-code-wrap').hidden; }
+  function sgCodeBox(words) { $('sg-code-wrap').hidden = false; $('sg-sent').hidden = false; $('sg-sent').textContent = words; sgHave(); $('sg-code').focus(); }
+  $('sg-havecode').addEventListener('click', function () { sgCodeBox('Type the 6-digit code from our newest signing email. It works once, for 10 minutes.'); sgEdit(); });
+  /* 0.11.1: what the artist typed stays in this tab only, for the same email, until it is signed or signed out. The boxes are always checked again by hand. */
+  function sgSave() { if (sg && sg.needsName) try { sessionStorage.setItem('tt_dr', JSON.stringify([sg.email, $('sg-name').value, $('sg-by').value, $('sg-listings').value, $('sg-promos').value])); } catch (e) {} }
+  function sgBack() { var d = null; try { d = JSON.parse(sessionStorage.getItem('tt_dr')); } catch (e) {} if (!Array.isArray(d)) return; if (d[0] !== sg.email) { store('tt_dr', null); return; } if (sg.needsName) ['sg-name', 'sg-by', 'sg-listings', 'sg-promos'].forEach(function (id, i) { if (typeof d[i + 1] === 'string') $(id).value = d[i + 1]; }); }
+  ['sg-name', 'sg-by', 'sg-listings', 'sg-promos'].forEach(function (id) { $(id).addEventListener('input', sgSave); });
   /* 0.10.19: what is still needed, in the order of the page. Empty = it can be sent. The server checks all of it again. */
   function sgNeeds() {
     if (!sg) return [];
@@ -576,7 +601,7 @@
     var on = { SOLO: 'sg-solo', ADULT: 'sg-adult', ECONSENT: 'sg-econsent', CONFIRM: 'sg-agree', BAD_NAME: 'sg-name', BIRTH_YEAR: 'sg-by', BAD_ANSWER: 'sg-listings', BAD_CODE: 'sg-code' }[code], say = String(words || '').trim();
     sgReady();
     if (code === 'BAD_CODE' && LINK) {   // the email link ran out while the page was open: a signing code takes its place
-      LINK = ''; store('tt_lk', null); $('sg-getcode').hidden = false; $('sg-code').value = '';
+      LINK = ''; store('tt_lk', null); $('sg-getcode').hidden = false; $('sg-code').value = ''; sgHave();
       $('sg-err').textContent = sgNot() + 'Your email link has run out, so we need one more step. Press "Get signing code". We\'ll email you a 6-digit code to type here. What you filled in is still here.'; sgGo('sg-getcode'); return;
     }
     if (code === 'BAD_CODE') say = 'That signing code did not work. Each code works once, for 10 minutes. Use the newest email, or press "' + $('sg-getcode').textContent + '" for a new one.';
@@ -595,9 +620,9 @@
   $('sg-getcode').addEventListener('click', function () {
     var b = $('sg-getcode'); $('sg-err').textContent = ''; busy(b, true, 'Sending…');
     call('signCode', { token: token }).then(function (r) {
-      busy(b, false); if (!r.ok) { if (r.code === 'SIGNED_OUT') { ended(); return; } $('sg-err').textContent = (r.error || 'No code was sent. Please wait a minute and try again.') + (r.code === 'SLOW_DOWN' ? ' What you filled in stays here while this page is open.' : '') + (r.code === 'WAIT' || r.code === 'SLOW_DOWN' ? '' : sgHelp(r.code || 'NO REASON')); return; }
+      busy(b, false); if (!r.ok) { if (r.code === 'SIGNED_OUT') { ended(); return; } if (r.code === 'WAIT') { sgCodeBox('We sent you a code less than a minute ago. Type it here, or wait a minute and ask for a new one.'); return; } $('sg-err').textContent = (r.error || 'No code was sent. Please wait a minute and try again.') + (r.code === 'SLOW_DOWN' ? ' What you filled in stays here while this page is open.' : '') + (r.code === 'WAIT' || r.code === 'SLOW_DOWN' ? '' : sgHelp(r.code || 'NO REASON')); return; }
       $('sg-sent').hidden = false; $('sg-sent').textContent = r.mailOn ? 'A signing code is on its way to your email. It works once, for 10 minutes.' : 'Test mode: no email is sent. Tempered Tees can read the code from the script log.';
-      $('sg-code-wrap').hidden = false; $('sg-code').focus();
+      $('sg-code-wrap').hidden = false; sgHave(); $('sg-code').focus();
       b.textContent = 'Resend code'; b.disabled = true; clearTimeout(sgWait); sgWait = setTimeout(function () { b.disabled = false; if ($('sg-code-wrap').hidden) $('sg-sent').hidden = true; }, (r.resendAfter || 60) * 1000);
     }, function () { busy(b, false); $('sg-err').textContent = 'No code was sent, because we could not reach the server. Check your connection and try again.' + sgHelp('NO CONNECTION'); });
   });
@@ -651,6 +676,7 @@
     }).catch(function () { return sgLook('Check your connection, then press the button again.', 'NO ANSWER'); });
   }
   function sgSigned(r) {
+    store('tt_dr', null);
     if (sg) sg.works.forEach(function (w) { justSigned[String(w.id).toUpperCase()] = true; }); sgPrev = sg && sg.kind !== 'master' && sgWaiting() ? sg.works.map(function (w) { return w.title; }).join(', ') + (sg.works.length > 1 ? ' are' : ' is') : '';
     if (lastStudio) drawStudio(lastStudio, true);
     $('sign').hidden = true; $('agr-foot').hidden = false; $('sg-done').hidden = false;   // 0.10.2: the thank-you stands above the works, where the next step is; the page then reloads the works
@@ -751,7 +777,7 @@
     if (p && p.state === 'pass') h += (s.signed && !ask ? '<p>' + (nameAsk(lastStudio || {}, w) ? 'One thing left: the name, just below.' : 'Your part is complete.') + ' We\'ll email you your Spotlight date at least 14 days ahead.</p>' : '') + ask + (s.signed ? '' : '<p>One step left: ' + DS + ' at the top of this page. It is separate from the print file.</p>') + sgB + '<p class="muted">Need to change the file? Email artists@temperedtees.com.</p>';
     else {
       var cl = s.bg === 'removing';
-      h += '<p>' + (s.signed ? (cl ? 'Next: the finished print file.' : 'Next: send your print file.') : 'Two steps left: ' + DS + ' at the top of this page, and send your print file.') + ' Your day comes once our launch date is final.</p>' + ask;
+      h += '<p>' + (s.signed ? (cl ? 'Next: the finished print file.' : 'Next: send your print file.') : 'Two steps left: ' + DS + ' at the top of this page, and send your print file. You can sign first.') + ' Your day comes once our launch date is final.</p>' + ask;
       if (cl) h += '<p>You told us we can remove the background. ' + (s.submitted_dpi > 0 && s.submitted_dpi < 150 ? 'The picture we have is too small to print, so please send a larger copy here.' : 'If we sent you a finished file, send that one here. If you are waiting for our preview, there is nothing to send yet.') + '</p>';
       h += sgB;
       if (p && p.state === 'fail') h += '<p class="err">Your last file did not pass: ' + esc(p.note) + '</p>';
@@ -816,6 +842,7 @@
   var LOOK = 'We could not reach the server, so we can\'t tell yet if your file is there. Reload this page and look before you try again.';
   function sendPrint(ref, file) {
     var bar = $('pb-' + ref), fill = bar ? bar.firstChild : null, dead = function (m) { if (bar) { bar.hidden = true; bar.classList.remove('go'); } pfMsg(ref, m, true); };
+    var again = function (m, sure) { var bx = $('pk-' + ref); if (sure && bx && bx.innerHTML) { PICK[ref] = file; bx.hidden = false; m = 'Your file did not arrive. It is still here. Press "Send this file" to try again.'; } dead(m); };   // 0.11.1
     if (!file) return; if (file.size > 200 * 1024 * 1024) return dead('This file is over 200 MB. Please save a smaller PNG or JPG (3600 x 4800 px is plenty).');
     pfMsg(ref, 'Checking your file…');
     file.slice(0, 24).arrayBuffer().then(function (head) {
@@ -832,14 +859,14 @@
               if (n && !c.ok && c.code === 'ORDER' && end < file.size) return { ok: true, got: end };   // it had arrived; only the answer was lost
               return c; }, function (e) { if (e && e.message === 'TIMEOUT' || ++n > 2) throw e; pfMsg(ref, 'The connection dropped. Trying again…'); return new Promise(function (ok) { setTimeout(ok, 3000 * n); }).then(send); }); };
             return send(); }).then(function (c) {
-            if (!c.ok) { if (c.code === 'SIGNED_OUT') { ended(); return; } if (c.code === 'UPLOAD_GONE') return pfLook(ref, dead); return dead(c.error); }
+            if (!c.ok) { if (c.code === 'SIGNED_OUT') { ended(); return; } if (c.code === 'UPLOAD_GONE') return pfLook(ref, again); return dead(c.error); }
             if (c.got != null && c.got < file.size) { if (c.got > off) stuck = 0; else if (++stuck > 4) return dead('That did not go through. Please choose your file again.'); off = c.got; return next(); }
             if (fill) fill.style.width = '100%'; if (bar) bar.classList.remove('go'); pfDone(c);
           });
         };
         return next();
       });
-    }).catch(function () { return pfLook(ref, dead); });
+    }).catch(function () { return pfLook(ref, again); });
   }
   /* 0.10.4: a JPG (phone photos are JPGs) becomes a PNG here, before the checks. It is made smaller only when it is sharper than 300 DPI (3600 x 4800 px).
      Some phones can't draw a picture that large, so a second, slightly smaller try follows. */
@@ -906,7 +933,15 @@
     try { sessionStorage.setItem('tt_more', JSON.stringify({ name: r.name || '', display: (r.name_shown && r.name_shown.on_file) || '', email: r.email || '', at: Date.now() })); } catch (e) {}
   });
   $('b-all').addEventListener('click', function () { ask({ scope: 'all' }, 'Ask Tempered Tees to withdraw all your works?'); });
-  function ask(p, text) { pend = p; $('d-text').textContent = text; $('d-ok').checked = false; $('d-go').disabled = true; $('d-err').textContent = ''; $('dlg').showModal(); $('d-ok').focus(); }
+  /* 0.11.1: a signed work can leave only as the agreement says. The words follow agreement v1.24; change them together. */
+  function dNote(p) {
+    var S = lastStudio || {}, all = p.scope === 'all', hit = (S.works || []).filter(function (w) { return (all || w.ref === p.ref) && w.withdraw !== 'none' && (justSigned[String(w.ref).toUpperCase()] || (w.step ? w.step.signed : S.agreement && /^(On show|In The Archive)$/.test(w.status))); });
+    $('d-note').hidden = !hit.length; if (!hit.length) return;
+    $('d-n1').textContent = (all ? 'You signed an agreement for: ' + hit.map(function (w) { return w.title; }).join(', ') + '.' : 'You signed an agreement for this work.') + ' It asks for notice by email. Please also email artists@temperedtees.com and name ' + (hit.length > 1 ? 'the works.' : 'the work.');
+    $('d-n2').textContent = (all ? 'To remove one work: removing' : 'Removing') + ' a signed work takes 30 days\' email notice. You can give it after the no-release period, which normally ends 7 days after the first showing ends (Sections 4.1 and 11.2).' + ' If we haven\'t shown ' + (all ? 'a' : 'this') + ' work within 90 days after you signed its Design Schedule, you can withdraw it by email before its first showing. Withdrawal takes effect when we receive your email (Section 3.6(c)).';
+    $('d-n3').hidden = !all; $('d-n3').textContent = all ? 'To end the agreement: you can give 30 days\' email notice to end the agreement. For any work still in its no-release period when the notice expires, termination for that work takes effect when that period ends (Section 11.3).' : '';
+  }
+  function ask(p, text) { pend = p; $('d-text').textContent = text; dNote(p); $('d-ok').checked = false; $('d-go').disabled = true; $('d-err').textContent = ''; $('dlg').showModal(); $('d-ok').focus(); $('dlg').scrollTop = 0; }
   $('d-ok').addEventListener('change', function () { $('d-go').disabled = !this.checked; });
   $('d-no').addEventListener('click', function () { $('dlg').close(); });
   $('d-go').addEventListener('click', function () {
@@ -941,11 +976,19 @@
   /* 0.8.0 (Paul, Dec 10, option 1): the personal link in the Accept email (v1.24 15.2(a)) ends in #k=... It opens the studio signed in, and signing then needs no code,
      because the link went only to the artist's inbox. The link leaves the address bar as soon as it is read. */
   /* 0.10.15: opens the email link. Only a link that the server refuses is forgotten; a slow or lost connection keeps it. */
+  /* 0.11.1: the email inside a whole link, only to fill in the box. It proves nothing: the code still goes to that inbox. */
+  function linkEmail(k) { var m = /^L1\.([A-Za-z0-9_-]+)\.\d{13}\./.exec(k), e = ''; try { e = m ? atob(m[1].replace(/-/g, '+').replace(/_/g, '/')) : ''; } catch (x) {} return /^[^\s@<>"']{1,64}@[^\s@<>"']{1,190}\.[a-z]{2,}$/i.test(e) ? e : ''; }
+  var OLD = '', OLDK = false;   // 0.11.1: the sign-in that was here before a new link; used again only when that link is refused and both belong to the same email
   function openLink() {
     loading();
     twice('linkIn', { k: LINK }).then(function (r) {
       if (!r.ok && r.code !== 'LINK_BAD') { stuck(openLink); return; }
-      if (!r.ok) { loaded(); LINK = ''; store('tt_lk', null); show('v-in'); $('e-email').textContent = 'This link does not work. It may be cut off, it may have run out, or a newer one replaced it. Type your email here and we\'ll send you a sign-in code.'; $('i-email').value = load('tt_em'); return; }
+      if (!r.ok) {
+        var of = LINK.split('.')[1], em = linkEmail(LINK), was = OLD; OLD = ''; LINK = ''; store('tt_lk', null);
+        if (was && was.split('.')[1] === of) { token = was; store('tt_st', was, OLDK); openStudio(); return; }   // 0.11.1: this artist is still signed in here, so an old link takes nothing away
+        loaded(); show('v-in'); $('i-email').value = em || load('tt_em');
+        $('e-email').textContent = 'This link does not work. It may be cut off, it may have run out, or a newer one replaced it. Your works are safe. ' + (em ? 'Your email is filled in. Press "Send my code" and we\'ll email you a sign-in code.' : 'Type your email here and we\'ll send you a sign-in code.'); return; }
+      OLD = '';
       token = r.token; admin = !!r.admin; store('tt_st', token, false);   /* 0.9.6 (Claude, Dec 14): this tab only, so a shared computer does not stay signed in; the email link opens the studio again */ openStudio();
     }, function () { stuck(openLink); });
   }
@@ -960,7 +1003,7 @@
   try { LINK = hk ? hk[1] : (sessionStorage.getItem('tt_lk') || ''); } catch (e) { LINK = hk ? hk[1] : ''; }
   if (hk) {
     try { history.replaceState(null, '', location.pathname + location.search); sessionStorage.setItem('tt_lk', LINK); } catch (e) {}
-    store('tt_st', null);   // 0.10.15 (ChatGPT): a new link ends the older sign-in in this browser, before anything is asked. On a shared computer a reload can never open another artist's studio. Other devices stay signed in.
+    OLD = load('tt_st'); try { OLDK = !!localStorage.getItem('tt_st'); } catch (e) {} store('tt_st', null);   // 0.10.15 (ChatGPT): a new link ends the older sign-in in this browser, before anything is asked. On a shared computer a reload can never open another artist's studio. Other devices stay signed in.
     openLink();
     return;
   }
